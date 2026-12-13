@@ -1,0 +1,122 @@
+/* 백운당 · 내 사주 프로필 (localStorage) — 불러오기 버튼 · 결과 상단 안내 바 · 보관함 카드 */
+
+/* 1문 1답 1단계 위 — 저장된 내 정보 불러오기 */
+.pf-load {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; margin: 0 0 14px; padding: 11px 13px;
+  appearance: none; cursor: pointer; text-align: left;
+  border: 1px solid rgba(212, 180, 117, .38);
+  border-radius: 10px;
+  background: rgba(212, 180, 117, .08);
+  color: #EDE6D9;
+  font-family: var(--sans, sans-serif);
+  transition: background .18s ease, border-color .18s ease;
+}
+.pf-load:active { background: rgba(212, 180, 117, .14); }
+.pf-load__k { font-size: 12.5px; letter-spacing: .01em; color: #E2C895; }
+.pf-load__m { font-size: 11.5px; color: #BDB6A9; }
+.pf-load__m b { color: #F3EDE2; font-weight: 600; }
+.pf-load.is-done { border-color: rgba(212, 180, 117, .22); background: rgba(212, 180, 117, .04); }
+.pf-load.is-done .pf-load__k { color: #A9A395; }
+
+/* 오늘의 운세 — 저장된 정보로 바로 봤다는 안내 바 */
+.pf-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px;
+  margin: 0 0 20px; padding: 11px 14px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .035);
+  font-family: var(--sans, sans-serif);
+}
+.pf-bar__k {
+  flex: 1 1 190px; margin: 0; min-width: 0;
+  font-size: 11.5px; line-height: 1.6; color: #B9B3A8;
+}
+.pf-bar__k b { color: #EFE7D8; font-weight: 600; }
+.pf-bar__acts { display: inline-flex; gap: 6px; flex: none; margin-left: auto; }
+.pf-bar button {
+  appearance: none; cursor: pointer;
+  padding: 6px 11px;
+  border: 1px solid rgba(212, 180, 117, .32);
+  border-radius: 999px;
+  background: transparent;
+  color: #DCC79C;
+  font-family: var(--sans, sans-serif); font-size: 11px;
+  letter-spacing: .01em; white-space: nowrap;
+}
+.pf-bar button:active { background: rgba(212, 180, 117, .12); }
+.pf-bar button[data-pf-del] { border-color: rgba(255, 255, 255, .14); color: #9C968C; }
+
+/* 보관함 — 내 저장 사주 카드 */
+.pf-card {
+  position: relative;
+  margin: 0 0 22px; padding: 18px 16px;
+  border: 1px solid rgba(212, 180, 117, .24);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(212, 180, 117, .07), rgba(255, 255, 255, .02));
+}
+.pf-card__k {
+  margin: 0 0 10px;
+  font-size: 10.5px; letter-spacing: .22em; color: #B99A5F;
+}
+.pf-card__name {
+  margin: 0 0 4px;
+  font-family: var(--serif, serif); font-size: 20px; font-weight: 700;
+  color: #FBF7EF; letter-spacing: -.01em;
+}
+.pf-card__meta {
+  margin: 0; font-size: 12.5px; line-height: 1.7; color: #ABA599;
+}
+.pf-card__empty {
+  margin: 0 0 12px; font-size: 13px; line-height: 1.75; color: #B9B3A8;
+}
+.pf-card__acts { display: flex; gap: 8px; margin-top: 14px; }
+.pf-card__acts button,
+.pf-card__acts a {
+  flex: 1 1 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 12px;
+  appearance: none; cursor: pointer; text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .04);
+  color: #E4DED2; font-family: var(--sans, sans-serif); font-size: 12.5px;
+}
+.pf-card__acts button[data-pf-save] {
+  border-color: rgba(212, 180, 117, .42);
+  background: rgba(212, 180, 117, .14);
+  color: #F0DFB8; font-weight: 600;
+}
+.pf-card__acts button[data-pf-del] { color: #C0958F; }
+
+/* 보관함 — 수정 폼 */
+.pf-edit { display: grid; gap: 10px; }
+.pf-edit__row { display: flex; gap: 8px; }
+.pf-edit__row > * { flex: 1 1 0; min-width: 0; }
+.pf-edit input,
+.pf-edit select {
+  width: 100%; padding: 11px 12px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 9px;
+  background: rgba(10, 10, 12, .6);
+  color: #F3EDE2;
+  font-family: var(--sans, sans-serif); font-size: 14px;
+  -webkit-appearance: none; appearance: none;
+}
+.pf-edit input:focus,
+.pf-edit select:focus { outline: none; border-color: rgba(212, 180, 117, .55); }
+.pf-edit .date-in { text-align: center; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.pf-edit__seg { display: flex; gap: 6px; }
+.pf-edit__seg button {
+  flex: 1 1 0; padding: 9px 0;
+  appearance: none; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 8px;
+  background: transparent; color: #B8B2A7;
+  font-family: var(--sans, sans-serif); font-size: 13px;
+}
+.pf-edit__seg button.is-on {
+  border-color: rgba(212, 180, 117, .5);
+  background: rgba(212, 180, 117, .16);
+  color: #F0DFB8; font-weight: 600;
+}
+.pf-edit__err { margin: 0; font-size: 11.5px; color: #D08A7E; min-height: 1em; }

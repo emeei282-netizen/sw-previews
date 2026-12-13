@@ -20,9 +20,15 @@
   var page = (global.location.pathname.split('/').pop() || 'index').replace(/\.html?$/i, '') || 'index';
   var reopen = hasParam('r');
   var noEntry = param('entry') === '0';
+  var forceForm = hasParam('form');
+
+  /* 저장된 내 사주가 있으면 오늘의 운세는 포스터·웹툰·폼을 건너뛰고 바로 결과로 (2026-12-14) */
+  var storedProfile = null;
+  try { storedProfile = (global.BKProfile && global.BKProfile.get()) || null; } catch (e) { }
+  var resumeDaily = page === 'daily' && !!storedProfile && !reopen && !noEntry && !forceForm;
 
   /* 첫 페인트 전에 페이지 본문을 가려 둔다 — 포스터가 늦게 떠도 내용이 비치지 않게 */
-  var armed = !reopen && !noEntry;
+  var armed = !reopen && !noEntry && !resumeDaily;
   if (armed) DOC.documentElement.classList.add('entry-on');
 
   var CFG = null;
@@ -91,25 +97,44 @@
   }
 
   /* ── 마크업 ─────────────────────────────── */
+  function pitchHtml(c) {
+    var k = c.pitch;
+    if (!k || !k.lines || !k.lines.length) return '';
+    var lis = k.lines.map(function (t, i) {
+      return '<li><b>' + ('0' + (i + 1)).slice(-2) + '</b><span>' + t + '</span></li>';
+    }).join('');
+    return '<div class="ep__pitch" id="epPitch">' +
+        (k.kicker ? '<p class="ep__pitchk">' + k.kicker + '</p>' : '') +
+        '<ol class="ep__pitchlist">' + lis + '</ol>' +
+        (k.punch ? '<p class="ep__punch">' + k.punch + '</p>' : '') +
+        (k.fine ? '<p class="ep__pitchfine">' + k.fine + '</p>' : '') +
+      '</div>';
+  }
+
   function posterHtml(c) {
     var p = c.poster;
     return '<section class="ep" id="epPoster">' +
-        '<img class="ep__img" src="' + p.img + '" alt="" fetchpriority="high" decoding="async">' +
-        '<span class="ep__shade" aria-hidden="true"></span>' +
-        '<header class="ep__top">' +
-          '<span class="ep__brand">' +
-            '<span class="ep__seal" aria-hidden="true"><span>白</span><span>雲</span><span>堂</span><span>印</span></span>' +
-            '<span class="ep__name">백운당</span>' +
-          '</span>' +
-          '<button class="ep__jump" type="button" id="epJump">바로 보기</button>' +
-        '</header>' +
-        '<div class="ep__foot">' +
-          (p.mark ? '<p class="ep__mark">' + p.mark + '</p>' : '') +
-          '<p class="ep__kick">' + p.kicker + '</p>' +
-          '<h1 class="ep__title">' + p.title + '</h1>' +
-          '<p class="ep__q">' + p.q + '</p>' +
+        '<div class="ep__scroll" id="epScroll">' +
+          '<div class="ep__hero">' +
+            '<img class="ep__img" src="' + p.img + '" alt="" fetchpriority="high" decoding="async">' +
+            '<span class="ep__shade" aria-hidden="true"></span>' +
+            '<header class="ep__top">' +
+              '<span class="ep__brand">' +
+                '<span class="ep__seal" aria-hidden="true"><span>白</span><span>雲</span><span>堂</span><span>印</span></span>' +
+                '<span class="ep__name">백운당</span>' +
+              '</span>' +
+              '<button class="ep__jump" type="button" id="epJump">바로 보기</button>' +
+            '</header>' +
+            '<div class="ep__foot">' +
+              (p.mark ? '<p class="ep__mark">' + p.mark + '</p>' : '') +
+              '<p class="ep__kick">' + p.kicker + '</p>' +
+              '<h1 class="ep__title">' + p.title + '</h1>' +
+              '<p class="ep__q">' + p.q + '</p>' +
+            '</div>' +
+          '</div>' +
+          pitchHtml(c) +
         '</div>' +
-        '<div class="ep__cta">' +
+        '<div class="ep__dock">' +
           '<button class="ep__btn" type="button" id="epGo">' + p.cta + '</button>' +
           (p.fine ? '<p class="ep__fine">' + p.fine + '</p>' : '') +
         '</div>' +
@@ -259,7 +284,13 @@
       var tap = DOC.getElementById('etTap');
       var skip = DOC.getElementById('etSkip');
       var endBtn = DOC.getElementById('etEndBtn');
-      if (tap) tap.addEventListener('click', next);
+      if (tap) tap.addEventListener('click', function (e) {
+        /* 오른쪽·가운데 탭은 다음 컷, 왼쪽 26%는 이전 컷 */
+        var r = (frame || tap).getBoundingClientRect();
+        var x = (e && typeof e.clientX === 'number' ? e.clientX : r.left + r.width) - r.left;
+        if (x >= 0 && x < r.width * 0.26) prev();
+        else next();
+      });
       if (skip) skip.addEventListener('click', function () { finish(); });
       if (backBtn) backBtn.addEventListener('click', function () { prev(); });
       if (nextBtn) nextBtn.addEventListener('click', function () { next(); });
@@ -287,8 +318,20 @@
     if (box.focus) { try { box.focus({ preventScroll: true }); } catch (e) { } }
   }
 
+  /* 저장된 사주로 오늘의 운세를 바로 연다 */
+  function resumeRun() {
+    if (!global.BKRead || !global.BKRead.autoRun) return;
+    try { global.BKRead.autoRun(); } catch (e) { }
+  }
+
   function mount(cfg) {
     CFG = cfg || (global.BK_ENTRIES && global.BK_ENTRIES[page]) || null;
+    if (resumeDaily) {
+      DOC.documentElement.classList.remove('entry-on');
+      if (DOC.readyState === 'loading') DOC.addEventListener('DOMContentLoaded', resumeRun);
+      else setTimeout(resumeRun, 30);
+      return;
+    }
     if (reopen && restoreDirect()) return;      /* 보관함 재열람 → 바로 결과 */
     if (!armed && !reopen) return;              /* ?entry=0 */
     if (!CFG || !CFG.poster) return;

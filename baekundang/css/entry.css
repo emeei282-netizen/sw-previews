@@ -1,6 +1,7 @@
 /* 백운당 진입 랜딩 · 웹툰 프롤로그 — 전 상품 공용
-   흐름: 마켓에서 항목 클릭 → ① 풀스크린 9:16 포스터 → ② 4컷 프롤로그 → ③ 1문 1답
-   ?r= 로 보관함에서 열면 이 화면을 건너뛴다. (js/entry.js 가 판단) */
+   흐름: 마켓에서 항목 클릭 → ① 풀스크린 포스터(아래로 밀면 세 줄 미리보기) → ② 4컷 프롤로그 → ③ 1문 1답
+   ?r= 로 보관함에서 열면 이 화면을 건너뛴다. (js/entry.js 가 판단)
+   모든 화면은 100dvh 를 여백 없이 채운다. 이미지는 cover, 자막은 그라데이션 위에 얹는다. */
 
 html.entry-on,
 html.entry-on body { overflow: hidden; }
@@ -23,7 +24,7 @@ html.entry-on #story { visibility: hidden !important; }
   position: relative;
   width: min(100vw, 56.25vh);
   height: 100%;
-  max-width: 560px;
+  max-width: 430px;
   overflow: hidden;
   background: #08080A;
   isolation: isolate;
@@ -38,13 +39,36 @@ html.entry-on #story { visibility: hidden !important; }
 }
 
 /* ── ① 포스터 랜딩 ───────────────────────── */
-.ep { position: absolute; inset: 0; transition: opacity .32s ease; }
+.ep {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  background: #050507;
+  transition: opacity .32s ease;
+}
 .ep.is-gone { opacity: 0; pointer-events: none; }
+
+.ep__scroll {
+  position: relative; flex: 1 1 auto; min-height: 0;
+  height: 100%;
+  overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+.ep__scroll::-webkit-scrollbar { width: 0; height: 0; }
+
+/* 첫 화면 — 어떤 비율에서도 위아래 여백 없이 100dvh */
+.ep__hero {
+  position: relative; width: 100%; height: 100%; min-height: 100%;
+  overflow: hidden; background: #08080A;
+}
+@supports (height: 100dvh) {
+  .ep__hero { height: 100dvh; }
+}
 
 .ep__img {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 26%;
+  object-fit: cover; object-position: center 20%;
   filter: saturate(.96) contrast(1.02);
   transform: scale(1.02);
   transition: transform 8s ease-out;
@@ -52,14 +76,18 @@ html.entry-on #story { visibility: hidden !important; }
 .entry.is-in .ep__img { transform: scale(1); }
 
 .ep__shade {
-  position: absolute; inset: 0;
+  position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(5, 5, 7, .82) 0%, rgba(5, 5, 7, .18) 18%, rgba(5, 5, 7, 0) 34%, rgba(5, 5, 7, .22) 52%, rgba(5, 5, 7, .84) 74%, #050507 92%),
-    radial-gradient(120% 60% at 50% 110%, rgba(5, 5, 7, .9), transparent 62%);
+    linear-gradient(180deg, rgba(5, 5, 7, .78) 0%, rgba(5, 5, 7, .12) 16%, rgba(5, 5, 7, 0) 30%),
+    linear-gradient(to top, rgba(9, 9, 11, .92) 0%, rgba(9, 9, 11, .4) 55%, rgba(9, 9, 11, 0) 100%),
+    radial-gradient(120% 55% at 50% 108%, rgba(5, 5, 7, .55), transparent 62%);
+  background-size: 100% 34%, 100% 52%, 100% 100%;
+  background-position: top, bottom, center;
+  background-repeat: no-repeat;
 }
 
 .ep__top {
-  position: absolute; top: 0; left: 0; right: 0;
+  position: absolute; top: 0; left: 0; right: 0; z-index: 2;
   display: flex; align-items: center; justify-content: space-between;
   padding: calc(env(safe-area-inset-top) + 14px) 18px 0;
 }
@@ -87,8 +115,8 @@ html.entry-on #story { visibility: hidden !important; }
 .ep__jump:active { transform: translateY(1px); }
 
 .ep__foot {
-  position: absolute; left: 0; right: 0;
-  bottom: calc(env(safe-area-inset-bottom) + 126px);
+  position: absolute; left: 0; right: 0; z-index: 2;
+  bottom: calc(env(safe-area-inset-bottom) + 130px);
   padding: 0 24px;
   text-align: left;
 }
@@ -122,11 +150,14 @@ html.entry-on #story { visibility: hidden !important; }
   word-break: keep-all;
 }
 
-.ep__cta {
-  position: absolute; left: 0; right: 0;
-  bottom: calc(env(safe-area-inset-bottom) + 16px);
-  padding: 0 20px;
+/* 화면 아래에 계속 떠 있는 CTA */
+.ep__dock {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
+  padding: 18px 20px calc(env(safe-area-inset-bottom) + 14px);
+  background: linear-gradient(to top, #050507 26%, rgba(5, 5, 7, .9) 62%, rgba(5, 5, 7, 0) 100%);
+  pointer-events: none;
 }
+.ep__dock > * { pointer-events: auto; }
 .ep__btn {
   display: flex; align-items: center; justify-content: center;
   width: 100%; min-height: 56px; padding: 15px 18px;
@@ -144,6 +175,49 @@ html.entry-on #story { visibility: hidden !important; }
   font-size: 11.5px; letter-spacing: .02em; color: #9A968D;
 }
 
+/* 첫 화면 아래로 밀면 이어지는 세 줄 미리보기 */
+.ep__pitch {
+  position: relative;
+  padding: 34px 24px calc(env(safe-area-inset-bottom) + 176px);
+  background: linear-gradient(180deg, #050507 0%, #0A0A0C 26%, #0A0A0C 100%);
+  border-top: 1px solid rgba(212, 180, 117, .16);
+}
+.ep__pitchk {
+  margin: 0 0 20px;
+  font-size: 10.5px; letter-spacing: .24em; color: #B99A5F;
+}
+.ep__pitchlist {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 18px;
+}
+.ep__pitchlist li {
+  display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start;
+}
+.ep__pitchlist b {
+  font-family: var(--serif, serif); font-weight: 700;
+  font-size: 16px; line-height: 1.62; letter-spacing: .04em; color: #D4B475;
+}
+.ep__pitchlist span {
+  display: block;
+  font-family: var(--serif, serif);
+  font-size: 16.5px; line-height: 1.62; letter-spacing: -.01em;
+  color: #EFE8DA;
+  word-break: keep-all;
+}
+.ep__punch {
+  margin: 28px 0 0; padding: 18px 0 0;
+  border-top: 1px solid rgba(212, 180, 117, .2);
+  font-family: var(--serif, serif); font-weight: 600;
+  font-size: 18px; line-height: 1.66; letter-spacing: -.01em;
+  color: #FBF3E2;
+  word-break: keep-all;
+}
+.ep__punch em { font-style: normal; color: #E2C895; }
+.ep__pitchfine {
+  margin: 14px 0 0;
+  font-size: 11.5px; line-height: 1.7; color: #7E7A72;
+}
+
 /* 로즈 테마 (재회운) */
 .entry--rose .ep__kick { color: #D98A97; }
 .entry--rose .ep__btn {
@@ -154,9 +228,14 @@ html.entry-on #story { visibility: hidden !important; }
 .entry--rose .ep__mark {
   border-color: rgba(200, 75, 97, .5); color: #EFAAB4;
 }
+.entry--rose .ep__pitchk,
+.entry--rose .ep__pitchlist b { color: #D98A97; }
+.entry--rose .ep__pitch { border-top-color: rgba(200, 75, 97, .2); }
+.entry--rose .ep__punch { border-top-color: rgba(200, 75, 97, .22); }
+.entry--rose .ep__punch em { color: #EFAAB4; }
 
 /* ── ② 웹툰 프롤로그 ─────────────────────── */
-.et { position: absolute; inset: 0; background: #050507; }
+.et { position: absolute; inset: 0; background: #050507; overflow: hidden; }
 .et__cuts { position: absolute; inset: 0; }
 .et__cut {
   position: absolute; inset: 0;
@@ -166,15 +245,21 @@ html.entry-on #story { visibility: hidden !important; }
 .et__cut img {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
-  object-fit: cover;
+  object-fit: cover; object-position: center 20%;
   filter: saturate(.96) contrast(1.02);
 }
+/* 자막은 이미지를 잘라 먹는 검은 박스가 아니라, 아래에서 올라오는 그라데이션 위에 얹는다 */
 .et__veil {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgba(5, 5, 7, .78) 0%, rgba(5, 5, 7, .12) 16%, rgba(5, 5, 7, 0) 32%, rgba(5, 5, 7, .3) 56%, rgba(5, 5, 7, .92) 82%, #050507 96%);
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(to top, rgba(9, 9, 11, .92) 0%, rgba(9, 9, 11, .4) 55%, rgba(9, 9, 11, 0) 100%),
+    linear-gradient(to bottom, rgba(9, 9, 11, .62) 0%, rgba(9, 9, 11, 0) 100%);
+  background-size: 100% 46%, 100% 16%;
+  background-position: bottom, top;
+  background-repeat: no-repeat;
 }
 
+/* 탭: 왼쪽 24%는 이전, 나머지는 다음 (js/entry.js) */
 .et__tap {
   position: absolute; inset: 0; z-index: 2;
   appearance: none; border: 0; background: transparent; cursor: pointer;
@@ -197,13 +282,15 @@ html.entry-on #story { visibility: hidden !important; }
 
 .et__box {
   position: absolute; left: 0; right: 0; z-index: 3;
-  bottom: calc(env(safe-area-inset-bottom) + 104px);
+  bottom: calc(env(safe-area-inset-bottom) + 96px);
   padding: 0 24px;
+  pointer-events: none;
   transition: bottom .3s ease;
 }
 .et__who {
   margin: 0 0 7px;
   font-size: 10.5px; letter-spacing: .18em; color: #D4B475;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .9);
 }
 .et__who:empty { display: none; }
 .et__line {
@@ -226,7 +313,7 @@ html.entry-on #story { visibility: hidden !important; }
 .et.has-end .et__box { bottom: calc(env(safe-area-inset-bottom) + 150px); }
 
 .et__bar {
-  position: absolute; left: 0; right: 0; z-index: 4;
+  position: absolute; left: 0; right: 0; z-index: 5;
   bottom: calc(env(safe-area-inset-bottom) + 18px);
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 0 20px;
@@ -257,7 +344,7 @@ html.entry-on #story { visibility: hidden !important; }
 .et__ticks i.is-on { background: #D4B475; width: 20px; }
 
 .et__end {
-  position: absolute; left: 0; right: 0; z-index: 5;
+  position: absolute; left: 0; right: 0; z-index: 6;
   bottom: calc(env(safe-area-inset-bottom) + 18px);
   padding: 0 20px;
   opacity: 0; transform: translateY(10px); pointer-events: none;
@@ -288,15 +375,18 @@ html.entry-on #story { visibility: hidden !important; }
 @media (min-width: 700px) {
   .ep__title { font-size: 40px; }
   .ep__q { font-size: 15.5px; }
+  .ep__pitch { padding-left: 32px; padding-right: 32px; }
+  .ep__pitchlist span { font-size: 18px; }
   .et__line { font-size: 21px; }
   .et__line.is-narr { font-size: 16px; }
   .et__box { padding: 0 32px; }
   .ep__foot { padding: 0 32px; }
-  .ep__cta, .et__end { padding: 0 28px; }
+  .ep__dock, .et__end { padding-left: 28px; padding-right: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .entry, .ep, .et__cut, .entry.is-in .ep__img { transition: none; animation: none; }
   .ep__img { transform: none; }
   .et__line.is-in { animation: none; }
+  .ep__scroll { scroll-behavior: auto; }
 }

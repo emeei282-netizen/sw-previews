@@ -112,6 +112,7 @@
     initReveal();
     initSticky();
     initHeroVideo();
+    if (window.BKProfile) window.BKProfile.mountLoader();
   }
 
   /* ══════════════════════════════════════════
@@ -389,7 +390,7 @@
     var nameEl = $('#name');
     var name = (nameEl.value || '').trim();
     if (!name) {
-      fieldError('#errName', '이름 또는 닉네임을 넣어 주세요. 풀이에서 이 이름으로 부릅니다.', '#name');
+      fieldError('#errName', '이름을 넣어 주세요.', '#name');
       return;
     }
 
@@ -431,6 +432,13 @@
     state.hour = hour;
     state.name = name;
     state.worry = window.__bk_worry || '';
+    /* 내 사주 프로필 — 이 기기에만 (localStorage) */
+    if (window.BKProfile) {
+      window.BKProfile.set({
+        name: name, gender: state.gender, cal: state.calendar, leap: state.leap,
+        y: b.y, m: b.m, d: b.d, hour: hour
+      });
+    }
     if (window.BKStore) {
       state.recId = window.BKStore.save({
         product: 'sinnyeon', title: '2027 신년운세', master: '백운 도사',

@@ -233,12 +233,16 @@
       badges: [{ t: B.stems[myStem].ko, k: 'gold' }, { t: B.stems[exStem].ko }],
       teaser: '나를 보는 상대의 눈과, 상대를 보는 내 눈이 다르다. 두 사람 일간의 관계가 <b class="mask">●</b>이라 처음 만난 자리에서 이미 <b class="mask">●</b> 쪽이 먼저 움직였다.',
       body:
-        '<p>' + e(myName) + '의 일간은 <b>' + Uu.STEMS[myStem] + ' ' + B.stems[myStem].ko + '</b> — ' + B.stems[myStem].img + '. ' + B.stems[myStem].self + '</p>' +
-        '<p>' + e(exName) + '의 일간은 <b>' + Uu.STEMS[exStem] + ' ' + B.stems[exStem].ko + '</b> — ' + B.stems[exStem].img + '. ' + B.stems[exStem].self + '</p>' +
-        '<p>두 사람 천간의 관계는 <b>' + sRel.label + '</b>다. ' + elementLine(my, ex) + '</p>' +
-        '<p>일지는 <b>' + Uu.BRANCHES[myB] + '</b>와 <b>' + Uu.BRANCHES[exB] + '</b>. ' +
-        (dRel.type === 'none' ? '특별한 합도 충도 없어, 서로의 사정을 천천히 알아 가는 사이.' : sRel.key === '생' ? '한쪽이 먼저 손을 내미는 자리에서 관계가 시작된다.' : '처음부터 서로의 결이 드러나 빨리 가까워지거나 빨리 어긋난다.') +
-        ' ' + B.branches[myB].self + ' ' + B.branches[exB].self + '</p>' +
+        (myStem === exStem
+          ? '<p>' + e(myName) + Uu.josa(myName, 'gwa') + ' ' + e(exName) + '의 일간이 모두 <b>' + Uu.STEMS[myStem] + ' ' + B.stems[myStem].ko + '</b> — ' + B.stems[myStem].img + '. ' + B.stems[myStem].self + '</p>'
+          : '<p>' + e(myName) + '의 일간은 <b>' + Uu.STEMS[myStem] + ' ' + B.stems[myStem].ko + '</b> — ' + B.stems[myStem].img + '. ' + B.stems[myStem].self + '</p>' +
+            '<p>' + e(exName) + '의 일간은 <b>' + Uu.STEMS[exStem] + ' ' + B.stems[exStem].ko + '</b> — ' + B.stems[exStem].img + '. ' + B.stems[exStem].self + '</p>') +
+        '<p>두 사람 천간의 관계는 <b>' + sRel.label + '</b>' + (/다$/.test(sRel.label) ? '.' : '이다.') + ' ' + elementLine(my, ex) + '</p>' +
+        (myB === exB
+          ? '<p>두 사람의 일지가 모두 <b>' + Uu.BRANCHES[myB] + '</b> — ' + B.branches[myB].img + '. ' + B.branches[myB].self + ' 같은 결이라 말하지 않아도 통하는 대신, 같은 자리에서 같이 막힌다.</p>'
+          : '<p>일지는 <b>' + Uu.BRANCHES[myB] + '</b>' + Uu.josa(Uu.BRANCHES_KO[myB], 'gwa') + ' <b>' + Uu.BRANCHES[exB] + '</b>. ' +
+            (dRel.type === 'none' ? '특별한 합도 충도 없어, 서로의 사정을 천천히 알아 가는 사이.' : sRel.key === '생' ? '한쪽이 먼저 손을 내미는 자리에서 관계가 시작된다.' : '처음부터 서로의 결이 드러나 빨리 가까워지거나 빨리 어긋난다.') +
+            ' ' + B.branches[myB].self + ' ' + B.branches[exB].self + '</p>') +
         '<blockquote>“' + (dRel.type === '합' || dRel.type === '삼합' ? '두 사람 사이에 줄이 이미 하나 걸려 있구나.' : '줄은 있는데, 한쪽이 자꾸 놓으려 하는구나.') + '”<span>— 청람 도령</span></blockquote>'
     });
 

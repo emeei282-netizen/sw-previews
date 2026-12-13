@@ -13,11 +13,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='4' fill='%2309090B' stroke='%23B93228' stroke-width='4'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' fill='%23B93228' text-anchor='middle'%3E%E7%99%BD%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="img/entry/sinnyeon-poster.webp">
 <link rel="stylesheet" href="fonts/noto-serif-kr.css">
-<link rel="stylesheet" href="css/style.css?v=20261214b">
-<link rel="stylesheet" href="css/funnel.css?v=20261214a">
-<link rel="stylesheet" href="css/entry.css?v=20261215a">
-<link rel="stylesheet" href="css/tabbar.css?v=20261214a">
-<script src="js/entry.js?v=20261215a"></script>
+<link rel="stylesheet" href="css/style.css?v=20261216a">
+<link rel="stylesheet" href="css/funnel.css?v=20261216a">
+<link rel="stylesheet" href="css/entry.css?v=20261216a">
+<link rel="stylesheet" href="css/profile.css?v=20261216a">
+<link rel="stylesheet" href="css/tabbar.css?v=20261216a">
+<script src="js/profile.js?v=20261216a"></script>
+<script src="js/entry.js?v=20261216a"></script>
 </head>
 <body>
 <div class="paper-grain" aria-hidden="true"></div>
@@ -146,10 +148,9 @@
         <form class="funnel__panel" id="sajuForm" novalidate>
           <div class="step" data-step="1" data-crop="50% 10%" data-q="너의 이름은 무엇이냐">
             <div class="field">
-              <label class="field__label" for="name">이름 또는 닉네임 <span>필수</span></label>
-              <input class="input" id="name" name="name" type="text" maxlength="12" placeholder="풀이에서 부를 이름" autocomplete="off" data-req data-req-msg="이름을 넣어 주게. 그 이름으로 부르겠네." aria-describedby="errName">
+              <label class="field__label" for="name">이름 <span>필수</span></label>
+              <input class="input" id="name" name="name" type="text" maxlength="12" placeholder="이름" autocomplete="off" data-req data-req-msg="이름을 넣어 주게. 그 이름으로 부르겠네." aria-describedby="errName">
               <p class="field__err" id="errName" hidden></p>
-              <p class="field__hint">실명이 아니어도 된다. 풀이에서 부를 이름이면 충분하다.</p>
             </div>
           </div>
 
@@ -468,14 +469,14 @@
 <script src="vendor/korean-lunar-calendar.min.js"></script>
 <script src="js/jeolgi.js"></script>
 <script src="js/manseryeok.js"></script>
-<script src="js/content.js?v=20261214b"></script>
-<script src="js/paid-stems.js?v=20261213h"></script>
-<script src="js/paid-gods.js?v=20261214c"></script>
-<script src="js/app.js?v=20261215a"></script>
-<script src="js/store.js?v=20261214a"></script>
-<script src="js/funnel.js?v=20261214a"></script>
-<script src="js/sinnyeon-funnel.js?v=20261215a"></script>
-<script src="js/tabbar.js?v=20261214a"></script>
-<script src="js/entries.js?v=20261215a"></script>
+<script src="js/content.js?v=20261216a"></script>
+<script src="js/paid-stems.js?v=20261216a"></script>
+<script src="js/paid-gods.js?v=20261216a"></script>
+<script src="js/app.js?v=20261216a"></script>
+<script src="js/store.js?v=20261216a"></script>
+<script src="js/funnel.js?v=20261216a"></script>
+<script src="js/sinnyeon-funnel.js?v=20261216a"></script>
+<script src="js/tabbar.js?v=20261216a"></script>
+<script src="js/entries.js?v=20261216a"></script>
 </body>
 </html>

@@ -441,7 +441,7 @@
     var nameEl = $('#name');
     var name = (nameEl.value || '').trim();
     if (!name) {
-      fieldError('#errName', '이름 또는 닉네임을 넣어 주세요. 풀이에서 이 이름으로 부릅니다.', nameEl);
+      fieldError('#errName', '이름을 넣어 주세요.', nameEl);
       return;
     }
     if (name.length > 12) name = name.slice(0, 12);
@@ -466,7 +466,7 @@
       var exNameEl = $('#exName');
       exName = ((exNameEl && exNameEl.value) || '').trim();
       if (!exName) {
-        fieldError('#errExName', '상대방 이름 또는 호칭을 넣어 주세요. 이름을 몰라도 부르던 호칭이면 됩니다.', exNameEl);
+        fieldError('#errExName', '상대방 이름을 넣어 주세요.', exNameEl);
         return;
       }
       if (exName.length > 12) exName = exName.slice(0, 12);
@@ -500,6 +500,14 @@
     state.my = my; state.ex = ex;
     state.myName = name; state.exName = exName;
 
+    /* 내 사주 프로필 — 이 기기에만 (localStorage). 다음부터 오늘의 운세는 바로, 다른 상품은 한 번에 채운다. */
+    if (global.BKProfile) {
+      global.BKProfile.set({
+        name: name, gender: state.gender, cal: state.cal, leap: state.leap,
+        y: d1.y, m: d1.m, d: d1.d, hour: hour
+      });
+    }
+
     var ctx = ctxFor(cfg, { my: my, ex: ex, myName: name, exName: exName, myGender: state.gender, exGender: state.exGender });
     var analysis;
     try {
@@ -518,6 +526,12 @@
       people.push(pa);
     }
     if (global.BKStore) {
+      if (state.auto) {
+        /* 저장된 정보로 바로 연 경우 — 같은 날 기록을 덮어쓴다(보관함이 쌓이지 않게) */
+        var prevDay = global.BKStore.latest('daily');
+        var todayStamp = global.BKStore.stamp(new Date().toISOString());
+        if (prevDay && prevDay.stamp === todayStamp) state.recId = prevDay.id;
+      }
       state.recId = global.BKStore.save({
         id: state.recId,
         product: cfg.id,
@@ -537,9 +551,83 @@
       var res = $('#result');
       if (res) { res.hidden = false; }
       document.body.classList.add('is-result');
+      if (state.auto) renderProfileBar();
       window.scrollTo({ top: 0, behavior: 'auto' });
       setTimeout(animateGauge, 140);
     });
+  }
+
+  /* ── 저장된 내 사주 (오늘의 운세 재방문) ── */
+  function removeProfileBar() {
+    var bar = $('#pfBar');
+    if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+  }
+
+  function switchToForm() {
+    var res = $('#result');
+    if (res) res.hidden = true;
+    var loading = $('#loading');
+    if (loading) loading.hidden = true;
+    document.body.classList.remove('is-result');
+    removeProfileBar();
+    state.auto = false;
+    /* 로딩 중 숨겼던 섹션을 되돌린다 */
+    ['#formSec', '#introParts', '.pd-hero'].forEach(function (sel) {
+      var el = $(sel);
+      if (el && el.style) el.style.display = '';
+    });
+    if (global.BKProfile) global.BKProfile.fillForm();
+    var sec = $('#formSec');
+    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    toast('이름과 생일을 고쳐 다시 볼 수 있습니다.');
+  }
+
+  function dropProfile() {
+    if (global.BKProfile) global.BKProfile.clear();
+    removeProfileBar();
+    toast('저장한 정보를 지웠습니다. 다음부터는 직접 입력합니다.');
+  }
+
+  function renderProfileBar() {
+    var res = $('#result');
+    if (!res) return;
+    removeProfileBar();
+    var p = global.BKProfile && global.BKProfile.get();
+    var meta = p ? (global.BKProfile.birth(p) + ' · ' + global.BKProfile.hourKo(p.hour)) : '';
+    var bar = document.createElement('div');
+    bar.className = 'pf-bar';
+    bar.id = 'pfBar';
+    bar.innerHTML = '<p class="pf-bar__k">저장된 내 정보로 바로 봤어요 — <b>' + esc(state.myName) + '</b>' +
+      (meta ? ' ' + esc(meta) : '') + '</p>' +
+      '<span class="pf-bar__acts">' +
+        '<button type="button" data-pf-edit>정보 바꾸기</button>' +
+        '<button type="button" data-pf-del>저장 삭제</button>' +
+      '</span>';
+    var wrap = res.querySelector('.wrap');
+    if (wrap) wrap.insertBefore(bar, wrap.firstChild);
+    var edit = bar.querySelector('[data-pf-edit]');
+    if (edit) edit.addEventListener('click', switchToForm);
+    var del = bar.querySelector('[data-pf-del]');
+    if (del) del.addEventListener('click', dropProfile);
+  }
+
+  function autoRun() {
+    if (!PRODUCT || PRODUCT.id !== 'daily') return false;
+    if (!inited) { state.autoPending = true; return false; }
+    if (state.autoDone) return false;
+    var p = global.BKProfile && global.BKProfile.get();
+    if (!p) return false;
+    if (!global.BKProfile.fillForm(p)) return false;
+    state.autoDone = true;
+    state.auto = true;
+    state.worry = state.worry || '오늘 하루';
+    var f = $('#sajuForm');
+    if (!f) return false;
+    try {
+      if (typeof f.requestSubmit === 'function') f.requestSubmit();
+      else f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    } catch (e) { }
+    return true;
   }
 
   var loadTimer = null;
@@ -818,6 +906,7 @@
   };
 
   var PRODUCT = null;
+  var inited = false;
 
   function init() {
     PRODUCT = global.BK_PRODUCT;
@@ -844,6 +933,9 @@
       $$('.lib-unsupported').forEach(function (el) { el.hidden = false; });
     }
     if (PRODUCT.onReady) PRODUCT.onReady({ util: U, state: state, toast: toast });
+    if (global.BKProfile) global.BKProfile.mountLoader();
+    inited = true;
+    if (state.autoPending) { state.autoPending = false; autoRun(); }
   }
 
   global.BKRead = {
@@ -852,7 +944,9 @@
     init: init,
     buildChartOf: buildChartOf,
     renderTeaser: renderTeaser,
-    toast: toast
+    toast: toast,
+    autoRun: autoRun,
+    profileBar: renderProfileBar
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

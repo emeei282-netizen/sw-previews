@@ -13,11 +13,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='4' fill='%230A0B10' stroke='%23C84B61' stroke-width='4'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='32' fill='%23C84B61' text-anchor='middle'%3E%E7%B7%A3%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="img/entry/reunion-poster.webp">
 <link rel="stylesheet" href="fonts/noto-serif-kr.css">
-<link rel="stylesheet" href="css/reunion.css?v=20261215a">
-<link rel="stylesheet" href="css/funnel.css?v=20261214a">
-<link rel="stylesheet" href="css/entry.css?v=20261215a">
-<link rel="stylesheet" href="css/tabbar.css?v=20261214a">
-<script src="js/entry.js?v=20261215a"></script>
+<link rel="stylesheet" href="css/reunion.css?v=20261216a">
+<link rel="stylesheet" href="css/funnel.css?v=20261216a">
+<link rel="stylesheet" href="css/entry.css?v=20261216a">
+<link rel="stylesheet" href="css/profile.css?v=20261216a">
+<link rel="stylesheet" href="css/tabbar.css?v=20261216a">
+<script src="js/profile.js?v=20261216a"></script>
+<script src="js/entry.js?v=20261216a"></script>
 </head>
 <body class="is-toon">
 <div class="grain" aria-hidden="true"></div>
@@ -132,10 +134,9 @@
         <form class="funnel__panel" id="reunionForm" novalidate>
           <div class="step" data-step="1" data-crop="50% 16%" data-q="아가, 네 이름이 뭐니">
             <div class="field">
-              <label class="label" for="myName">내 이름 또는 호칭 <em>필수</em></label>
+              <label class="label" for="myName">내 이름 <em>필수</em></label>
               <input class="input" id="myName" name="myName" type="text" maxlength="12" placeholder="예: 지은, 나" autocomplete="off" data-req data-req-msg="이름을 적어 보렴. 그 이름으로 불러 줄게." aria-describedby="errMyName">
               <p class="field__err" id="errMyName" hidden></p>
-              <p class="step__hint">풀이에서 부를 이름이면 된다. 실명이 아니어도 된다.</p>
             </div>
           </div>
 
@@ -201,8 +202,8 @@
 
           <div class="step" data-step="4" data-who="ex" data-crop="50% 22%" data-q="그 사람은 뭐라고 부르니">
             <div class="field">
-              <label class="label" for="exName">상대방 이름 또는 호칭 <em>필수</em></label>
-              <input class="input" id="exName" name="exName" type="text" maxlength="12" placeholder="예: 그 사람, 민준, 걔" autocomplete="off" data-req data-req-msg="그 사람을 부르던 호칭을 적어 보렴." aria-describedby="errExName">
+              <label class="label" for="exName">상대방 이름 <em>필수</em></label>
+              <input class="input" id="exName" name="exName" type="text" maxlength="12" placeholder="이름" autocomplete="off" data-req data-req-msg="상대 이름을 적어 보렴." aria-describedby="errExName">
               <p class="field__err" id="errExName" hidden></p>
             </div>
 
@@ -406,11 +407,11 @@
 <script src="vendor/korean-lunar-calendar.min.js"></script>
 <script src="js/jeolgi.js"></script>
 <script src="js/manseryeok.js"></script>
-<script src="js/reunion.js?v=20261215a"></script>
-<script src="js/store.js?v=20261214a"></script>
-<script src="js/funnel.js?v=20261214a"></script>
-<script src="js/reunion-funnel.js?v=20261215a"></script>
-<script src="js/tabbar.js?v=20261214a"></script>
-<script src="js/entries.js?v=20261215a"></script>
+<script src="js/reunion.js?v=20261216a"></script>
+<script src="js/store.js?v=20261216a"></script>
+<script src="js/funnel.js?v=20261216a"></script>
+<script src="js/reunion-funnel.js?v=20261216a"></script>
+<script src="js/tabbar.js?v=20261216a"></script>
+<script src="js/entries.js?v=20261216a"></script>
 </body>
 </html>

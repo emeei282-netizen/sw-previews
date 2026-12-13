@@ -1305,7 +1305,7 @@
 
     var myNameEl = $('#myName');
     var myName = (myNameEl.value || '').trim();
-    if (!myName) { fieldError('#errMyName', '내 이름 또는 호칭을 넣어라. 풀이에서 이 이름으로 부른다.', myNameEl); return; }
+    if (!myName) { fieldError('#errMyName', '내 이름을 넣어라. 풀이에서 이 이름으로 부른다.', myNameEl); return; }
 
     var d1 = readDate(DATE_GROUPS[0]);
     var p1 = dateProblem(d1, state.myCal);
@@ -1313,7 +1313,7 @@
 
     var exNameEl = $('#exName');
     var exName = (exNameEl.value || '').trim();
-    if (!exName) { fieldError('#errExName', '상대방 이름 또는 호칭을 넣어라. 이름을 몰라도 부르던 호칭이면 된다.', exNameEl); return; }
+    if (!exName) { fieldError('#errExName', '상대방 이름을 넣어라.', exNameEl); return; }
 
     var unknown = $('#exUnknown').checked;
     var d2 = null;
@@ -1350,6 +1350,13 @@
 
     state.data = { my: my, ex: ex, myName: myName, exName: exName, myGender: state.myGender, exGender: state.exGender };
     state.worry = global.__bk_worry || '';
+    /* 내 사주 프로필 — 이 기기에만 (localStorage) */
+    if (global.BKProfile) {
+      global.BKProfile.set({
+        name: myName, gender: state.myGender, cal: state.myCal, leap: state.myLeap,
+        y: d1.y, m: d1.m, d: d1.d, hour: hour
+      });
+    }
     if (global.BKStore) {
       state.recId = global.BKStore.save({
         product: 'reunion', title: '재회 비책', master: '연화 할머니',
@@ -1508,6 +1515,7 @@
   function init() {
     buildToon();
     initForm();
+    if (window.BKProfile) window.BKProfile.mountLoader();
     /* 보관함에서 ?r=<id> 로 다시 연 경우: 웹툰 인트로를 건너뛰고 바로 결과로 */
     var reopen = /([?&])r=/.test(location.search);
     if (reopen) {
