@@ -598,7 +598,7 @@
     bar.className = 'pf-bar';
     bar.id = 'pfBar';
     bar.innerHTML = '<p class="pf-bar__k">저장된 내 정보로 바로 봤어요 — <b>' + esc(state.myName) + '</b>' +
-      (meta ? ' ' + esc(meta) : '') + '</p>' +
+      (meta ? ' · ' + esc(meta) : '') + '</p>' +
       '<span class="pf-bar__acts">' +
         '<button type="button" data-pf-edit>정보 바꾸기</button>' +
         '<button type="button" data-pf-del>저장 삭제</button>' +
