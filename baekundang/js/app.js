@@ -131,6 +131,64 @@
     initReveal();
     initSticky();
     initHeroVideo();
+    initVoice();
+  }
+
+  /* ── 도사 목소리 ─────────────────────── */
+  var voice = { btn: null, audio: null, label: null, on: false };
+
+  function initVoice() {
+    voice.btn = $('#voiceBtn');
+    voice.audio = $('#voiceAudio');
+    voice.label = $('#voiceLabel');
+    if (!voice.btn || !voice.audio) return;
+
+    voice.audio.volume = 0.9;
+    voice.btn.addEventListener('click', toggleVoice);
+    voice.audio.addEventListener('ended', function () { setVoice(false); });
+    voice.audio.addEventListener('error', function () {
+      setVoice(false);
+      voice.btn.hidden = true;
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && voice.on) setVoice(false);
+    });
+    window.addEventListener('pagehide', function () { pauseVoice(); });
+  }
+
+  function toggleVoice() {
+    if (voice.on) { setVoice(false); return; }
+    try {
+      if (voice.audio.ended || voice.audio.currentTime > 0) voice.audio.currentTime = 0;
+    } catch (e) {}
+    var p = voice.audio.play();
+    if (p && p.then) {
+      p.then(function () { setVoice(true); }).catch(function () { setVoice(false); });
+    } else {
+      setVoice(true);
+    }
+  }
+
+  function pauseVoice() {
+    if (!voice.audio) return;
+    voice.audio.pause();
+    try { voice.audio.currentTime = 0; } catch (e) {}
+  }
+
+  function setVoice(on) {
+    voice.on = !!on;
+    if (!on) pauseVoice();
+    if (voice.btn) {
+      voice.btn.classList.toggle('is-on', !!on);
+      voice.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      voice.btn.setAttribute('aria-label', on ? '도사 목소리 끄기' : '백운 도사 목소리 듣기');
+    }
+    if (voice.label) voice.label.textContent = on ? '소리 끄기' : '도사 목소리 듣기';
+  }
+
+  function stopVoice() {
+    if (!voice.audio) return;
+    setVoice(false);
   }
 
   function rebuildDays() {
@@ -185,6 +243,7 @@
     state.hour = hour;
     state.name = ($('#name').value || '').trim();
 
+    stopVoice();
     $('#landing') && $('#landing').remove();
     $$('.section--teaser .almanac').forEach(function (n) { n.style.display = 'none'; });
     document.title = '백운당 · ' + (state.name || '당신') + '의 2027 신년운세';

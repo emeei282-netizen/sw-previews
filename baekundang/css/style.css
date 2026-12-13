@@ -213,6 +213,53 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; margin: 0; letter-
   text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 18px rgba(0, 0, 0, .85);
 }
 .hero .btn--primary { width: 100%; }
+
+/* 도사 목소리 토글 */
+.voice {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; margin: -2px 0 16px; padding: 0 15px 0 12px;
+  border: 1px solid rgba(212, 180, 117, .34); border-radius: 999px;
+  background: rgba(9, 9, 11, .46);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--gold-2);
+  font-family: var(--sans); font-size: 13.5px; font-weight: 500;
+  letter-spacing: .01em; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .05);
+  transition: border-color .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease, transform .12s ease;
+}
+.voice:hover { border-color: rgba(212, 180, 117, .62); background: rgba(212, 180, 117, .1); }
+.voice:active { transform: translateY(1px); }
+.voice:focus-visible { outline: 2px solid rgba(212, 180, 117, .72); outline-offset: 3px; }
+.voice.is-on {
+  color: #F4E5C6;
+  border-color: rgba(212, 180, 117, .74);
+  background: rgba(212, 180, 117, .14);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(212, 180, 117, .16);
+}
+.voice__ico { display: inline-flex; width: 18px; height: 18px; flex: none; }
+.voice__ico svg { width: 18px; height: 18px; display: block; }
+.voice__ico-off { display: none; }
+.voice.is-on .voice__ico-on { display: none; }
+.voice.is-on .voice__ico-off { display: block; }
+.voice__label { line-height: 1; }
+.voice__eq {
+  display: inline-flex; align-items: center; gap: 2.5px;
+  height: 12px; width: 14px; margin-left: 1px;
+  opacity: 0; transition: opacity .25s ease;
+}
+.voice__eq i {
+  width: 2px; height: 10px; border-radius: 2px; background: currentColor;
+  transform: scaleY(.3); transform-origin: 50% 50%;
+}
+.voice.is-on .voice__eq { opacity: .9; }
+.voice.is-on .voice__eq i { animation: voiceEq 1.05s ease-in-out infinite; }
+.voice.is-on .voice__eq i:nth-child(2) { animation-delay: .16s; }
+.voice.is-on .voice__eq i:nth-child(3) { animation-delay: .32s; }
+.voice.is-on .voice__eq i:nth-child(4) { animation-delay: .48s; }
+@keyframes voiceEq {
+  0%, 100% { transform: scaleY(.3); }
+  50% { transform: scaleY(1); }
+}
 .hero__fine {
   margin: 12px 0 0; font-size: 13.5px; color: #C7C9D6;
   text-align: center; letter-spacing: .01em;
@@ -726,4 +773,5 @@ select.input {
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   html { scroll-behavior: auto; }
   .hero__video { display: none; }
+  .voice.is-on .voice__eq i { animation: none; transform: scaleY(.7); }
 }

@@ -2,10 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#09090B">
 <title>백운당 · 2027 정미년 신년운세</title>
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="description" content="백운 도사가 직접 짚는 2027 정미년 신년운세. 만세력으로 사주 여덟 글자와 오행을 세우고, 내년에 문이 열리는 달을 짚어드립니다.">
 <meta property="og:title" content="백운당 · 2027 정미년 신년운세">
 <meta property="og:description" content="2027년, 움직여도 되는 때와 버텨야 하는 때. 사주 여덟 글자와 오행까지 무료로.">
@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='4' fill='%2309090B' stroke='%23B93228' stroke-width='4'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' fill='%23B93228' text-anchor='middle'%3E%E7%99%BD%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="img/master.png">
 <link rel="stylesheet" href="fonts/noto-serif-kr.css">
-<link rel="stylesheet" href="css/style.css?v=20261213d">
+<link rel="stylesheet" href="css/style.css?v=20261213e">
 </head>
 <body>
 <div class="paper-grain" aria-hidden="true"></div>
@@ -45,6 +45,23 @@
         <span class="hero__title-lg">신점사주</span>
       </h1>
       <p class="hero__sub">2027 정미년, 네 여덟 글자에서 문이 열리는 달을 짚어준다.</p>
+
+      <button class="voice" id="voiceBtn" type="button" aria-pressed="false" aria-label="백운 도사 목소리 듣기">
+        <span class="voice__ico" aria-hidden="true">
+          <svg class="voice__ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9.5h3l4.2-3.4c.5-.4 1.3-.1 1.3.6v10.6c0 .7-.8 1-1.3.6L7 14.5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z"/>
+            <path d="M16.4 9.2a4 4 0 0 1 0 5.6"/>
+            <path d="M19 6.6a7.5 7.5 0 0 1 0 10.8"/>
+          </svg>
+          <svg class="voice__ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9.5h3l4.2-3.4c.5-.4 1.3-.1 1.3.6v10.6c0 .7-.8 1-1.3.6L7 14.5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z"/>
+            <path d="m16.5 9.5 5 5m0-5-5 5"/>
+          </svg>
+        </span>
+        <span class="voice__label" id="voiceLabel">도사 목소리 듣기</span>
+        <span class="voice__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <audio id="voiceAudio" src="img/master-voice.mp3" preload="auto"></audio>
 
       <button class="btn btn--primary" data-scroll="form">신점사주 지금 받아보기</button>
       <p class="hero__fine">사주 여덟 글자와 오행까지 무료 · 깊은 풀이는 마음에 들 때만</p>
@@ -432,6 +449,6 @@
 <script src="js/jeolgi.js"></script>
 <script src="js/manseryeok.js"></script>
 <script src="js/content.js"></script>
-<script src="js/app.js"></script>
+<script src="js/app.js?v=20261213e"></script>
 </body>
 </html>
