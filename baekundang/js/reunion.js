@@ -888,7 +888,8 @@
   function part1(a, myName, exName) {
     var S = MY[M.STEMS[a.myStem]];
     var body = [];
-    body.push(P('<b class="rose">' + esc(myName) + '</b>의 일간은 <b>' + M.STEMS[a.myStem] + elHa(a.myElem) + '(' + M.STEMS_KO[a.myStem] + a.myElem + ')</b>다. ' + S.self));
+    /* S.self의 첫문장("네 일간은 경금이다.")은 앞에서 이미 말했으므로 덜어낸다 */
+    body.push(P('<b class="rose">' + esc(myName) + '</b>의 일간은 <b>' + M.STEMS[a.myStem] + elHa(a.myElem) + '(' + M.STEMS_KO[a.myStem] + a.myElem + ')</b>이다. ' + S.self.replace(/^네 일간은 [^.]+\.\s*/, '')));
     body.push(P(S.love + ' ' + (a.known
       ? '그리고 그 상대가 누구였는지, 할미가 그 사람 명식도 폈다. ' + EX[M.STEMS[a.exStem]].read
       : unknownExBrief(a))));
@@ -923,7 +924,7 @@
     ]));
     body.push(GQ(a.known ? '“그 사람도 너처럼 밤을 새운다. 다만 티를 안 낼 뿐이다.”' : '“그 사람 속은 못 본다. 네 속은 봤다. 그걸로 충분하다.”', '白雲堂 할미'));
     return part(2, '지금 그 사람의 속마음과<br>현재 상태', '연락이 없어도 마음은 있다', [
-      B(a.known ? '그 사람 · ' + (a.exBranch != null ? M.BRANCHES_KO[a.exBranch] + '일' : '') : '상대 미상'),
+      B(a.known ? '그 사람 · ' + (a.exBranch != null ? M.BRANCHES[a.exBranch] + '일' : '') : '상대 미상'),
       B(a.band.label, 'rose')
     ], body.join(''));
   }
@@ -1083,7 +1084,7 @@
       part3(a, myName, exName),
       part4(a, myName, exName),
       part5(a, myName, exName),
-      part6(a, myName, exName),
+      part6(a, exName),
       part7(a, myName, exName)
     ].join('');
   }
