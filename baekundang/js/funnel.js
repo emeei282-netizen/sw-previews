@@ -219,5 +219,14 @@
     return API.active;
   }
 
+  /* 버튼·링크를 누를 때 입력칸에 남은 포커스를 풀어 모바일 키보드를 닫는다 (모든 페이지 공통) */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t !== document.body) {
+      if (t.tagName === 'BUTTON' || t.tagName === 'A') { closeKeyboard(); return; }
+      t = t.parentNode;
+    }
+  }, true);
+
   global.Funnel = { init: init, values: values, get active() { return API.active; } };
 })(window);
