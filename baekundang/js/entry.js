@@ -142,7 +142,7 @@
             '<span class="et__ticks" id="etTicks">' + dots + '</span></span>' +
           '<button class="et__next" type="button" id="etNext">다음</button>' +
         '</div>' +
-        '<div class="et__end" id="etEnd">' +
+        '<div class="et__end" id="etEnd" hidden>' +
           '<button class="et__endbtn" type="button" id="etEndBtn">' + (c.endLabel || '사주 넣기') + '</button>' +
           '<p class="et__endfine">' + (c.endFine || '이름과 태어난 날만 있으면 된다') + '</p>' +
         '</div>' +
@@ -152,6 +152,8 @@
   /* ── 동작 ───────────────────────────────── */
   function renderCut() {
     var k = CFG.cuts[ci];
+    var endBox = DOC.getElementById('etEnd');
+    if (endBox) endBox.hidden = true;
     cuts.forEach(function (el, i) {
       el.classList.toggle('is-on', i === ci);
       el.classList.toggle('is-prev', i < ci);
@@ -172,12 +174,20 @@
     if (!elToon || elToon.hidden) return;
     if (elToon.classList.contains('has-end')) { finish(); return; }
     if (ci < CFG.cuts.length - 1) { ci += 1; renderCut(); return; }
+    var endBox = DOC.getElementById('etEnd');
+    if (endBox) endBox.hidden = false;
     elToon.classList.add('has-end');
   }
 
   function prev() {
-    if (!elToon || elToon.hidden || ci === 0) return;
-    if (elToon.classList.contains('has-end')) { elToon.classList.remove('has-end'); return; }
+    if (!elToon || elToon.hidden) return;
+    if (elToon.classList.contains('has-end')) {
+      var endBox = DOC.getElementById('etEnd');
+      if (endBox) endBox.hidden = true;
+      elToon.classList.remove('has-end');
+      return;
+    }
+    if (ci === 0) return;
     ci -= 1;
     renderCut();
   }
