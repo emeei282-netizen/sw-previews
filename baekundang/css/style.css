@@ -170,7 +170,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; margin: 0; letter-
   content: ''; position: absolute; inset: 0;
   background:
     linear-gradient(180deg, rgba(9, 9, 11, .85) 0%, rgba(9, 9, 11, .32) 10%, rgba(9, 9, 11, 0) 24%),
-    linear-gradient(180deg, rgba(9, 9, 11, 0) 26%, rgba(9, 9, 11, .52) 44%, rgba(9, 9, 11, .88) 58%, rgba(9, 9, 11, .97) 70%, #09090B 82%),
+    linear-gradient(180deg, rgba(9, 9, 11, 0) 26%, rgba(9, 9, 11, .58) 44%, rgba(9, 9, 11, .93) 58%, rgba(9, 9, 11, .985) 70%, #09090B 82%),
     radial-gradient(120% 52% at 50% 102%, rgba(9, 9, 11, .9), rgba(9, 9, 11, 0) 72%),
     linear-gradient(90deg, rgba(9, 9, 11, .42) 0%, rgba(9, 9, 11, 0) 26%, rgba(9, 9, 11, 0) 74%, rgba(9, 9, 11, .42) 100%);
 }
@@ -704,15 +704,14 @@ select.input {
   }
   .wrap { max-width: 460px; padding: 0 26px; }
   .hero { min-height: 720px; min-height: 100svh; }
-  /* 큰 화면: 화면을 꽉 채우되 얼굴·상반신이 잘리지 않게 세로 기준으로 크게 */
+  /* 큰 화면: 인물이 화면을 꽉 채우도록 cover (얼굴·상반신 중심) */
   .hero__media img,
-  .hero__media video { object-fit: contain; object-position: 50% 100%; }
+  .hero__media video { object-fit: cover; object-position: 50% 18%; }
   .hero__media img { position: relative; z-index: 1; }
-  .hero__media video { z-index: 2; filter: contrast(1.06) saturate(.94) brightness(.94); }
+  .hero__media video { z-index: 2; filter: contrast(1.06) saturate(.94) brightness(.86); }
   .hero__media::before {
-    content: ''; position: absolute; inset: -8%; z-index: 0;
-    background: url("../img/master-scene.png") 50% 26% / cover no-repeat;
-    filter: blur(30px) brightness(.34) saturate(.85);
+    content: ''; position: absolute; inset: 0; z-index: 3;
+    background: linear-gradient(90deg, rgba(9, 9, 11, .5) 0%, rgba(9, 9, 11, 0) 12%, rgba(9, 9, 11, 0) 88%, rgba(9, 9, 11, .5) 100%);
   }
   .hero__media::before {
     content: ''; position: absolute; inset: 0; z-index: 2;
