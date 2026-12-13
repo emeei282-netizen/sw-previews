@@ -557,8 +557,16 @@
      6. 사주 계산 보조
      ══════════════════════════════════════════ */
   var STEM_HAP = { 0: 5, 1: 6, 2: 7, 3: 8, 4: 9, 5: 0, 6: 1, 7: 2, 8: 3, 9: 4 };
-  var REL_POINT = { '합': 16, '삼합': 13, '충': 8, '해': 3, '형': -6, '원진': -8 };
 
+  /* 관계마다 무게를 벌려 둔다. 일지 관계가 뼈대고, 천간·보조 지지·오행·인연 별·세운이
+     살을 붙인다. 무게를 좁게 두면 궁합이 달라도 같은 대역에 몰리므로 크게 벌렸다. */
+  var BR_POINT = { '합': 14, '삼합': 11, '충': 5, '해': 1, 'none': 0, '형': -9, '원진': -11 };
+  var STEM_POINT = { '합': 13, '생_in': 8, '생_out': 6, '비': 3, '극_in': -8, '극_out': -8 };
+  var AUX_POINT = { '합': 4, '삼합': 3, '충': 1, '해': 0, 'none': 0, '형': -2, '원진': -3 };
+  var SW_BRANCH = { '합': 5, '삼합': 4, '충': 2, '해': -1, 'none': 0, '형': -3, '원진': -4 };
+  var SW_STEM = { '합': 4, '생_in': 3, '생_out': 3, '비': 1, '극_in': -3, '극_out': -3 };
+  var SW_ALL = { '합': 2.2, '삼합': 1.8, '충': 0.9, '해': 0.3, '형': -1.6, '원진': -1.8 };
+  var LOVE_GODS = ['정관', '편관', '정재', '편재'];
   function stemRel(a, b) {
     if (STEM_HAP[a] === b) return { type: '합' };
     var ea = M.STEM_ELEM[a], eb = M.STEM_ELEM[b];
@@ -591,31 +599,73 @@
     return { counts: c, total: total };
   }
 
+  function num(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function relType(x, y) {
+    var r = M.branchRelation(x, y);
+    return r ? r.type : 'none';
+  }
+  function stemKey(a, b) {
+    var r = stemRel(a, b);
+    return r.type + (r.dir ? '_' + r.dir : '');
+  }
+
+  /* 두 원국을 맞대어 본 값. 0이면 흔한 사이, +면 붙는 사이, -면 어긋난 사이. */
+  function pairRaw(my, ex) {
+    var t = 0;
+    t += BR_POINT[relType(my.pillars.day.branch, ex.pillars.day.branch)] || 0;
+    t += STEM_POINT[stemKey(my.dayMaster.stem, ex.dayMaster.stem)] || 0;
+
+    var aux = 0;
+    ['month', 'year'].forEach(function (k) {
+      aux += AUX_POINT[relType(my.pillars[k].branch, ex.pillars[k].branch)] || 0;
+    });
+    t += num(aux - 1, -7, 7);
+
+    var exEls = chartElems(ex), myEls = chartElems(my);
+    var fill = my.counts.missing.filter(function (e) { return exEls.indexOf(e) >= 0; }).length;
+    var comp = ex.counts.missing.filter(function (e) { return myEls.indexOf(e) >= 0; }).length;
+    t += num((fill - 1) * 2.5, -2.5, 7.5) + num((comp - 1) * 1, -1, 2);
+
+    t += num((romanceStars(my).total - 2.5) * 1.5, -4, 6) +
+      num((romanceStars(ex).total - 2.5) * 0.8, -2, 3);
+
+    var sw = M.saewoon(2027);
+    t += SW_BRANCH[relType(my.pillars.day.branch, sw.branch)] || 0;
+    t += SW_STEM[stemKey(my.dayMaster.stem, sw.stem)] || 0;
+    return t;
+  }
+
+  /* 상대 생일 미상 — 내 배우자궁과 2027 정미년(丁未) 세운의 관계로 잰다.
+     사주가 반쪽이라 폭도 반쪽으로 줄여 잡는다. */
+  function aloneRaw(my) {
+    var sw = M.saewoon(2027);
+    var t = 0.9 * (BR_POINT[relType(my.pillars.day.branch, sw.branch)] || 0);
+
+    var all = 0;
+    (M.relationsWith(my, sw.branch) || []).forEach(function (r) {
+      if (r.pillars.indexOf('day') >= 0) return; /* 일지는 위에서 이미 셌다 */
+      all += (SW_ALL[r.type] || 0) * r.count;
+    });
+    t += num(all, -7, 7);
+    t += SW_STEM[stemKey(my.dayMaster.stem, sw.stem)] || 0;
+
+    var swEls = [M.STEM_ELEM[sw.stem], M.BRANCH_ELEM[sw.branch]];
+    var fill = my.counts.missing.filter(function (e) { return swEls.indexOf(e) >= 0; }).length;
+    t += num((fill - 0.7) * 3, -2, 6);
+
+    t += num((romanceStars(my).total - 2.5) * 1.5, -4, 6);
+
+    if (LOVE_GODS.indexOf(M.tenGod(my.dayMaster.stem, sw.stem)) >= 0) t += 3;
+    if (LOVE_GODS.indexOf(M.tenGod(my.dayMaster.stem, M.BRANCH_MAIN_STEM[sw.branch])) >= 0) t += 2;
+    return t;
+  }
+
+  /* 100점은 두 사주가 완전히 맞물린 자리, 0점은 완전히 어긋난 자리.
+     두 사주를 다 아는 경우 25~91, 반쪽만 아는 경우 32~82로 갈리게 잡았다. */
   function scoreOf(a) {
-    var s = 52;
-    var my = a.my, ex = a.ex;
-    if (ex) {
-      var key = a.branchRel ? a.branchRel.type : 'none';
-      s += (REL_POINT[key] != null ? REL_POINT[key] : 4);
-      if (a.stemRel.type === '합') s += 11;
-      else if (a.stemRel.type === '생') s += 6;
-      else if (a.stemRel.type === '극') s -= 4;
-      else s += 3;
-      var exEls = chartElems(ex);
-      var fills = my.counts.missing.filter(function (e) { return exEls.indexOf(e) >= 0; });
-      if (fills.length) s += 5;
-      if (my.dayMaster.stem === ex.dayMaster.stem) s += 2;
-      s = Math.max(34, Math.min(89, s));
-    } else {
-      s = 54;
-      var r = a.romance.total;
-      s += r >= 3 ? 7 : (r >= 1 ? 4 : 0);
-      var myRel = M.branchRelation(my.pillars.day.branch, M.saewoon(2027).branch);
-      if (myRel && myRel.type === '합') s += 4;
-      if (myRel && (myRel.type === '형' || myRel.type === '원진')) s -= 4;
-      s = Math.max(46, Math.min(74, s));
-    }
-    return s;
+    if (a.ex) return num(Math.round(59 + 1.15 * pairRaw(a.my, a.ex)), 25, 91);
+    var t = aloneRaw(a.my);
+    return num(Math.round(56 + 1.3 * Math.max(t, 0) + 1.65 * Math.min(t, 0)), 32, 82);
   }
 
   function bandOf(score) {
@@ -809,7 +859,7 @@
         '<p class="gauge__read"><b>' + a.band.label + '</b> — ' + a.band.read + '</p>' +
         '<p class="gauge__note">' + (known
           ? '이 수치는 두 사주의 관계를 숫자로 옮긴 것이다. 사람의 마음과 선택은 사주 밖에 있다.'
-          : '상대 사주를 모르니 반쪽만 본 수치다. 네 배우자궁과 인연의 별로 잰 값이다.') + '</p>' +
+          : '상대 사주를 모르니 반쪽만 본 수치다. 네 배우자궁과 2027 세운, 인연의 별로 잰 값이다.') + '</p>' +
       '</div>';
 
     var myLine = '<p><b>내 일주 — ' + a.myGanji + '(' + M.STEMS_KO[a.myStem] + M.BRANCHES_KO[a.myBranch] + ') · ' + MY[M.STEMS[a.myStem]].title + '</b><br>' +
@@ -996,7 +1046,7 @@
     body.push(P('그리고 이 점수는 오늘의 값이다. 사람의 마음은 계절을 탄다. 지금 오십인 끈이 여름에 칠십이 되기도 하고, ' +
       '지금 팔십인 끈이 한 번의 말로 사십이 되기도 한다. 그래서 점수를 믿되 점수에 기대지는 마라. 점수는 네가 어디를 봐야 하는지 알려주는 표지판이지, 결론이 아니다.'));
     var verdict = '<div class="verdict"><span class="verdict__num">' + pct + '<small>/100</small></span>' +
-      '<p><b>' + a.band.label + '</b>' + (a.known ? esc(exName) + '과의 끈 · ' + REL[a.relKey].short : '네 배우자궁과 인연의 별로 본 값') + '</p></div>';
+      '<p><b>' + a.band.label + '</b>' + (a.known ? esc(exName) + '과의 끈 · ' + REL[a.relKey].short : '네 배우자궁과 세운으로 본 값') + '</p></div>';
     return part(6, '재회 가능성과<br>인연의 무게', '끈이 얼마나 붙어 있는지', [
       B(pct + '점', 'rose'), B(a.band.label, 'amber'), B(a.known ? REL[a.relKey].short : '반쪽 계산')
     ], body.join('') + verdict);
