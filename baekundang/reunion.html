@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0B10">
+<meta name="robots" content="noindex, nofollow">
+<title>백운당 · 재회운 — 그 사람, 다시 오는가</title>
+<meta name="description" content="헤어진 그 사람과의 인연을 두 사람의 사주로 짚는 백운당 재회운. 할머니가 밤의 명식에서 끊어진 끈과 다시 이어질 때를 읽어드립니다.">
+<meta property="og:title" content="백운당 · 재회운">
+<meta property="og:description" content="아가야, 그 사람 다시 온다. 다만, 때가 있어. 두 사람의 사주로 보는 재회운.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='4' fill='%230A0B10' stroke='%23C84B61' stroke-width='4'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='32' fill='%23C84B61' text-anchor='middle'%3E%E7%B7%A3%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/noto-serif-kr.css">
+<link rel="stylesheet" href="css/reunion.css?v=20261213a">
+</head>
+<body class="is-toon">
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ══ 웹툰 인트로 ═══════════════════════════ -->
+<div class="toon" id="toon" role="dialog" aria-modal="true" aria-label="재회운 스토리 인트로">
+  <div class="toon__stage" id="toonStage">
+    <div id="toonCuts"></div>
+    <button class="toon__tap" id="toonTap" type="button" aria-label="다음 대사 보기"></button>
+    <div class="toon__frame" aria-hidden="true"></div>
+
+    <div class="toon__box">
+      <p class="toon__who" id="toonWho"></p>
+      <p class="toon__line" id="toonLine" aria-live="polite"></p>
+    </div>
+
+    <div class="toon__ui">
+      <button class="toon__back" id="toonBack" type="button" aria-label="이전 컷">‹</button>
+      <button class="toon__skip" id="toonSkip" type="button">스토리 스킵</button>
+    </div>
+
+    <div class="toon__prog" aria-label="스토리 진행">
+      <span><b id="toonNum">1</b> / 6</span>
+      <span class="toon__ticks" id="toonTicks" aria-hidden="true"></span>
+    </div>
+
+    <div class="toon__end" id="toonEnd">
+      <button class="btn btn--rose" id="toonGo" type="button">명식 펼쳐보기</button>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ══ 히어로 ═════════════════════════════ -->
+  <section class="hero" id="top">
+    <div class="hero__bg" aria-hidden="true">
+      <img src="img/reunion/cut6-embers.jpg" alt="" fetchpriority="high" decoding="async">
+    </div>
+
+    <header class="re-topbar">
+      <div class="re-brand">
+        <span class="re-brand__seal" aria-hidden="true"><span>白</span><span>雲</span><span>堂</span><span>緣</span></span>
+        <span class="re-brand__name">백운당</span>
+      </div>
+      <nav class="topnav" aria-label="백운당 페이지">
+        <a href="index.html">2027 신년운세</a>
+        <span class="topnav__dot" aria-hidden="true">·</span>
+        <a href="reunion.html" class="is-on" aria-current="page">재회운</a>
+      </nav>
+    </header>
+
+    <div class="hero__body wrap">
+      <p class="hero__kick">白雲堂 · 緣</p>
+      <h1 class="hero__title"><small>헤어진 그 사람</small><strong>재회운</strong></h1>
+      <p class="hero__sub">밤에만 오는 손님, 할미가 짚어준다.<br>두 사람 사주에 남은 끈이 아직 붙어 있는지.</p>
+
+      <blockquote class="hero__quote">“아가야, 그 사람 다시 온다.<br>다만, 때가 있어.”<span>— 白雲堂 할머니</span></blockquote>
+
+      <button class="btn btn--rose" id="openStory" type="button">재회 비책 열어보기</button>
+      <a class="hero__again" href="#form">인트로 건너뛰고 사주 넣기 →</a>
+      <p class="hero__fine">두 사람의 사주로 보는 재회운 · 마음에 들 때만 펼치는 일곱 자리</p>
+    </div>
+  </section>
+
+  <!-- ══ 일곱 자리 안내 ═════════════════════ -->
+  <section class="section" id="inside">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">재회 비책 · 일곱 자리</p>
+        <h2>할미가 짚어줄 건<br>이 일곱 가지다</h2>
+        <p class="sec-sub">끊어진 이유부터 다시 만나는 달까지. 하나하나 따로, 길게 짚어준다.</p>
+      </div>
+      <div class="parts-preview reveal">
+        <ol>
+          <li><b>01</b><div>두 사람의 인연과 끊어진 진짜 이유<span>왜 그때 끊어졌는지, 사주로 밝힌다</span></div></li>
+          <li><b>02</b><div>지금 그 사람의 속마음과 현재 상태<span>연락이 없어도 마음은 있다</span></div></li>
+          <li><b>03</b><div>먼저 연락할까, 기다려야 할까<span>언제, 어떤 말로, 무엇은 하지 말 것</span></div></li>
+          <li><b>04</b><div>연락이 닿고 다시 만나는 시기<span>열두 달을 하나씩 짚은 흐름</span></div></li>
+          <li><b>05</b><div>재회 후 다시 어긋나지 않으려면<span>같은 자리에서 또 넘어진 패턴 경고</span></div></li>
+          <li><b>06</b><div>재회 가능성과 인연의 무게<span>끈이 얼마나 붙어 있는지</span></div></li>
+          <li><b>07</b><div>할머니의 재회 비책 · 마음 다스리는 법<span>기다림을 견디게 하는 세 가지</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 입력 ═══════════════════════════════ -->
+  <section class="section" id="form">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">緣 · 사주 넣기</p>
+        <h2>너와 그 사람의<br>여덟 글자를 적어라</h2>
+        <p class="sec-sub">네 것만 정확하면 반은 본 거다. 그 사람 생일은 몰라도 된다.</p>
+      </div>
+
+      <form class="sheet reveal" id="reunionForm" novalidate>
+        <fieldset class="fset">
+          <legend class="sr-only">내 사주</legend>
+          <div class="fset__head">
+            <span class="num">01</span>
+            <h3>내 사주</h3>
+          </div>
+          <p class="fset__note">풀이에서 부를 이름과, 정확한 생년월일.</p>
+
+          <div class="field">
+            <label class="label" for="myName">내 이름 또는 호칭 <em>필수</em></label>
+            <input class="input" id="myName" name="myName" type="text" maxlength="12" placeholder="예: 지은, 나, 나 자신" autocomplete="off" required aria-required="true">
+          </div>
+
+          <div class="field">
+            <span class="label">성별</span>
+            <div class="seg" role="group" aria-label="내 성별">
+              <button type="button" class="seg__btn is-on" data-my-gender="남">남</button>
+              <button type="button" class="seg__btn" data-my-gender="여">여</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">달력</span>
+            <div class="seg seg--cal" role="group" aria-label="내 달력">
+              <button type="button" class="seg__btn is-on" data-my-cal="solar">양력</button>
+              <button type="button" class="seg__btn" data-my-cal="lunar">음력</button>
+              <button type="button" class="seg__btn" data-my-leap="1" id="myLeapBtn" disabled>윤달</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="myY">내 생년월일 <em>필수</em></label>
+            <div class="date-row">
+              <select class="input" id="myY" aria-label="내 태어난 해" required aria-required="true"></select>
+              <select class="input" id="myM" aria-label="내 태어난 달" required aria-required="true"></select>
+              <select class="input" id="myD" aria-label="내 태어난 날" required aria-required="true"></select>
+            </div>
+            <p class="field__hint" id="myDateHint">양력으로 계산한다.</p>
+          </div>
+
+          <div class="field" style="margin-bottom:6px">
+            <label class="label" for="myT">태어난 시간 <small>모르면 비워둬도 된다</small></label>
+            <select class="input" id="myT">
+              <option value="">시간 모름 · 세 기둥으로 봄</option>
+              <option value="0">자시 (23:00–01:00)</option>
+              <option value="2">축시 (01:00–03:00)</option>
+              <option value="4">인시 (03:00–05:00)</option>
+              <option value="6">묘시 (05:00–07:00)</option>
+              <option value="8">진시 (07:00–09:00)</option>
+              <option value="10">사시 (09:00–11:00)</option>
+              <option value="12">오시 (11:00–13:00)</option>
+              <option value="14">미시 (13:00–15:00)</option>
+              <option value="16">신시 (15:00–17:00)</option>
+              <option value="18">유시 (17:00–19:00)</option>
+              <option value="20">술시 (19:00–21:00)</option>
+              <option value="22">해시 (21:00–23:00)</option>
+            </select>
+            <p class="field__hint">자시는 자정을 지난 시각으로 본다. 밤 11시대 출생은 다음 날로 넣어라.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="fset">
+          <legend class="sr-only">상대방 사주</legend>
+          <div class="fset__head">
+            <span class="num">02</span>
+            <h3>그 사람</h3>
+          </div>
+          <p class="fset__note">이름은 몰라도, 부르던 호칭이면 된다. 생일을 모르면 아래를 체크해라.</p>
+
+          <div class="field">
+            <label class="label" for="exName">상대방 이름 또는 호칭 <em>필수</em></label>
+            <input class="input" id="exName" name="exName" type="text" maxlength="12" placeholder="예: 그 사람, 민준, 걔" autocomplete="off" required aria-required="true">
+          </div>
+
+          <div class="field">
+            <span class="label">성별</span>
+            <div class="seg" role="group" aria-label="상대방 성별">
+              <button type="button" class="seg__btn is-on" data-ex-gender="여">여</button>
+              <button type="button" class="seg__btn" data-ex-gender="남">남</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="check" for="exUnknown">
+              <input type="checkbox" id="exUnknown">
+              <span>그 사람 생년월일은 <b>정확히 모름</b> — 내 일주와 연애 원국 중심으로 본다</span>
+            </label>
+          </div>
+
+          <div class="field" id="exDateField">
+            <label class="label" for="exY">상대방 생년월일</label>
+            <div class="date-row">
+              <select class="input" id="exY" aria-label="상대방 태어난 해"></select>
+              <select class="input" id="exM" aria-label="상대방 태어난 달"></select>
+              <select class="input" id="exD" aria-label="상대방 태어난 날"></select>
+            </div>
+            <p class="field__hint">양력 기준. 음력이면 달력에서 양력으로 바꿔 넣어라.</p>
+          </div>
+
+          <div class="field" id="exCalField">
+            <span class="label">달력</span>
+            <div class="seg seg--cal" role="group" aria-label="상대방 달력">
+              <button type="button" class="seg__btn is-on" data-ex-cal="solar">양력</button>
+              <button type="button" class="seg__btn" data-ex-cal="lunar">음력</button>
+            </div>
+          </div>
+        </fieldset>
+
+        <p class="form__error" id="formError" role="alert" hidden></p>
+        <button class="btn btn--rose" type="submit">재회 명식 펼쳐보기</button>
+        <p class="form__fine">한국 표준시 · 절기 시각 기준. 진태양시 보정은 하지 않는다.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══ 로딩 ═══════════════════════════════ -->
+  <section class="loading" id="loading" hidden aria-live="polite">
+    <div class="loading__inner">
+      <div class="candle" aria-hidden="true">
+        <span class="candle__glow"></span>
+        <span class="candle__flame"></span>
+        <span class="candle__body"></span>
+      </div>
+      <p class="loading__title">할머니가 촛불을 켜고 명식을 편다</p>
+      <p class="loading__step" id="loadingStep">두 사람의 생년월일을 절기 시각에 맞추는 중</p>
+      <div class="loading__bar"><span></span></div>
+    </div>
+  </section>
+
+  <!-- ══ 결과 ═══════════════════════════════ -->
+  <section class="result" id="result" hidden>
+    <div class="wrap">
+
+      <div class="rhead">
+        <p class="eyebrow">緣 · 命式</p>
+        <h2 id="resultTitle">두 사람의 재회 명식</h2>
+        <p class="rhead__meta" id="resultMeta"></p>
+      </div>
+
+      <div class="touch" id="touchCard"></div>
+      <div class="free-wrap" id="freeWrap"></div>
+
+      <div class="paid" id="paid">
+        <div class="paid__head">
+          <p class="eyebrow">재회 비책 · 일곱 자리</p>
+          <h3 id="paidTitle">여기서부터는 할머니의 본 이야기다</h3>
+          <p class="paid__sub" id="paidSub">끊어진 이유부터 다시 만나는 달까지, 일곱 자리를 하나하나 길게.</p>
+        </div>
+
+        <div class="paid__done" id="paidDone" hidden>촛불을 다시 켰다. 여기서부터는 천천히 읽어라.</div>
+
+        <div class="paid__stage">
+          <div class="paid__body" id="paidBody"></div>
+
+          <div class="lock" id="lock">
+            <div class="lock__card">
+              <span class="lock__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              </span>
+              <p class="lock__title">여기서부터는 복채가 있어야 하네</p>
+              <p class="lock__desc">두 사람의 인연부터 마음 다스리는 법까지 <b>일곱 자리</b> 전체.</p>
+              <div class="lock__price">
+                <span class="price__was">29,000원</span>
+                <span class="price__now">12,900원</span>
+                <span class="price__badge">재회 특가 55%</span>
+              </div>
+              <p class="lock__timer">특가 마감까지 <b class="js-timer">00일 00:00:00</b></p>
+              <button class="btn btn--rose" id="openPay" type="button">재회 비책 열기</button>
+              <button class="lock__demo" id="demoBtn" type="button">시안 확인용 · 결제 없이 열기</button>
+              <p class="lock__fine">결제일로부터 1년간 다시 볼 수 있다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn--ghost" data-scroll="top" type="button">처음으로</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__brand">
+      <span class="re-brand__seal" aria-hidden="true"><span>白</span><span>雲</span><span>堂</span><span>印</span></span>
+      <span>백운당 · 白雲堂</span>
+    </div>
+    <p class="foot__note">백운당과 재회운은 시안용 가칭입니다. 사업자 정보·통신판매업 신고·환불 규정은 실제 오픈 시 기재됩니다.</p>
+    <p class="foot__note">풀이는 전통 명리 이론에 근거한 참고 자료이며, 사람의 마음과 미래의 일을 확정하지 않습니다. 재회는 두 사람의 선택으로 이루어지는 일입니다.</p>
+    <p class="foot__copy">© 2026 白雲堂. 계산 기준 — 한국 표준시, 절기 입절 시각, 자정 일 경계.</p>
+  </div>
+</footer>
+
+<!-- 결제 모달 -->
+<div class="modal" id="payModal" hidden>
+  <div class="modal__back" data-close></div>
+  <div class="modal__sheet" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+    <button class="modal__close" data-close aria-label="닫기" type="button">×</button>
+    <p class="eyebrow">재회운 · 일곱 자리</p>
+    <h3 id="payTitle">할머니의 재회 비책 열기</h3>
+
+    <ul class="pay__list">
+      <li>두 사람의 인연과 끊어진 진짜 이유</li>
+      <li>지금 그 사람의 속마음과 현재 상태</li>
+      <li>먼저 연락할까, 기다려야 할까</li>
+      <li>연락이 닿고 다시 만나는 시기 · 열두 달</li>
+      <li>재회 후 다시 어긋나지 않으려면</li>
+      <li>재회 가능성과 인연의 무게</li>
+      <li>할머니의 재회 비책 · 마음 다스리는 법</li>
+      <li>1년간 다시 보기</li>
+    </ul>
+
+    <div class="pay__price">
+      <span class="price__was">정가 29,000원</span>
+      <span class="price__now">12,900원</span>
+      <span class="price__badge">55% 할인</span>
+    </div>
+    <p class="lock__timer">특가 마감까지 <b class="js-timer">00일 00:00:00</b></p>
+
+    <div class="seg seg--pay" role="group" aria-label="결제 수단">
+      <button type="button" class="seg__btn is-on" data-pay="kakao">카카오페이</button>
+      <button type="button" class="seg__btn" data-pay="bank">계좌이체</button>
+      <button type="button" class="seg__btn" data-pay="card">카드</button>
+    </div>
+    <p class="pay__hint" id="payHint">카카오톡으로 결제창이 열린다.</p>
+
+    <button class="btn btn--rose" id="payBtn" type="button">12,900원 결제하기</button>
+    <button class="btn btn--quiet" id="demoBtn2" type="button" style="margin-top:9px">시안 확인용 · 결제 없이 열기</button>
+    <p class="pay__fine">이 화면은 시안입니다. 실제 결제는 이루어지지 않습니다.</p>
+  </div>
+</div>
+
+<!-- 결제 시안 안내 -->
+<div class="modal" id="demoModal" hidden>
+  <div class="modal__back" data-close></div>
+  <div class="modal__sheet" role="dialog" aria-modal="true">
+    <button class="modal__close" data-close aria-label="닫기" type="button">×</button>
+    <p class="eyebrow">시안 안내</p>
+    <h3>여기서 결제는 일어나지 않는다</h3>
+    <p class="pay__hint">실제 서비스에서는 카카오페이·계좌이체·카드 결제 후 이 자리에서 풀이가 열린다. 시안에서는 아래 버튼으로 열린 결과를 확인할 수 있다.</p>
+    <button class="btn btn--rose" id="demoOpen" type="button">결과 열어 보기</button>
+    <button class="btn btn--quiet" data-close type="button" style="margin-top:9px">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="vendor/korean-lunar-calendar.min.js"></script>
+<script src="js/jeolgi.js"></script>
+<script src="js/manseryeok.js"></script>
+<script src="js/reunion.js?v=20261213a"></script>
+</body>
+</html>
