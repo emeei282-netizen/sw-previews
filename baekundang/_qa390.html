@@ -11,6 +11,9 @@
 </style>
 </head>
 <body>
-<iframe id="qa" src="./?qa=390"></iframe>
+<iframe id="qa"></iframe>
+<script>
+  document.getElementById('qa').src = './?qa=' + Date.now();
+</script>
 </body>
 </html>
