@@ -772,7 +772,7 @@
         return true;
       }).map(function (r) { return r.label + ' · ' + C.relations[r.type].short; }).join(', ');
     }
-    var p1 = '<b class="paid-lbl">이달의 기운</b> ' + ((GODS.monthFlavor || {})[m.month] || '') + ' ' + ganjiKo(m.stem, m.branch) + '월, ' + eulEl(m.term) + ' 지나 ' + (G.flow || '') + ' <b class="paid-lbl">돈과 일</b> ' + (G.money || '');
+    var p1 = '<b class="paid-lbl">이달의 기운</b> ' + ((GODS.monthFlavor || {})[m.month] || '') + ' ' + ganjiKo(m.stem, m.branch) + '월, ' + eulEl(m.term) + ' 지나 ' + (G.flow || '') + ' ' + (((GODS.branchNote || {})[m.branch]) || '') + ' <b class="paid-lbl">돈과 일</b> ' + (G.money || '');
     var p2 = '<b class="paid-lbl">사람과 처세</b> ' + (G.people || '') + ' 이달의 자리 — ' + relTxt + '. <b class="paid-lbl">주의</b> ' + (G.warn || '') + ' ' + dateText;
     return '<article class="month-card month-card--' + m.grade + '">' +
       '<header class="month-card__head">' +
@@ -786,7 +786,8 @@
 
   /* 7. 마지막 당부 */
   function secFinal(chart, s, S, G, tg) {
-    var low = s.months.slice().sort(function (a, b) { return a.money - b.money || a.score - b.score; })[0];
+    var low = s.months.slice().sort(function (a, b) { return a.money - b.money || a.score - b.score; })
+      .filter(function (m) { return m.month !== s.worst.month; })[0] || s.months[0];
     var rel = s.relations.length ? s.relations[0] : null;
     var avoidRel = {
       '충': '충이 걸린 달의 말과 이동. 그 달에는 새 약속과 밤 운전을 잡지 마라.',
@@ -802,7 +803,7 @@
       '아침에 물 한 잔, 저녁에 십 분 걷기. 몸이 버텨야 한 해가 버틴다.'
     ]);
     var ps = [
-      '2027년을 한 문장으로 줄이면 이렇다. ' + C.yearName + ' ' + C.tenGods[tg].keyword + '의 해, ' + s.best.month + '월에 문이 열리고 ' + s.worst.month + '월에 숨을 고른다. 그 두 달을 어떻게 쓰느냐가 한 해를 가른다. 좋은 달에 아무것도 하지 않으면 좋은 달도 지나가고, 막힌 달에 무리하면 그 달이 한 해를 잡는다.',
+      '2027년을 한 문장으로 줄이면 이렇다. 2027 ' + C.yearName + ', ' + C.tenGods[tg].keyword + '의 해. ' + s.best.month + '월에 문이 열리고 ' + s.worst.month + '월에 숨을 고른다. 그 두 달을 어떻게 쓰느냐가 한 해를 가른다. 좋은 달에 아무것도 하지 않으면 좋은 달도 지나가고, 막힌 달에 무리하면 그 달이 한 해를 잡는다.',
       G.advice || '',
       '마지막으로 한 가지만 더 하라. 한 달에 하루, 아무 약속도 잡지 않는 날을 남겨라. 그 하루에 한 해를 돌아보면 다음 달에 무엇을 접어야 할지 보인다. 접는 것을 아는 사람이 오래 간다. 네 명식은 접는 법을 배우면 강해지는 명식이다.'
     ];
