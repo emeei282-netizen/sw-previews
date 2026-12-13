@@ -93,6 +93,11 @@
     });
 
     $('#sajuForm').addEventListener('submit', onSubmit);
+    ['#name', '#birthY', '#birthM', '#birthD', '#birthT'].forEach(function (sel) {
+      var f = $(sel);
+      if (f) f.addEventListener('input', function () { $('#formError').hidden = true; });
+      if (f) f.addEventListener('change', function () { $('#formError').hidden = true; });
+    });
     $('#openPay').addEventListener('click', openPay);
     $('#stickyBtn').addEventListener('click', openPay);
     $('#payBtn').addEventListener('click', function () {
@@ -571,7 +576,7 @@
       pList([
         '<b>문이 열리는 달 · ' + s.best.month + '월</b> (' + ganjiKo(s.best.stem, s.best.branch) + '월) — ' + C.tenGods[s.best.tenGod].month + '. 미뤄 둔 일은 이 달에 꺼내라.',
         '<b>숨을 고를 달 · ' + s.worst.month + '월</b> (' + ganjiKo(s.worst.stem, s.worst.branch) + '월) — ' + C.tenGods[s.worst.tenGod].month + '. 새 계약과 큰 이동을 이 달에 잡지 마라.',
-        '<b>돈이 마르는 달 · ' + dry.month + '월</b> (' + ganjiKo(dry.stem, dry.branch) + '월) — ' + C.tenGods[dry.tenGod].month + '. 이 달은 벌이보다 지키는 쪽으로 돌려라.'
+        '<b>돈이 얇은 달 · ' + dry.month + '월</b> (' + ganjiKo(dry.stem, dry.branch) + '월) — ' + C.tenGods[dry.tenGod].month + '. 이 달은 들어오는 돈이 얇다. 큰 지출과 보증을 피하고 현금을 지켜라.'
       ]);
     return paidSec(TITLE_NUM[0], 'paid-sec-1', '2027 정미년 신년 총운', '한 해의 큰 흐름과 네 명식이 만나는 자리', [
       pb(YEAR + ' ' + C.yearName), pb('올해의 결 · ' + C.tenGods[tg].keyword, 'gold'),
@@ -629,7 +634,7 @@
   /* 2. 재물운 */
   function secMoney(chart, s, S, G, tg) {
     var ranked = s.months.slice().sort(function (a, b) { return b.money - a.money || b.score - a.score; });
-    var top = ranked[0], low = ranked[ranked.length - 1];
+    var top = ranked[0], low = ranked.slice().reverse().filter(function (m) { return m.month !== s.worst.month; })[0] || ranked[ranked.length - 1];
     var topTxt = ranked.slice(0, 3).map(function (m) { return m.month + '월(' + ganjiKo(m.stem, m.branch) + ')'; }).join(', ');
     var cat = tgCategory(tg);
     var rules = (GODS.moneyRules || {})[cat] || [];
@@ -647,7 +652,7 @@
     var inner = ps.map(function (t) { return pa(t); }).join('') +
       '<h5 class="paid-h5">2027년 재물 수칙 · ' + cat + '</h5>' + pList(rules);
     return paidSec(TITLE_NUM[1], 'paid-sec-2', '재물운', '돈이 들어오는 시기와 새는 자리', [
-      pb('수입이 붙는 달 · ' + top.month + '월', 'good'), pb('지출 주의 · ' + low.month + '월', 'warn'), pb('새는 자리 · ' + lack)
+      pb('수입이 붙는 달 · ' + top.month + '월', 'good'), pb('돈이 얇은 달 · ' + low.month + '월', 'warn'), pb('새는 자리 · ' + lack)
     ], inner);
   }
 
