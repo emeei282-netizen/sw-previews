@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+<meta name="googlebot" content="noindex, nofollow, noai, noimageai">
+<meta name="bingbot" content="noindex, nofollow, noai, noimageai">
+<meta name="naverbot" content="noindex, nofollow, noai">
+<meta name="yetibot" content="noindex, nofollow, noai">
+<meta name="daumoa" content="noindex, nofollow, noai">
+<title>관리자 — 잇고 ITGO</title>
+<meta name="theme-color" content="#191F28">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/dash.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23191F28'/%3E%3Ccircle cx='26' cy='32' r='9' fill='none' stroke='white' stroke-width='4.5'/%3E%3Ccircle cx='40' cy='32' r='9' fill='none' stroke='%239AA9C0' stroke-width='4.5'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="login-wrap" id="login" hidden>
+  <div class="login">
+    <div class="lg"><span class="logo"><span class="mark" style="font-size:24px">잇고</span><span class="en">ITGO</span></span></div>
+    <h1>관리자 로그인</h1>
+    <p class="sub">관리자 계정은 고객·전문가 로그인과 분리되어 있습니다.<br>관리자 주소로만 접근할 수 있습니다.</p>
+    <form id="login-form">
+      <div class="field"><label>아이디</label><input class="inp" id="lg-id" value="admin" autocomplete="username"></div>
+      <div class="field"><label>비밀번호</label><input class="inp" id="lg-pw" type="password" value="itgo2026" autocomplete="current-password"></div>
+      <button class="btn btn-primary btn-block btn-lg" type="submit" style="margin-top:20px">로그인</button>
+    </form>
+    <div class="note" style="margin-top:16px">데모 계정 <b>admin / itgo2026</b> 이 미리 입력되어 있습니다.</div>
+    <p class="center f12 txt-mute" style="margin-top:14px"><a href="index.html" class="link">고객 화면으로</a> · <a href="pro.html" class="link">전문가 센터</a></p>
+  </div>
+</div>
+
+<div class="db admin" id="db" hidden>
+  <aside class="side">
+    <div class="side-logo"><span class="mark">잇고</span><span class="en">ITGO</span><span class="role admin">관리자</span></div>
+    <nav class="snav" id="snav"></nav>
+    <div class="suser" id="suser"></div>
+  </aside>
+  <div class="pmain">
+    <header class="mtop">
+      <span class="mark">잇고</span><span class="role">관리자</span>
+      <span class="sp"></span>
+      <a class="icon-btn" href="index.html" aria-label="고객 화면" id="m-cust"></a>
+      <button class="icon-btn" id="m-out" aria-label="로그아웃"></button>
+    </header>
+    <header class="ptop">
+      <h1 id="ptitle">대시보드</h1>
+      <div class="r">
+        <a class="btn btn-xs btn-line" href="index.html">고객 화면</a>
+        <a class="btn btn-xs btn-line" href="pro.html">전문가 센터</a>
+        <button class="btn btn-xs btn-line" id="logout">로그아웃</button>
+        <span class="av sm" style="background:#191F28">관</span>
+      </div>
+    </header>
+    <nav class="mtabs" id="mtabs"></nav>
+    <main id="app" class="pwrap"></main>
+  </div>
+</div>
+
+<div class="toast-wrap"></div>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
