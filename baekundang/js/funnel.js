@@ -7,6 +7,13 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function dig(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+  /* 모바일 소프트 키보드 닫기 — 입력칸에 포커스가 남아 있으면 blur */
+  function closeKeyboard() {
+    var el = document.activeElement;
+    if (el && (el.tagName === 'INPUT' || el.tagName === 'SELECT' || el.tagName === 'TEXTAREA')) {
+      try { el.blur(); } catch (e) { }
+    }
+  }
 
   var API = { active: null };
 
@@ -85,10 +92,7 @@
         btnNext.classList.toggle('btn--primary', true);
       }
       if (elErr) { elErr.hidden = true; elErr.textContent = ''; }
-      var first = step.querySelector('input:not([type=hidden]), select, button.wchip');
-      if (first && opt.focus !== false) {
-        try { first.focus({ preventScroll: true }); } catch (e) { }
-      }
+      /* 컷이 넘어갈 때는 어떤 칸에도 포커스를 주지 않는다 — 모바일 키보드가 잘못 올라오지 않게 */
       if (opt.onStep) opt.onStep(idx, values(form, state()));
     }
 
@@ -154,6 +158,7 @@
     }
 
     function advance() {
+      closeKeyboard();
       clearErr();
       var step = steps[idx];
       if (step.querySelector('[data-skip]') && step.querySelector('[data-skip]').checked) {
@@ -184,6 +189,7 @@
 
     if (btnNext) btnNext.addEventListener('click', advance);
     if (btnBack) btnBack.addEventListener('click', function () {
+      closeKeyboard();
       clearErr();
       show(idx - 1, '');
     });
@@ -195,12 +201,17 @@
     });
     $$('.wchip', form).forEach(function (c) {
       c.addEventListener('click', function () {
+        closeKeyboard();
         var group = c.getAttribute('data-group') || '';
         $$('.wchip', form).forEach(function (x) {
           if ((x.getAttribute('data-group') || '') === group) x.classList.toggle('is-on', x === c);
         });
         clearErr();
       });
+    });
+
+    $$('.seg__btn', form).forEach(function (b) {
+      b.addEventListener('click', closeKeyboard);
     });
 
     show(0, '');

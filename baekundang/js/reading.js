@@ -429,6 +429,10 @@
   /* ── 제출 ─────────────────────────────── */
   function onSubmit(e) {
     if (e) e.preventDefault();
+    var ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'SELECT' || ae.tagName === 'TEXTAREA')) {
+      try { ae.blur(); } catch (err) { }
+    }
     clearErrors();
 
     var cfg = PRODUCT;

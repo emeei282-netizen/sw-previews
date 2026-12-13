@@ -1385,6 +1385,8 @@
   ];
 
   function showLoading(done) {
+    var _ae = document.activeElement;
+    if (_ae && (_ae.tagName === 'INPUT' || _ae.tagName === 'SELECT' || _ae.tagName === 'TEXTAREA')) { try { _ae.blur(); } catch (e) { } }
     var box = $('#loading');
     box.hidden = false;
     $$('main > section').forEach(function (s) {

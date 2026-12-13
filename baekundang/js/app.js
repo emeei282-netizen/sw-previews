@@ -451,6 +451,8 @@
   }
 
   function showLoading(done) {
+    var _ae = document.activeElement;
+    if (_ae && (_ae.tagName === 'INPUT' || _ae.tagName === 'SELECT' || _ae.tagName === 'TEXTAREA')) { try { _ae.blur(); } catch (e) { } }
     var steps = [
       '생년월일을 절기 시각에 맞추는 중',
       '명식의 오행을 세는 중',
