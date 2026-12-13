@@ -36,6 +36,8 @@
     }
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  /* 조사만 돌려준다 — <b>태그 뒤에 붙일 때 */
+  function josa(word, kind) { return j(word, kind).slice(String(word == null ? '' : word).length); }
   function ganji(stem, branch) { return M.STEMS[stem] + M.BRANCHES[branch]; }
   function ganjiKo(stem, branch) { return M.STEMS_KO[stem] + M.BRANCHES_KO[branch]; }
   function elH(e) { return M.ELEMENTS_HANJA[e]; }
@@ -803,7 +805,7 @@
 
   /* ── 공용 유틸 묶음 ────────────────────── */
   var U = {
-    esc: esc, j: j, pad: pad, ganji: ganji, ganjiKo: ganjiKo, elH: elH,
+    esc: esc, j: j, josa: josa, pad: pad, ganji: ganji, ganjiKo: ganjiKo, elH: elH,
     STEMS: M.STEMS, STEMS_KO: M.STEMS_KO, BRANCHES: M.BRANCHES, BRANCHES_KO: M.BRANCHES_KO,
     STEM_ELEM: M.STEM_ELEM, BRANCH_ELEM: M.BRANCH_ELEM, BRANCH_MAIN_STEM: M.BRANCH_MAIN_STEM,
     ELEM_ORDER: ELEM_ORDER, EL_COLOR: EL_COLOR, EL_WORD: EL_WORD, MON: MON, JISI: JISI, JISI_HAN: JISI_HAN,

@@ -33,15 +33,15 @@
       return '두 사람 일간이 같은 <b>' + my.dayMaster.element + '</b> 기운이다. 닮아서 편하고, 닮아서 같은 자리에서 같이 넘어진다. 서로의 빈틈을 못 메워 주는 것이 약점이다.';
     }
     if (r.key === '생' && r.dir === 'out') {
-      return '내 <b>' + a.img + '</b> 기운이 상대의 <b>' + b.img + '</b>를 살린다. 내가 먼저 챙기고 먼저 움직이는 쪽이고, 상대는 그 위에서 편해진다. 애쓰는 쪽이 정해져 있는 관계다.';
+      return '내 <b>' + a.img + '</b> 기운이 상대의 <b>' + b.img + '</b>' + Uu.josa(b.img, 'eul') + ' 살린다. 내가 먼저 챙기고 먼저 움직이는 쪽이고, 상대는 그 위에서 편해진다. 애쓰는 쪽이 정해져 있는 관계다.';
     }
     if (r.key === '생' && r.dir === 'in') {
-      return '상대의 <b>' + b.img + '</b> 기운이 내 <b>' + a.img + '</b>를 살린다. 내가 기대고 회복하는 쪽이고, 상대가 나를 챙긴다. 다만 한쪽이 계속 주기만 하면 기운다.';
+      return '상대의 <b>' + b.img + '</b> 기운이 내 <b>' + a.img + '</b>' + Uu.josa(a.img, 'eul') + ' 살린다. 내가 기대고 회복하는 쪽이고, 상대가 나를 챙긴다. 다만 한쪽이 계속 주기만 하면 기운다.';
     }
     if (r.key === '극' && r.dir === 'out') {
-      return '내 <b>' + a.img + '</b> 기운이 상대의 <b>' + b.img + '</b>를 누른다. 내가 주도하게 되고, 상대는 말없이 지친다. 세게 밀수록 멀어진다.';
+      return '내 <b>' + a.img + '</b> 기운이 상대의 <b>' + b.img + '</b>' + Uu.josa(b.img, 'eul') + ' 누른다. 내가 주도하게 되고, 상대는 말없이 지친다. 세게 밀수록 멀어진다.';
     }
-    return '상대의 <b>' + b.img + '</b> 기운이 내 <b>' + a.img + '</b>를 누른다. 상대 앞에서 자꾸 작아지거나, 반대로 버티다 부딪힌다.';
+    return '상대의 <b>' + b.img + '</b> 기운이 내 <b>' + a.img + '</b>' + Uu.josa(a.img, 'eul') + ' 누른다. 상대 앞에서 자꾸 작아지거나, 반대로 버티다 부딪힌다.';
   }
 
   function relLine(my, ex) {
@@ -256,9 +256,9 @@
             ? '끌리는 이유는 <b>긴장</b>이다. ' + (sRel.dir === 'out' ? '내가 누르는 쪽이라 상대가 긴장하고, 그 긴장이 나를 자극한다.' : '상대가 나를 누르는 쪽이라, 나는 자꾸 잘 보이고 싶어진다.')
             : '끌리는 이유는 <b>닮음</b>이다. 같은 기운이라 설명하지 않아도 통한다.') + '</p>' +
         (fill.length ? '<p>오행은 이렇게 채워 준다. ' + fill.map(function (f) {
-          return e(exName) + '의 원국에 <b>' + f.el + '</b>이 ' + f.n + '글자 있어, 내게 모자란 ' + f.el + ' 기운을 메워 준다.';
+          return e(exName) + '의 원국에 <b>' + f.el + '</b>' + Uu.josa(f.el, 'i') + ' ' + f.n + '글자 있어, 내게 모자란 ' + f.el + ' 기운을 메워 준다.';
         }).join(' ') + '</p>' : '<p>오행이 서로를 크게 메워 주지는 않는다. 같은 자리에서 같이 마르고 같이 채워야 하는 사이.</p>') +
-        (sameLack.length ? '<p>둘 다 <b>' + sameLack.join('·') + '</b>이 거의 없다. 이 기운이 비는 때 두 사람이 같이 흔들린다. 돈이든 건강이든, 같은 달에 같이 무너지는 패턴이 나온다.</p>' : '') +
+        (sameLack.length ? '<p>둘 다 <b>' + sameLack.join('·') + '</b>' + Uu.josa(sameLack[sameLack.length - 1], 'i') + ' 거의 없다. 이 기운이 비는 때 두 사람이 같이 흔들린다. 돈이든 건강이든, 같은 달에 같이 무너지는 패턴이 나온다.</p>' : '') +
         '<p><b>부딪히는 지점</b>은 ' + (hardRels.length
           ? hardRels.slice(0, 3).map(function (r) {
             return '내 ' + { year: '연주', month: '월주', day: '일주', hour: '시주' }[r.mine] + ' ' + Uu.BRANCHES[r.myB] + '와 ' + e(exName) + '의 ' + { year: '연주', month: '월주', day: '일주', hour: '시주' }[r.theirs] + ' ' + Uu.BRANCHES[r.exB] + '의 <b>' + r.label + '</b>';

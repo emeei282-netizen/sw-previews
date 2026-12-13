@@ -93,8 +93,8 @@
 
     var verdictLine;
     if (missing.length === 0 && counts[strongest] <= 3) verdictLine = '다섯 기운이 <b>고르게</b> 앉았다.<br>흔들려도 제자리로 돌아오는 사주다.';
-    else if (missing.length) verdictLine = '<b>' + missing.join('·') + '</b>이 비어 있다.<br>그 자리를 사람과 일로 채워야 한다.';
-    else verdictLine = '<b>' + strongest + '</b>이 두텁고 <b>' + weak[0] + '</b>이 얇다.<br>기울어진 만큼 강한 사주다.';
+    else if (missing.length) verdictLine = '<b>' + missing.join('·') + '</b>' + Uu.josa(missing[missing.length - 1], 'i') + ' 비어 있다.<br>그 자리를 사람과 일로 채워야 한다.';
+    else verdictLine = '<b>' + strongest + '</b>' + Uu.josa(strongest, 'i') + ' 두텁고 <b>' + weak[0] + '</b>' + Uu.josa(weak[0], 'i') + ' 얇다.<br>기울어진 만큼 강한 사주다.';
 
     var freeHtml =
       '<div class="blk"><p class="blk__t">네가 물은 것</p><p>' + worryRead(ctx.worry) + '</p></div>' +
@@ -102,7 +102,7 @@
       '<div class="blk"><p class="blk__t">한 줄로 본 사주</p>' +
       '<p>일주는 <b>' + Uu.STEMS[st] + Uu.BRANCHES[br] + ' ' + B.stems[st].ko + '일주</b>. ' + B.stems[st].self + '</p>' +
       '<p>월지의 본기가 <b>' + gyeokGod + '</b>이라 <b>' + gyeok.name + '</b> — ' + gyeok.read + '. ' + gyeok.line + '</p>' +
-      '<p>오행은 <b>' + strongest + '</b>이 가장 두텁고 <b>' + weak[0] + '</b>이 가장 얇다. ' +
+      '<p>오행은 <b>' + strongest + '</b>' + Uu.josa(strongest, 'i') + ' 가장 두텁고 <b>' + weak[0] + '</b>' + Uu.josa(weak[0], 'i') + ' 가장 얇다. ' +
       (missing.length ? missing.join('·') + '은 아예 없다.' : '다섯 기운이 다 있다.') + '</p>' +
       '</div>';
 
@@ -144,9 +144,9 @@
       badges: Uu.ELEM_ORDER.map(function (el) { return { t: el + ' ' + counts[el], k: counts[el] === 0 ? 'bad' : (el === strongest ? 'gold' : '') }; }),
       teaser: '다섯 기운 가운데 <b class="mask">●</b>이 넘치고 <b class="mask">●</b>이 비었네. 그 빈자리가 평생의 숙제이고, 넘치는 자리가 평생의 무기일세.',
       body:
-        '<p>' + (missing.length ? '<b>' + missing.join('·') + '</b>이 아예 없다.' : '다섯 기운이 모두 있다.') + ' 가장 두터운 것은 <b>' + strongest + '(' + counts[strongest] + '글자)</b>, 가장 얇은 것은 <b>' + weak[0] + '(' + counts[weak[0]] + '글자)</b>다.</p>' +
-        '<p><b>' + strongest + '</b>이 넘치면 이렇게 된다. ' + B.elem[strongest].over + '. 그런데 이것이 동시에 이 사람의 무기다. ' + B.elem[strongest].trait + '이 세다는 뜻이니, 그것으로 먹고살면 된다.</p>' +
-        '<p><b>' + weak[0] + '</b>이 비면 이렇게 된다. ' + B.elem[weak[0]].under + '. 이 기운은 억지로 채우기보다 <b>' + B.elem[weak[0]].need + '</b> 쪽으로 생활을 옮겨 채운다.</p>' +
+        '<p>' + (missing.length ? '<b>' + missing.join('·') + '</b>' + Uu.josa(missing[missing.length - 1], 'i') + ' 아예 없다.' : '다섯 기운이 모두 있다.') + ' 가장 두터운 것은 <b>' + strongest + '(' + counts[strongest] + '글자)</b>, 가장 얇은 것은 <b>' + weak[0] + '(' + counts[weak[0]] + '글자)</b>다.</p>' +
+        '<p><b>' + strongest + '</b>' + Uu.josa(strongest, 'i') + ' 넘치면 이렇게 된다. ' + B.elem[strongest].over + '. 그런데 이것이 동시에 이 사람의 무기다. ' + B.elem[strongest].trait + '이 세다는 뜻이니, 그것으로 먹고살면 된다.</p>' +
+        '<p><b>' + weak[0] + '</b>' + Uu.josa(weak[0], 'i') + ' 비면 이렇게 된다. ' + B.elem[weak[0]].under + '. 이 기운은 억지로 채우기보다 <b>' + B.elem[weak[0]].need + '</b> 쪽으로 생활을 옮겨 채운다.</p>' +
         '<p>몸으로 보면 ' + B.elem[strongest].body + '이 먼저 지치고, ' + B.elem[weak[0]].body + '이 약하다. 해가 바뀔 때 그 자리부터 아프다.</p>' +
         '<p>색과 방향으로 채우는 법 — ' + B.elem[weak[0]].color + ', ' + B.elem[weak[0]].dir + '. ' + B.elem[weak[0]].season + '에 그 기운이 세진다.</p>'
     });
