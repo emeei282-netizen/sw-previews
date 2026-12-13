@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='4' fill='%2309090B' stroke='%23B93228' stroke-width='4'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' fill='%23B93228' text-anchor='middle'%3E%E7%99%BD%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="img/master.png">
 <link rel="stylesheet" href="fonts/noto-serif-kr.css">
-<link rel="stylesheet" href="css/style.css?v=20261213e">
+<link rel="stylesheet" href="css/style.css?v=20261213f">
 </head>
 <body>
 <div class="paper-grain" aria-hidden="true"></div>
@@ -145,13 +145,13 @@
       <div class="sec-head reveal">
         <p class="eyebrow">사주 여덟 글자 세우기</p>
         <h2>태어난 날과 시각을 적어라</h2>
-        <p class="sec-sub">어허, 이름은 안 써도 좋네. 날과 시각만 정확하면 넉넉하니 짚어 주지.</p>
+        <p class="sec-sub">어허, 이름과 태어난 날을 적어 보게. 날과 시각만 정확하면 넉넉하니 짚어 주지.</p>
       </div>
 
       <form class="card form" id="sajuForm" novalidate>
         <div class="field">
-          <label class="field__label" for="name">이름 또는 닉네임 <span>선택</span></label>
-          <input class="input" id="name" name="name" type="text" maxlength="12" placeholder="풀이에서 부를 이름" autocomplete="off">
+          <label class="field__label" for="name">이름 또는 닉네임 <span>필수</span></label>
+          <input class="input" id="name" name="name" type="text" maxlength="12" placeholder="풀이에서 부를 이름" autocomplete="off" required aria-required="true">
         </div>
 
         <div class="field">
@@ -175,13 +175,13 @@
           <label class="field__label" for="birthY">생년월일</label>
           <div class="date-row">
             <div class="select-wrap">
-              <select class="input" id="birthY" aria-label="태어난 해"></select>
+              <select class="input" id="birthY" aria-label="태어난 해" aria-required="true"></select>
             </div>
             <div class="select-wrap">
-              <select class="input" id="birthM" aria-label="태어난 달"></select>
+              <select class="input" id="birthM" aria-label="태어난 달" aria-required="true"></select>
             </div>
             <div class="select-wrap">
-              <select class="input" id="birthD" aria-label="태어난 날"></select>
+              <select class="input" id="birthD" aria-label="태어난 날" aria-required="true"></select>
             </div>
           </div>
           <p class="field__hint" id="dateHint">양력으로 계산합니다.</p>
@@ -293,7 +293,7 @@
         <div class="paid__head">
           <p class="eyebrow">백운 도사의 전체 풀이</p>
           <h3>나머지 반쪽은 여기 있다</h3>
-          <p class="paid__sub">재물운·직업운·연애운의 상세와, 열두 달 길흉 달력 전부.</p>
+          <p class="paid__sub">총운·재물·직업·연애·건강·열두 달·개운법, 일곱 파트를 하나하나 길게 짚었습니다.</p>
         </div>
 
         <div class="paid__done" id="paidDone" hidden>
@@ -301,33 +301,7 @@
         </div>
 
         <div class="paid__stage" id="paidStage">
-          <div class="paid__body" id="paidBody">
-            <article class="paid__article">
-              <h4>2027년 재물운</h4>
-              <p id="moneyP1"></p>
-              <p id="moneyP2"></p>
-              <p id="moneyP3"></p>
-            </article>
-            <article class="paid__article">
-              <h4>직업·사업운</h4>
-              <p id="workP1"></p>
-              <p id="workP2"></p>
-            </article>
-            <article class="paid__article">
-              <h4>연애·귀인운</h4>
-              <p id="loveP1"></p>
-              <p id="loveP2"></p>
-            </article>
-            <article class="paid__article">
-              <h4>열두 달 길흉 달력</h4>
-              <ul class="calendar" id="monthCalendar"></ul>
-            </article>
-            <article class="paid__article">
-              <h4>피해야 할 달과 개운법</h4>
-              <p id="avoidP"></p>
-              <ul class="gaewoon" id="gaewoonList"></ul>
-            </article>
-          </div>
+          <div class="paid__body" id="paidBody"></div>
 
           <div class="lock" id="lockCard">
             <div class="lock__card">
@@ -335,7 +309,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
               </span>
               <p class="lock__title">여기서부터는 복채가 있어야 하네</p>
-              <p class="lock__desc">재물운·직업운·연애운 상세, 열두 달 길흉 달력, 피할 달과 개운법까지 <b>총 6장</b>.</p>
+              <p class="lock__desc">총운·재물·직업·연애·건강·열두 달·개운법까지 <b>일곱 파트</b> 전체.</p>
               <div class="lock__price">
                 <span class="price__was">29,000원</span>
                 <span class="price__now">12,900원</span>
@@ -394,11 +368,13 @@
     <h3 id="payTitle">백운 도사의 전체 풀이 열기</h3>
 
     <ul class="pay__list">
-      <li>2027년 재물운 상세 · 돈이 새는 자리</li>
-      <li>직업·사업운 · 시험과 자리</li>
-      <li>연애·귀인운 · 인연이 들어오는 때</li>
-      <li>열두 달 길흉 달력</li>
-      <li>피해야 할 달과 개운법</li>
+      <li>2027년 신년 총운 · 한 해의 큰 흐름</li>
+      <li>재물운 · 돈이 새는 자리와 들어오는 달</li>
+      <li>직업·사업운 · 계약과 귀인, 이동의 때</li>
+      <li>연애·결혼·인연운</li>
+      <li>건강·사고운 · 취약 부위와 관리 시기</li>
+      <li>1~12월 월별 상세 운세</li>
+      <li>백운 도사의 마지막 당부 · 개운법</li>
       <li>1년간 다시 보기</li>
     </ul>
 
@@ -437,7 +413,7 @@
 <!-- 잠금 상태 하단 바 -->
 <div class="sticky" id="sticky" hidden>
   <div class="sticky__txt">
-    <span>전체 풀이 · 6장</span>
+    <span>전체 풀이 · 일곱 파트</span>
     <b>12,900원 <s>29,000원</s></b>
   </div>
   <button class="btn btn--primary btn--sm" id="stickyBtn">열기</button>
@@ -449,6 +425,8 @@
 <script src="js/jeolgi.js"></script>
 <script src="js/manseryeok.js"></script>
 <script src="js/content.js"></script>
-<script src="js/app.js?v=20261213e"></script>
+<script src="js/paid-stems.js"></script>
+<script src="js/paid-gods.js"></script>
+<script src="js/app.js?v=20261213f"></script>
 </body>
 </html>

@@ -628,6 +628,81 @@ select.input {
 .paid__done { margin-top: 14px; padding: 15px 16px; border: 1px solid var(--gold-line); border-radius: 10px; background: rgba(212, 180, 117, .06); }
 .paid__done p { margin: 0; font-family: var(--serif); font-size: 16px; color: var(--gold-2); text-align: center; }
 
+/* ── 유료 7개 파트 ─────────────────────── */
+.paid-sec {
+  margin: 0 0 32px; padding: 24px 18px 22px;
+  background: linear-gradient(180deg, #111116 0%, #0C0C10 100%);
+  border: 1px solid rgba(212, 180, 117, .16); border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03);
+}
+.paid-sec:last-child { margin-bottom: 6px; }
+.paid-sec__head { display: flex; gap: 13px; align-items: flex-start; padding-bottom: 15px; border-bottom: 1px solid rgba(212, 180, 117, .18); }
+.paid-sec__num {
+  flex: 0 0 auto; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 18px; color: var(--gold-2);
+  border: 1px solid rgba(212, 180, 117, .42); border-radius: 50%; background: rgba(212, 180, 117, .06);
+}
+.paid-sec__title { margin: 0 0 5px; font-family: var(--serif); font-size: 20px; color: var(--text); line-height: 1.35; letter-spacing: -0.01em; }
+.paid-sec__sub { margin: 0; font-size: 13.5px; color: var(--muted-2); line-height: 1.6; }
+.paid-sec__badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; }
+.paid-badge {
+  font-size: 12.5px; color: var(--muted); border: 1px solid var(--line-2);
+  padding: 4px 9px; border-radius: 999px; letter-spacing: .01em; line-height: 1.4;
+}
+.paid-badge--gold { color: var(--gold-2); border-color: rgba(212, 180, 117, .45); background: rgba(212, 180, 117, .07); }
+.paid-badge--good { color: #A8DCC0; border-color: rgba(111, 179, 146, .45); background: rgba(111, 179, 146, .1); }
+.paid-badge--warn { color: #F2AEA1; border-color: rgba(222, 84, 70, .45); background: rgba(185, 50, 40, .12); }
+.paid-sec__body p { margin: 0 0 15px; font-size: 15.5px; line-height: 2.0; color: var(--muted); }
+.paid-sec__body p:last-child { margin-bottom: 0; }
+.paid-lbl {
+  display: inline-block; margin-right: 6px; font-size: 12px; font-weight: 600;
+  letter-spacing: .04em; color: var(--gold-2); vertical-align: 1px;
+}
+.paid-h5 { margin: 26px 0 12px; font-family: var(--serif); font-size: 16px; color: var(--gold-2); letter-spacing: .01em; }
+.paid-list { list-style: none; margin: 0 0 4px; padding: 0; }
+.paid-list li {
+  position: relative; padding: 0 0 12px 18px; font-size: 15px; line-height: 1.9; color: var(--muted);
+}
+.paid-list li::before {
+  content: ''; position: absolute; left: 2px; top: 11px; width: 5px; height: 5px;
+  background: var(--seal-2); transform: rotate(45deg);
+}
+.paid-list li b { color: var(--text-2); font-weight: 600; }
+.paid-quote {
+  margin: 22px 0 6px; padding: 16px 18px; border-left: 2px solid var(--gold-2);
+  background: rgba(212, 180, 117, .05); border-radius: 0 8px 8px 0;
+  font-family: var(--serif); font-size: 15.5px; line-height: 1.95; color: var(--text-2);
+}
+.paid-sign { margin: 14px 0 0; text-align: right; font-family: var(--serif); font-size: 13.5px; color: var(--muted-2); letter-spacing: .08em; }
+
+/* 월별 상세 */
+.month-list { display: flex; flex-direction: column; gap: 12px; }
+.month-card {
+  border: 1px solid rgba(255, 255, 255, .07); border-radius: 12px;
+  background: rgba(255, 255, 255, .018); padding: 14px 15px 4px;
+}
+.month-card--길 { border-color: rgba(111, 179, 146, .3); background: rgba(111, 179, 146, .045); }
+.month-card--주의 { border-color: rgba(222, 84, 70, .28); background: rgba(185, 50, 40, .05); }
+.month-card__head {
+  display: flex; align-items: center; gap: 10px; padding-bottom: 10px; margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+.month-card__m { font-family: var(--serif); font-size: 22px; color: var(--text); line-height: 1; }
+.month-card__m small { font-size: 12px; color: var(--muted-2); margin-left: 1px; }
+.month-card__g { flex: 1 1 auto; font-size: 12.5px; color: var(--muted-2); letter-spacing: .01em; }
+.month-card__body p { margin: 0 0 12px; font-size: 15px; line-height: 1.95; color: var(--muted); }
+.month-card__body p.month-card__grade {
+  margin: 2px 0 10px; padding-top: 10px; border-top: 1px dashed rgba(255, 255, 255, .07);
+  font-size: 13.5px; color: var(--muted-2);
+}
+@media (max-width: 430px) {
+  .paid-sec { padding: 20px 15px 18px; margin-bottom: 26px; }
+  .paid-sec__title { font-size: 18.5px; }
+  .paid-sec__body p { font-size: 15px; }
+  .month-card { padding: 13px 13px 2px; }
+  .month-card__m { font-size: 20px; }
+}
+
 /* 달력 */
 .calendar { list-style: none; margin: 0; padding: 0; }
 .calendar li {
