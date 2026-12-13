@@ -704,9 +704,10 @@ select.input {
   }
   .wrap { max-width: 460px; padding: 0 26px; }
   .hero { min-height: 720px; min-height: 100svh; }
-  /* 큰 화면에서도 인물이 화면을 꽉 채우도록 cover 유지 (얼굴·상반신 중심) */
+  /* 큰 화면에서도 인물이 화면을 꽉 채우도록 cover 유지 (얼굴 중심으로 크게) */
   .hero__media img,
-  .hero__media video { object-fit: cover; object-position: 50% 18%; }
+  .hero__media video { object-fit: cover; object-position: 50% 6%; }
+  .hero__media video { filter: contrast(1.06) saturate(.94) brightness(.82); }
   .hero__media::before {
     content: ''; position: absolute; inset: 0; z-index: 2;
     background: linear-gradient(90deg, rgba(9, 9, 11, .55) 0%, rgba(9, 9, 11, 0) 9%, rgba(9, 9, 11, 0) 91%, rgba(9, 9, 11, .55) 100%);
