@@ -640,7 +640,7 @@
     var lack = chart.counts.missing[0] || chart.counts.weakest;
     var ps = [
       S.money[0], S.money[1], G.money,
-      '돈이 가장 붙는 달은 ' + top.month + '월(' + ganjiKo(top.stem, top.branch) + ')이고, ' + ranked.slice(1, 3).map(function (m) { return m.month + '월'; }).sort().join('·') + '도 뒤를 받친다. ' + C.tenGods[top.tenGod].month + '이라, 이 달에 들어온 돈은 나가는 쪽으로 돌리지 말고 묶어 두어라. 이 두세 달에 받을 돈과 미뤄 둔 청구를 몰아라.',
+      '돈이 가장 붙는 달은 ' + top.month + '월(' + ganjiKo(top.stem, top.branch) + ')이고, ' + ranked.slice(1, 3).map(function (m) { return m.month + '월'; }).sort(function (a, b) { return parseInt(a, 10) - parseInt(b, 10); }).join('·') + '도 뒤를 받친다. ' + C.tenGods[top.tenGod].month + '이라, 이 달에 들어온 돈은 나가는 쪽으로 돌리지 말고 묶어 두어라. 이 두세 달에 받을 돈과 미뤄 둔 청구를 몰아라.',
       '반대로 ' + low.month + '월(' + ganjiKo(low.stem, low.branch) + '월)은 ' + C.tenGods[low.tenGod].month + '이다. 큰 지출과 보증, 새 결제를 이 달로 미루지 마라. 미룰 수 없으면 금액을 정해 두고 그 이상은 쓰지 마라. 이 달에 산 물건 가운데 절반은 한 달 뒤 후회한다.',
       leakLine(chart, s),
       '올해 통장은 셋으로 나눠라. 들어오는 돈이 한 곳으로만 들어와도 비율로 나누면 된다. 생활비 통장에 절반, 지키는 통장에 30%, 기회 통장에 20%를 넣어라. 기회 통장은 아껴 두었다가 네가 확신하는 일에만 써라. 기회 통장이 비어 있으면 좋은 기회가 와도 손을 못 대고, 기회 통장이 넘치면 쓰지 않을 것에 쓴다.'
@@ -664,7 +664,7 @@
     var best3 = ranked.slice(0, 3);
     var guiin = guiinAnimals(chart, s.saewoon.branch);
     var ps = [S.work[0], S.work[1], G.work];
-    ps.push('자리가 가장 잘 서는 달은 ' + best3[0].month + '월(' + ganjiKo(best3[0].stem, best3[0].branch) + ')이고, ' + best3.slice(1).map(function (m) { return m.month + '월'; }).sort().join('·') + '도 좋다. ' + C.tenGods[best3[0].tenGod].month + '. 문서와 계약, 면접과 보고는 이 달에 몰아 잡아라. 같은 준비도 이 달에 내놓으면 두 배로 읽힌다.');
+    ps.push('자리가 가장 잘 서는 달은 ' + best3[0].month + '월(' + ganjiKo(best3[0].stem, best3[0].branch) + ')이고, ' + best3.slice(1).map(function (m) { return m.month + '월'; }).sort(function (a, b) { return parseInt(a, 10) - parseInt(b, 10); }).join('·') + '도 좋다. ' + C.tenGods[best3[0].tenGod].month + '. 문서와 계약, 면접과 보고는 이 달에 몰아 잡아라. 같은 준비도 이 달에 내놓으면 두 배로 읽힌다.');
     var move = s.moveMonths.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 2)
       .sort(function (a, b) { return a.month - b.month; });
     ps.push(move.length
