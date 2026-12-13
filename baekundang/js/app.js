@@ -460,7 +460,7 @@
     } else {
       p2 = '땅에서는 크게 부딪히는 자리가 없다. 판을 새로 벌이기보다 이미 잡은 것을 다지는 쪽이 맞다.';
     }
-    var p3 = '미토 속의 기운은 ' + ida(bg) + '. ' + C.tenGods[bg].month + '이라, ' + C.tenGods[tg].keyword + '과 ' + C.tenGods[bg].keyword + '이 한 해의 두 축이 된다. ' +
+    var p3 = '미토 속의 기운은 ' + ida(bg) + '. ' + C.tenGods[bg].month + '이라, ' + withJosa(C.tenGods[tg].keyword, C.tenGods[tg].keyword, 'g') + ' ' + withJosa(C.tenGods[bg].keyword, C.tenGods[bg].keyword, 'i') + ' 한 해의 두 축이 된다. ' +
       firstHalf(chart, s);
     $('#saewoonBody').innerHTML = [p1, p2, p3].map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('');
   }
@@ -635,13 +635,12 @@
   function secMoney(chart, s, S, G, tg) {
     var ranked = s.months.slice().sort(function (a, b) { return b.money - a.money || b.score - a.score; });
     var top = ranked[0], low = ranked.slice().reverse().filter(function (m) { return m.month !== s.worst.month; })[0] || ranked[ranked.length - 1];
-    var topTxt = ranked.slice(0, 3).map(function (m) { return m.month + '월(' + ganjiKo(m.stem, m.branch) + ')'; }).join(', ');
     var cat = tgCategory(tg);
     var rules = (GODS.moneyRules || {})[cat] || [];
     var lack = chart.counts.missing[0] || chart.counts.weakest;
     var ps = [
       S.money[0], S.money[1], G.money,
-      '돈이 붙는 달은 ' + topTxt + '이다. ' + C.tenGods[top.tenGod].month + '이라, 이 달에 들어온 돈은 나가는 쪽으로 돌리지 말고 묶어 두어라. 그다음으로 돈이 붙는 달은 ' + ranked.slice(1, 3).map(function (m) { return m.month + '월'; }).sort().join(', ') + '이다. 이 두세 달에 받을 돈과 미뤄 둔 청구를 몰아라.',
+      '돈이 가장 붙는 달은 ' + top.month + '월(' + ganjiKo(top.stem, top.branch) + ')이고, ' + ranked.slice(1, 3).map(function (m) { return m.month + '월'; }).sort().join('·') + '도 뒤를 받친다. ' + C.tenGods[top.tenGod].month + '이라, 이 달에 들어온 돈은 나가는 쪽으로 돌리지 말고 묶어 두어라. 이 두세 달에 받을 돈과 미뤄 둔 청구를 몰아라.',
       '반대로 ' + low.month + '월(' + ganjiKo(low.stem, low.branch) + '월)은 ' + C.tenGods[low.tenGod].month + '이다. 큰 지출과 보증, 새 결제를 이 달로 미루지 마라. 미룰 수 없으면 금액을 정해 두고 그 이상은 쓰지 마라. 이 달에 산 물건 가운데 절반은 한 달 뒤 후회한다.',
       leakLine(chart, s),
       '올해 통장은 셋으로 나눠라. 들어오는 돈이 한 곳으로만 들어와도 비율로 나누면 된다. 생활비 통장에 절반, 지키는 통장에 30%, 기회 통장에 20%를 넣어라. 기회 통장은 아껴 두었다가 네가 확신하는 일에만 써라. 기회 통장이 비어 있으면 좋은 기회가 와도 손을 못 대고, 기회 통장이 넘치면 쓰지 않을 것에 쓴다.'
@@ -665,7 +664,7 @@
     var best3 = ranked.slice(0, 3);
     var guiin = guiinAnimals(chart, s.saewoon.branch);
     var ps = [S.work[0], S.work[1], G.work];
-    ps.push('자리를 세우기 좋은 달은 ' + best3.map(function (m) { return m.month + '월(' + ganjiKo(m.stem, m.branch) + ')'; }).join(', ') + '이다. ' + C.tenGods[best3[0].tenGod].month + '. 문서와 계약, 면접과 보고는 이 달에 몰아 잡아라. 같은 준비도 이 달에 내놓으면 두 배로 읽힌다.');
+    ps.push('자리가 가장 잘 서는 달은 ' + best3[0].month + '월(' + ganjiKo(best3[0].stem, best3[0].branch) + ')이고, ' + best3.slice(1).map(function (m) { return m.month + '월'; }).sort().join('·') + '도 좋다. ' + C.tenGods[best3[0].tenGod].month + '. 문서와 계약, 면접과 보고는 이 달에 몰아 잡아라. 같은 준비도 이 달에 내놓으면 두 배로 읽힌다.');
     var move = s.moveMonths.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 2)
       .sort(function (a, b) { return a.month - b.month; });
     ps.push(move.length
