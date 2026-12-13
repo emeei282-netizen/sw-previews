@@ -22,7 +22,9 @@ img/master.png             백운 도사 포트레이트 (히어로, 3:4 / 864×
 img/master-scene.png       명당에 앉은 백운 도사 (도사 소개 섹션)
 js/manseryeok.js           만세력 엔진 (사주·오행·십신·지지 관계·월운)
 js/content.js              문장 뱅크 (일간 10종, 십신 10종, 오행 5종, 관계 6종)
-js/app.js                  화면 조립·폼·잠금 해제·카운트다운
+js/paid-stems.js           유료 풀이 · 일간 10종 심층 뱅크 (총운·재물·직업·연애·건강)
+js/paid-gods.js            유료 풀이 · 세운/월운·오행·관계 뱅크 + 재물·건강 수칙
+js/app.js                  화면 조립·폼 검증·잠금 해제·유료 7개 파트 렌더
 js/jeolgi.js               1899–2051년 12절 입절 시각 (KST, 분 단위)
 data/jeolgi.json           같은 데이터의 JSON 원본
 vendor/korean-lunar-calendar.min.js   음력↔양력 변환 (KARI 기준, MIT)

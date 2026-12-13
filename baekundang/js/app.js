@@ -39,6 +39,7 @@
   function ida(s) { return s + (hasJong(s) ? '이다' : '다'); }
   function elEun(e) { return e + (hasJong(e) ? '은' : '는'); }
   function elI(e) { return e + (hasJong(e) ? '이' : '가'); }
+  function eulEl(e) { return e + (hasJong(e) ? '을' : '를'); }
   function withJosa(text, reading, kind) {
     var pair = { 'i': ['이', '가'], 'e': ['은', '는'], 'g': ['과', '와'], 'eu': ['을', '를'], 'ida': ['이다', '다'] }[kind];
     return text + (hasJong(reading) ? pair[0] : pair[1]);
@@ -605,7 +606,7 @@
     return '세운 미토(未)가 ' + s.relations.map(function (r) {
       return withJosa(POS_NAME[r.pillar] + ' ' + branchRef(r.branch), M.BRANCHES_KO[r.branch], 'g') + ' ' + r.label;
     }).join(', ') + '으로 얽힌다. ' + s.relations.map(function (r) {
-      return POS_MEAN[r.pillar] + ' 자리에서 ' + C.relations[r.type].short + '의 일이 생긴다.';
+      return POS_MEAN[r.pillar] + ' 자리에 ' + elI(relKeyword(r.type)) + ' 걸린다.';
     }).join(' ') + ' ' + C.relations[s.relations[0].type].line + ' ' +
       (((GODS.relations || {})[s.relations[0].type] || {}).people || '');
   }
@@ -660,9 +661,10 @@
     var guiin = guiinAnimals(chart, s.saewoon.branch);
     var ps = [S.work[0], S.work[1], G.work];
     ps.push('자리를 세우기 좋은 달은 ' + best3.map(function (m) { return m.month + '월(' + ganjiKo(m.stem, m.branch) + ')'; }).join(', ') + '이다. ' + C.tenGods[best3[0].tenGod].month + '. 문서와 계약, 면접과 보고는 이 달에 몰아 잡아라. 같은 준비도 이 달에 내놓으면 두 배로 읽힌다.');
-    var move = s.moveMonths.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 2);
+    var move = s.moveMonths.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 2)
+      .sort(function (a, b) { return a.month - b.month; });
     ps.push(move.length
-      ? '옮겨도 되는 때는 ' + move.map(function (m) { return m.month + '월'; }).join(' · ') + '이다. ' + (s.relations.length ? '세운과 ' + s.relations[0].label + '이 걸린 해라 ' : '') + '이사, 이직, 자리 이동이 실제로 일어나는 달이다. 결정은 그 전 달에 하고 실행은 이 달에 해라. 결정과 실행을 같은 달에 하면 대개 급하게 틀어진다.'
+      ? '옮겨도 되는 때는 ' + move.map(function (m) { return m.month + '월'; }).join(' · ') + '이다. 올해는 세운과 얽히는 자리가 있어 이사, 이직, 자리 이동이 실제로 일어나는 달이다. 결정은 그 전 달에 하고 실행은 이 달에 해라. 결정과 실행을 같은 달에 하면 대개 급하게 틀어진다.'
       : '올해는 충이 걸린 달이 없어 큰 이동의 때가 뚜렷하지 않다. 옮기고 싶다면 상반기에 준비하고 하반기에 조용히 움직여라. 급히 옮기면 산이 물 위에 뜬 꼴이 된다.');
     ps.push('올해 네 귀인은 ' + guiin.animals + '. ' + guiin.note + ' 직장에서는 말 잘하는 사람보다 일을 끝내는 사람을 곁에 두어라. 그런 사람이 네 이름을 대신 말해 준다.');
     ps.push('계약서에서 반드시 볼 세 줄은 기한, 대가, 해지 조건이다. 이 세 줄이 없으면 나중에 네가 손해를 봐도 말할 자리가 없다. 수정이 필요하면 서명 전에 말하고, 서명 뒤에는 말하지 마라. 읽지 않은 계약서는 남의 계약서다.');
@@ -765,7 +767,7 @@
         return true;
       }).map(function (r) { return r.label + ' · ' + C.relations[r.type].short; }).join(', ');
     }
-    var p1 = '<b class="paid-lbl">이달의 기운</b> ' + ((GODS.monthFlavor || {})[m.month] || '') + ' ' + ganjiKo(m.stem, m.branch) + '월, ' + m.term + '을 지나 ' + (G.flow || '') + ' <b class="paid-lbl">돈과 일</b> ' + (G.money || '');
+    var p1 = '<b class="paid-lbl">이달의 기운</b> ' + ((GODS.monthFlavor || {})[m.month] || '') + ' ' + ganjiKo(m.stem, m.branch) + '월, ' + eulEl(m.term) + ' 지나 ' + (G.flow || '') + ' <b class="paid-lbl">돈과 일</b> ' + (G.money || '');
     var p2 = '<b class="paid-lbl">사람과 처세</b> ' + (G.people || '') + ' 이달의 자리 — ' + relTxt + '. <b class="paid-lbl">주의</b> ' + (G.warn || '') + ' ' + dateText;
     return '<article class="month-card month-card--' + m.grade + '">' +
       '<header class="month-card__head">' +
