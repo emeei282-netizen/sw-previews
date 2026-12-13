@@ -780,7 +780,7 @@
     var R = REL[a.relKey];
     var known = a.known;
 
-    var link = known ? (a.branchRel ? a.branchRel.label : '무관') : '?';
+    var link = known ? (a.branchRel ? a.branchRel.label : '—') : '?';
     $('#touchCard').innerHTML =
       '<div class="touch__grid">' +
         '<div class="touch__who"><small>내 일주</small>' +
