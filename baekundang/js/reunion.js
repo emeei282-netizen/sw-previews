@@ -1253,7 +1253,7 @@
     $$('.seg--pay .seg__btn').forEach(function (b) {
       b.addEventListener('click', function () {
         $$('.seg--pay .seg__btn').forEach(function (x) { x.classList.toggle('is-on', x === b); });
-        var hint = { kakao: '카카오톡으로 결제창이 열린다.', bank: '입금이 확인되면 5분 안에 풀이가 열린다.', card: '국내 모든 카드사로 결제할 수 있다.' };
+        var hint = { kakao: '카카오톡으로 결제창이 열린다.', naver: '네이버페이로 결제창이 열린다.', toss: '토스 앱으로 결제창이 열린다.', card: '국내 모든 카드사로 결제할 수 있다.' };
         $('#payHint').textContent = hint[b.getAttribute('data-pay')];
       });
     });
@@ -1350,6 +1350,17 @@
     }
 
     state.data = { my: my, ex: ex, myName: myName, exName: exName, myGender: state.myGender, exGender: state.exGender };
+    state.worry = global.__bk_worry || '';
+    if (global.BKStore) {
+      state.recId = global.BKStore.save({
+        product: 'reunion', title: '재회 비책', master: '연화 할머니',
+        people: [
+          { role: '나', name: myName, y: d1.y, m: d1.m, d: d1.d, hour: hour, cal: state.myCal, leap: state.myLeap, gender: state.myGender },
+          { role: '상대', name: exName, y: ex ? ex.solar.y : null, m: ex ? ex.solar.m : null, d: ex ? ex.solar.d : null, hour: null, cal: state.exCal, leap: false, gender: state.exGender }
+        ],
+        unlocked: !!state.unlocked
+      });
+    }
 
     showLoading(function () {
       renderResult();
@@ -1418,7 +1429,8 @@
         ' · ' + [d.ex.pillars.year, d.ex.pillars.month, d.ex.pillars.day]
           .filter(Boolean).map(function (p) { return ganji(p.stem, p.branch); }).join(' ')
       : esc(d.exName) + ' 생년월일 미상';
-    $('#resultMeta').innerHTML = '<span>' + esc(myLine) + '</span><br><span>' + exLine + '</span>';
+    $('#resultMeta').innerHTML = '<span>' + esc(myLine) + '</span><br><span>' + exLine + '</span>' +
+      (state.worry ? '<br><span class="rworry">고민 · ' + esc(state.worry) + '</span>' : '');
 
     renderFree(a, d.myName, d.exName);
     renderTeaser(a, d.myName, d.exName);
@@ -1440,6 +1452,7 @@
     $('#lock').classList.add('is-open');
     $('#paidDone').hidden = false;
     $('#sticky') && ($('#sticky').hidden = true);
+    if (global.BKStore && state.recId) global.BKStore.update(state.recId, { unlocked: true });
     toast('재회 비책이 열렸습니다');
     setTimeout(function () {
       var first = $('#part-1');

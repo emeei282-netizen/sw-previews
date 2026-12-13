@@ -89,7 +89,7 @@
     $$('.seg--pay .seg__btn').forEach(function (b) {
       b.addEventListener('click', function () {
         $$('.seg--pay .seg__btn').forEach(function (x) { x.classList.toggle('is-on', x === b); });
-        var hint = { kakao: '카카오톡으로 결제창이 열립니다.', bank: '입금이 확인되면 5분 안에 풀이가 열립니다.', card: '국내 모든 카드사로 결제할 수 있습니다.' };
+        var hint = { kakao: '카카오톡으로 결제창이 열립니다.', naver: '네이버페이로 결제창이 열립니다.', toss: '토스 앱으로 결제창이 열립니다.', card: '국내 모든 카드사로 결제할 수 있습니다.' };
         $('#payHint').textContent = hint[b.getAttribute('data-pay')];
       });
     });
@@ -430,6 +430,14 @@
     state.chart = chart;
     state.hour = hour;
     state.name = name;
+    state.worry = window.__bk_worry || '';
+    if (window.BKStore) {
+      state.recId = window.BKStore.save({
+        product: 'sinnyeon', title: '2027 신년운세', master: '백운 도사',
+        people: [{ role: '나', name: name, y: b.y, m: b.m, d: b.d, hour: hour, cal: state.cal, leap: state.leap, gender: state.gender }],
+        unlocked: !!state.unlocked
+      });
+    }
     document.title = '백운당 · ' + (state.name || '당신') + '의 2027 신년운세';
 
     showLoading(function () {
@@ -500,6 +508,13 @@
     var line2 = '양력 ' + dateStr + timeStr;
     if (chart.lunar) line2 += ' · 음력 ' + chart.lunar.y + '.' + pad(chart.lunar.m) + '.' + pad(chart.lunar.d) + (chart.lunar.leap ? ' (윤달)' : '');
     $('#resultMeta').innerHTML = '<span class="result__meta-h">' + esc(line1) + '</span><span>' + esc(line2) + '</span>';
+
+    var wl = $('#worryLine');
+    if (wl) {
+      var w = state.worry || window.__bk_worry || '';
+      wl.textContent = w ? '고민 · ' + w : '';
+      wl.hidden = !w;
+    }
 
     var summary = M.summarizeYear(chart, YEAR);
     state.summary = summary;
@@ -1182,6 +1197,7 @@
     $('#paid').classList.add('is-open');
     $('#paidDone').hidden = false;
     $('#sticky').hidden = true;
+    if (window.BKStore && state.recId) window.BKStore.update(state.recId, { unlocked: true });
     toast('풀이가 열렸습니다');
     var head = $('#paidDone') || $('.paid__head');
     if (head) head.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -1,0 +1,150 @@
+/* 백운당 1문 1답 스텝 퍼널 — 웹툰 컷 형식 (캐릭터 컷 + 말풍선 + 입력)
+   모든 상품 페이지 공용. 페이지 색은 --fun-accent / --fun-soft 로 덮어쓴다. */
+
+.funnel {
+  --fun-accent: #D4B475;
+  --fun-soft: rgba(212, 180, 117, .12);
+  padding: 14px 0 8px;
+}
+.funnel__stage {
+  position: relative;
+  border: 1px solid var(--line, #27272F);
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  background: #0C0C10;
+}
+.funnel__art {
+  position: relative;
+  height: 252px;
+  overflow: hidden;
+}
+.funnel__art img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: object-position .5s ease, transform .6s ease;
+  filter: saturate(.95) brightness(.86);
+}
+.funnel__art::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8, 8, 10, .05) 0%, rgba(8, 8, 10, .1) 45%, rgba(8, 8, 10, .92) 100%),
+    radial-gradient(80% 60% at 50% 100%, rgba(8, 8, 10, .6), transparent 70%);
+}
+.funnel__who {
+  position: absolute; top: 12px; left: 14px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 4px 10px 4px 5px; border-radius: 999px;
+  background: rgba(9, 9, 11, .6); border: 1px solid rgba(255, 255, 255, .12);
+  backdrop-filter: blur(8px);
+  font-family: var(--serif, serif); font-size: 11.5px; letter-spacing: .1em;
+  color: #F7F7FA;
+}
+.funnel__who b {
+  display: inline-grid; place-items: center; width: 18px; height: 18px;
+  border: 1px solid #B93228; border-radius: 3px; color: #E4756A; font-size: 9px;
+}
+.funnel__prog {
+  position: absolute; top: 14px; right: 14px; z-index: 3;
+  display: flex; align-items: center; gap: 7px;
+  font-size: 10.5px; color: #C8CAD6; letter-spacing: .06em;
+}
+.funnel__prog b { color: var(--fun-accent); font-weight: 600; font-size: 12px; }
+.funnel__prog i {
+  display: block; width: 46px; height: 3px; border-radius: 2px;
+  background: rgba(255, 255, 255, .16); overflow: hidden;
+}
+.funnel__prog i span {
+  display: block; height: 100%; width: 0; border-radius: 2px;
+  background: var(--fun-accent); transition: width .35s ease;
+}
+.funnel__bubble {
+  position: relative; z-index: 3;
+  margin: -50px 14px 15px;
+  background: rgba(14, 14, 18, .93);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  padding: 13px 15px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .45);
+}
+.funnel__bubble::after {
+  content: ''; position: absolute; top: -7px; left: 26px;
+  width: 12px; height: 12px; background: rgba(14, 14, 18, .93);
+  border-left: 1px solid rgba(255, 255, 255, .12);
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  transform: rotate(45deg);
+}
+.fs-react {
+  margin: 0 0 6px; font-size: 12px; line-height: 1.65;
+  color: var(--fun-accent); letter-spacing: .01em;
+  min-height: 0;
+}
+.fs-react:empty { display: none; }
+.fs-q {
+  margin: 0; font-family: var(--serif, serif); font-size: 17px; font-weight: 600;
+  line-height: 1.55; color: #F7F7FA; letter-spacing: -0.01em;
+}
+.fs-q em { font-style: normal; color: var(--fun-accent); }
+
+.funnel__panel {
+  border: 1px solid var(--line, #27272F); border-top: 0;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(180deg, #111116, #0C0C10);
+  padding: 16px 15px calc(16px + env(safe-area-inset-bottom));
+}
+.step { animation: stepIn .28s ease; }
+.step[hidden] { display: none !important; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.funnel__err {
+  margin: 2px 0 10px; font-size: 12px; line-height: 1.6; color: #F0917F;
+  display: flex; gap: 6px; align-items: flex-start;
+}
+.funnel__err::before { content: '!'; font-weight: 700; color: #DE5446; }
+.funnel__nav { display: flex; gap: 8px; align-items: center; margin-top: 14px; }
+.funnel__nav .btn { flex: 1; }
+.funnel__back {
+  flex: none; width: 48px; background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line-2, #34343E); border-radius: 11px;
+  color: #C8CAD6; cursor: pointer; font-size: 17px; line-height: 1;
+  padding: 13px 0; transition: opacity .2s;
+}
+.funnel__back[disabled] { opacity: .3; cursor: default; }
+
+/* 고민 선택 칩 */
+.wchips { display: grid; gap: 8px; }
+.wchip {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  background: #0C0C10; border: 1px solid var(--line-2, #34343E); border-radius: 11px;
+  color: #C8CAD6; font-size: 14px; padding: 12px 13px; cursor: pointer;
+  text-align: left; transition: all .16s; font-family: inherit;
+}
+.wchip i {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none;
+  border-radius: 50%; border: 1px solid var(--line-2, #34343E);
+  font-family: var(--serif, serif); font-size: 10px; color: #8E8E9A; font-style: normal;
+}
+.wchip span { flex: 1; }
+.wchip small { display: block; font-size: 10.5px; color: #86868F; margin-top: 1px; }
+.wchip:hover { border-color: rgba(212, 180, 117, .35); color: #F7F7FA; }
+.wchip.is-on {
+  border-color: var(--fun-accent); background: var(--fun-soft); color: #F7F7FA;
+}
+.wchip.is-on i { border-color: var(--fun-accent); color: var(--fun-accent); }
+
+.step__hint { margin: 9px 0 0; font-size: 11px; line-height: 1.6; color: #86868F; }
+.step__sum {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px;
+}
+.step__sum span {
+  font-size: 11px; padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--line-2, #34343E); color: #A9A9B8;
+}
+.step__sum b { color: #EDEDF2; font-weight: 600; }
+
+@media (min-width: 720px) {
+  .funnel__art { height: 300px; }
+  .fs-q { font-size: 19px; }
+}
+@media (max-width: 359px) {
+  .funnel__art { height: 200px; }
+  .fs-q { font-size: 16px; }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090B">
+<title>백운당 · 내 보관함</title>
+<meta name="description" content="백운당에서 본 풀이를 이 기기에 모아 둔 보관함. 같은 명식으로 다시 펼쳐 봅니다.">
+<meta property="og:title" content="백운당 · 내 보관함">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='4' fill='%2309090B' stroke='%23B93228' stroke-width='4'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' fill='%23B93228' text-anchor='middle'%3E%E7%99%BD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/noto-serif-kr.css">
+<link rel="stylesheet" href="css/shop.css?v=20261214a">
+<link rel="stylesheet" href="css/tabbar.css?v=20261214a">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="mk-head">
+  <a class="mk-brand" href="index.html">
+    <span class="seal seal--sm" aria-hidden="true"><span>白</span><span>雲</span><span>堂</span><span>印</span></span>
+    <span class="mk-brand__name">백운당</span>
+    <span class="mk-brand__sub">四柱 마켓</span>
+  </a>
+  <a class="mk-head__link" href="index.html">마켓으로</a>
+</header>
+
+<main>
+  <section class="wrap lib-head">
+    <p class="mk-eyebrow">保管 · 내 보관함</p>
+    <h1>내가 본 풀이</h1>
+    <p>이 기기에만 남는 기록입니다(<b id="libCount">0</b>건). 같은 명식으로 다시 펼쳐 볼 수 있어요.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="lib-list" id="libList"></div>
+
+    <div class="lib-empty" id="libEmpty" hidden>
+      <p>아직 본 풀이가 없습니다</p>
+      <span>오늘의 운세는 무료입니다.<br>한 번 보면 여기에 남아 다음에 바로 이어 볼 수 있어요.</span>
+      <div style="margin-top:16px;display:grid;gap:8px">
+        <a class="btn btn--primary btn--block" href="daily.html">오늘의 운세 — 무료</a>
+        <a class="btn btn--ghost btn--block" href="index.html">일곱 자리 둘러보기</a>
+      </div>
+    </div>
+
+    <div class="lib-foot" id="libFoot" hidden>
+      <button class="btn btn--ghost btn--block btn--sm" id="clearAll" type="button">보관함 비우기</button>
+    </div>
+
+    <div class="lib-note">
+      <b>이 기록은 서버로 가지 않습니다.</b> 이름·생년월일·시각은 이 브라우저(localStorage)에만 저장되고,
+      ‘지우기’를 누르면 그 자리에서 사라집니다. 다른 기기나 브라우저에서는 보이지 않습니다.
+      공용 기기라면 다 보신 뒤 비워 두세요.
+    </div>
+    <div class="lib-note lib-unsupported" hidden>
+      이 브라우저에서는 저장이 막혀 있어 보관함을 쓸 수 없습니다. 시크릿 모드나 저장 차단 설정을 확인해 주세요.
+    </div>
+
+    <div style="margin:22px 0 10px">
+      <a class="btn btn--primary btn--block" href="daily.html">오늘의 운세 보기 — 무료</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__brand">
+      <span class="seal seal--sm" aria-hidden="true"><span>白</span><span>雲</span><span>堂</span><span>印</span></span>
+      <span>백운당 · 白雲堂</span>
+    </div>
+    <p class="foot__note">풀이는 전통 명리 이론에 근거한 참고 자료이며, 미래의 일을 확정하지 않습니다.</p>
+    <dl class="foot__biz">
+      <div><dt>상호명</dt><dd>에스엔더블유</dd></div>
+      <div><dt>대표</dt><dd>최상욱</dd></div>
+      <div><dt>사업자등록번호</dt><dd>발급 후 기재</dd></div>
+      <div><dt>통신판매업 신고</dt><dd>발급 후 기재</dd></div>
+      <div><dt>고객문의</dt><dd>발급 후 기재</dd></div>
+      <div><dt>주소</dt><dd>발급 후 기재</dd></div>
+    </dl>
+    <p class="foot__copy">© 2026 白雲堂 · 에스엔더블유. 계산 기준 — 한국 표준시, 절기 입절 시각, 자정 일 경계.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/store.js?v=20261214a"></script>
+<script src="js/library.js?v=20261214a"></script>
+<script src="js/tabbar.js?v=20261214a"></script>
+</body>
+</html>

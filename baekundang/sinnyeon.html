@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090B">
+<title>백운당 · 2027 정미년 신년운세</title>
+<meta name="description" content="백운 도사가 직접 짚는 2027 정미년 신년운세. 만세력으로 사주 네 기둥과 오행을 세우고, 내년에 문이 열리는 달을 짚어드립니다.">
+<meta property="og:title" content="백운당 · 2027 정미년 신년운세">
+<meta property="og:description" content="2027년, 움직여도 되는 때와 버텨야 하는 때. 사주 네 기둥과 오행까지 무료로.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='4' fill='%2309090B' stroke='%23B93228' stroke-width='4'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' fill='%23B93228' text-anchor='middle'%3E%E7%99%BD%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/story-scene.webp">
+<link rel="stylesheet" href="fonts/noto-serif-kr.css">
+<link rel="stylesheet" href="css/style.css?v=20261214b">
+<link rel="stylesheet" href="css/funnel.css?v=20261214a">
+<link rel="stylesheet" href="css/tabbar.css?v=20261214a">
+</head>
+<body>
+<div class="paper-grain" aria-hidden="true"></div>
+
+<main>
+
+  <!-- ── 스토리 인트로 (5컷) ───────────────────── -->
+  <section class="story" id="story" aria-label="백운 도사의 신년운세 이야기">
+    <div class="story__stage">
+      <div class="story__cuts" id="storyCuts"></div>
+      <div class="story__veil" aria-hidden="true"></div>
+      <div class="story__frame" aria-hidden="true"></div>
+      <button class="story__tap" id="storyTap" type="button" aria-label="다음 대사 보기"></button>
+
+      <header class="topbar story__bar">
+        <div class="brand">
+          <span class="seal seal--sm" aria-hidden="true"><span>白</span><span>雲</span><span>堂</span><span>印</span></span>
+          <span class="brand__name">백운당</span>
+        </div>
+        <nav class="topnav" aria-label="백운당 페이지">
+          <a href="index.html">마켓</a>
+          <span class="topnav__dot" aria-hidden="true">·</span>
+          <a href="sinnyeon.html" class="is-on" aria-current="page">신년운세</a>
+          <span class="topnav__dot" aria-hidden="true">·</span>
+          <a href="reunion.html">재회운</a>
+        </nav>
+      </header>
+
+      <div class="story__box">
+        <p class="story__who" id="storyWho"></p>
+        <p class="story__line" id="storyLine" aria-live="polite"></p>
+      </div>
+
+      <div class="story__foot">
+        <div class="story__end" id="storyEnd">
+          <button class="btn btn--primary" type="button" data-scroll="form">내 명식 펼쳐보기</button>
+          <p class="story__endfine">이름과 태어난 날만 있으면 된다</p>
+        </div>
+        <div class="story__ctl">
+          <button class="story__btn" id="storyBack" type="button">‹ 이전</button>
+          <button class="story__btn" id="storySkip" type="button">건너뛰기</button>
+          <button class="story__btn story__btn--next" id="storyNext" type="button">다음 ›</button>
+        </div>
+        <div class="story__prog">
+          <span><b id="storyNum">1</b> / 5</span>
+          <span class="story__ticks" id="storyTicks" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 히어로 ───────────────────────────────── -->
+  <section class="hero" id="top">
+    <div class="hero__media" aria-hidden="true">
+      <img class="hero__still" src="img/master.png" alt="" fetchpriority="high" decoding="async">
+      <video class="hero__video" autoplay loop muted playsinline preload="auto" poster="img/master.png" disablepictureinpicture disableremoteplayback>
+        <source src="img/master.mp4" type="video/mp4">
+      </video>
+      <span class="hero__grain"></span>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="seal seal--sm" aria-hidden="true"><span>白</span><span>雲</span><span>堂</span><span>印</span></span>
+        <span class="brand__name">백운당</span>
+      </div>
+      <nav class="topnav" aria-label="백운당 페이지">
+        <a href="index.html">마켓</a>
+        <span class="topnav__dot" aria-hidden="true">·</span>
+        <a href="sinnyeon.html" class="is-on" aria-current="page">신년운세</a>
+        <span class="topnav__dot" aria-hidden="true">·</span>
+        <a href="reunion.html">재회운</a>
+      </nav>
+    </header>
+
+    <div class="hero__inner wrap">
+      <p class="hero__kick">白雲洞 主人</p>
+      <h1 class="hero__title">
+        <span class="hero__title-sm">백운 도사</span>
+        <span class="hero__title-lg">신점사주</span>
+      </h1>
+      <p class="hero__sub">2027 정미년, 네 사주에서 문이 열리는 달을 짚어준다.</p>
+
+      <button class="btn btn--primary" data-scroll="form">신점사주 지금 받아보기</button>
+      <p class="hero__fine">사주 네 기둥과 오행까지 무료 · 깊은 풀이는 마음에 들 때만</p>
+    </div>
+  </section>
+
+  <!-- ── 계산 기준 띠 ─────────────────────────── -->
+  <section class="section section--proof">
+    <div class="wrap">
+      <div class="proof">
+        <span>절기 입절 시각까지 계산</span>
+        <span class="proof__dot"></span>
+        <span>음력 · 윤달 지원</span>
+        <span class="proof__dot"></span>
+        <span>결제 후 1년 재열람</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 역서 미리보기 ──────────────────────── -->
+  <section class="section section--teaser">
+    <div class="wrap">
+      <div class="almanac reveal">
+        <div class="almanac__head">
+          <span class="almanac__label">백운 도사의 2027 역서</span>
+          <span class="almanac__seal">丁未</span>
+        </div>
+        <ul class="almanac__list">
+          <li><span>돈이 들어오는 달</span><b id="tease-money">○월</b></li>
+          <li><span>가장 조심할 달</span><b id="tease-care">○월</b></li>
+          <li><span>움직여도 되는 때 · 이직·이사</span><b id="tease-move">○월 ~ ○월</b></li>
+        </ul>
+        <p class="almanac__note">생년월일을 넣으면 네 달로 바뀐다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 도사 소개 ──────────────────────────── -->
+  <section class="section section--master">
+    <div class="wrap">
+      <div class="master reveal">
+        <figure class="master__art">
+          <img src="img/master-scene.png" alt="명당에 앉아 부채를 펴 놓은 백운 도사" loading="lazy" decoding="async">
+          <span class="seal seal--lg master__seal" aria-hidden="true"><span>白</span><span>雲</span><span>堂</span><span>印</span></span>
+        </figure>
+        <p class="master__kick">白雲洞 主人</p>
+        <h2 class="master__name">백운 도사</h2>
+        <p class="master__text">
+          사주를 점으로 보는 사람이 많다. 아니다.<br>
+          태어난 날의 날씨 같은 것이다. 그날 비가 왔는지, 볕이 났는지에 따라
+          사람이 짓는 집의 모양이 달라진다.
+        </p>
+        <p class="master__text">
+          오십 년 넘게 만세력을 펴 왔다. 잘난 사람도 무너지는 해가 있고,
+          별것 아닌 사람이 한 해에 판을 뒤집는 때가 있다. 그때를 짚어 주는 것이 내 일이다.
+        </p>
+        <p class="master__quote">“어허, 올해는 조급해하면 손해다. 때를 기다릴 줄 알아야 해.”</p>
+        <div class="master__stats">
+          <div><b>50</b><span>년 만세력</span></div>
+          <div><b>12</b><span>개월 월운</span></div>
+          <div><b>1</b><span>년 재열람</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 입력 폼 ───────────────────────────── -->
+  <section class="section section--form" id="form">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">사주 네 기둥 세우기</p>
+        <h2>태어난 날과 시각을 적어라</h2>
+        <p class="sec-sub">어허, 이름과 태어난 날을 적어 보게. 날과 시각만 정확하면 넉넉하니 짚어 주지.</p>
+      </div>
+
+      
+      <div class="funnel">
+        <div class="funnel__stage">
+          <div class="funnel__art">
+            <img id="funnelArt" src="img/story-face.webp" alt="백운 도사 일러스트" decoding="async">
+          </div>
+          <span class="funnel__who"><b>白</b>백운 도사</span>
+          <div class="funnel__prog"><b data-cur>1</b>/<span data-total>3</span><i><span data-bar></span></i></div>
+          <div class="funnel__bubble">
+            <p class="fs-react" data-react></p>
+            <p class="fs-q" data-q></p>
+          </div>
+        </div>
+        <form class="funnel__panel" id="sajuForm" novalidate>
+          <div class="step" data-step="1" data-crop="50% 10%" data-q="너의 이름은 무엇이냐">
+            <div class="field">
+              <label class="field__label" for="name">이름 또는 닉네임 <span>필수</span></label>
+              <input class="input" id="name" name="name" type="text" maxlength="12" placeholder="풀이에서 부를 이름" autocomplete="off" data-req data-req-msg="이름을 넣어 주게. 그 이름으로 부르겠네." aria-describedby="errName">
+              <p class="field__err" id="errName" hidden></p>
+              <p class="field__hint">실명이 아니어도 된다. 풀이에서 부를 이름이면 충분하다.</p>
+            </div>
+          </div>
+
+          <div class="step" data-step="2" data-who="me" data-crop="50% 24%" data-q="성별과 생년월일은 무엇이냐">
+            <div class="field">
+              <span class="field__label">성별</span>
+              <div class="seg" role="group" aria-label="성별">
+                <button type="button" class="seg__btn is-on" data-gender="남">남</button>
+                <button type="button" class="seg__btn" data-gender="여">여</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field__label">달력</span>
+              <div class="seg seg--three" role="group" aria-label="달력">
+                <button type="button" class="seg__btn is-on" data-cal="solar">양력</button>
+                <button type="button" class="seg__btn" data-cal="lunar">음력</button>
+                <button type="button" class="seg__btn" data-leap="1" id="leapBtn" disabled>윤달</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field__label" id="birthLabel">생년월일 <span>필수</span></span>
+              <div class="date-row" role="group" aria-labelledby="birthLabel">
+                <input class="input date-in" id="birthY" type="text" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="YYYY" aria-label="태어난 해 네 자리">
+                <input class="input date-in" id="birthM" type="text" inputmode="numeric" autocomplete="bday-month" maxlength="2" placeholder="MM" aria-label="태어난 달 두 자리">
+                <input class="input date-in" id="birthD" type="text" inputmode="numeric" autocomplete="bday-day" maxlength="2" placeholder="DD" aria-label="태어난 날 두 자리">
+              </div>
+              <p class="field__hint" id="dateHint">양력으로 계산합니다. 연·월·일을 각각 숫자로 넣어 주세요.</p>
+              <p class="field__err" id="errDate" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="birthT">태어난 시간 <small>모르면 비워 두게</small></label>
+              <div class="select-wrap">
+                <select class="input" id="birthT">
+              <option value="">시간 모름 · 세 기둥으로 봄</option>
+              <option value="0">자시 (23:00–01:00)</option>
+              <option value="2">축시 (01:00–03:00)</option>
+              <option value="4">인시 (03:00–05:00)</option>
+              <option value="6">묘시 (05:00–07:00)</option>
+              <option value="8">진시 (07:00–09:00)</option>
+              <option value="10">사시 (09:00–11:00)</option>
+              <option value="12">오시 (12:00–13:00)</option>
+              <option value="14">미시 (13:00–15:00)</option>
+              <option value="16">신시 (15:00–17:00)</option>
+              <option value="18">유시 (17:00–19:00)</option>
+              <option value="20">술시 (19:00–21:00)</option>
+              <option value="22">해시 (21:00–23:00)</option>
+                </select>
+              </div>
+              <p class="field__hint">자시는 자정을 지난 시각으로 봅니다. 밤 11시대 출생은 다음 날로 넣어 주세요.</p>
+            </div>
+          </div>
+
+
+          <div class="step" data-step="3" data-crop="50% 32%" data-q="지금 네 고민은 무엇이냐" data-final="사주 풀어보기">
+            <div class="wchips" data-worry-group data-worry-msg="궁금한 것을 하나 골라 주세요.">
+            <button type="button" class="wchip" data-group="worry" data-worry="재물·돈"><i>財</i><span>재물·돈</span></button>
+            <button type="button" class="wchip" data-group="worry" data-worry="일·사업·이직"><i>業</i><span>일·사업·이직</span></button>
+            <button type="button" class="wchip" data-group="worry" data-worry="연애·인연"><i>緣</i><span>연애·인연</span></button>
+            <button type="button" class="wchip" data-group="worry" data-worry="건강·마음"><i>身</i><span>건강·마음</span></button>
+            <button type="button" class="wchip" data-group="worry" data-worry="이사·이동"><i>移</i><span>이사·이동</span></button>
+            </div>
+          </div>
+
+          <p class="funnel__err" hidden></p>
+          <p class="form__error" id="formError" hidden></p>
+
+          <div class="funnel__nav">
+            <button type="button" class="funnel__back" data-back aria-label="이전 단계">‹</button>
+            <button type="button" class="btn btn--primary" data-next>다음</button>
+          </div>
+          <p class="form__fine">한국 표준시 · 절기 시각 기준. 진태양시 보정은 하지 않습니다.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 로딩 ──────────────────────────────── -->
+  <section class="loading" id="loading" hidden aria-live="polite">
+    <div class="loading__inner">
+      <span class="seal seal--lg seal--spin" aria-hidden="true"><span>白</span><span>雲</span><span>堂</span><span>印</span></span>
+      <p class="loading__title">백운 도사가 명식을 짚고 있습니다</p>
+      <p class="loading__step" id="loadingStep">생년월일을 절기 시각에 맞추는 중</p>
+      <div class="loading__bar"><span></span></div>
+    </div>
+  </section>
+
+  <!-- ── 결과 ──────────────────────────────── -->
+  <section class="result" id="result" hidden>
+    <div class="wrap">
+
+      <!-- 판정: 결과 첫 화면 -->
+      <div class="verdict" id="verdict">
+        <div class="verdict__top">
+          <span class="grade-pill" id="verdictGrade">길</span>
+          <span class="verdict__year" id="verdictYear">2027 정미년</span>
+        </div>
+        <p class="verdict__who" id="verdictWho">당신</p>
+        <p class="verdict__worry" id="worryLine" hidden></p>
+        <h2 class="verdict__line" id="verdictLine"></h2>
+        <div class="verdict__nums" id="verdictNums"></div>
+      </div>
+
+      <div class="result__head">
+        <p class="eyebrow" id="resultEyebrow">命式</p>
+        <h2 class="result__name" id="resultName">당신의 명식</h2>
+        <p class="result__meta" id="resultMeta"></p>
+      </div>
+
+      <!-- 사주팔자 표 -->
+      <div class="card chart-card">
+        <div class="chart" id="chart"></div>
+        <p class="chart__note" id="chartNote"></p>
+      </div>
+
+      <!-- 일간 -->
+      <div class="ilgan">
+        <p class="eyebrow">日干 · 나를 나타내는 기운</p>
+        <div class="ilgan__head">
+          <span class="ilgan__hanja" id="ilganHanja">丙</span>
+          <div>
+            <p class="ilgan__el" id="ilganEl">丙火 · 한낮의 해</p>
+            <p class="ilgan__keys" id="ilganKeys"></p>
+          </div>
+        </div>
+        <div class="ilgan__body" id="ilganBody"></div>
+      </div>
+
+      <!-- 오행 -->
+      <div class="card ohaeng">
+        <div class="card__head">
+          <h3>오행의 분포</h3>
+          <span class="card__cap" id="ohaengCap">글자 수 기준</span>
+        </div>
+        <div class="ohaeng__bar" id="ohaengBar"></div>
+        <div class="ohaeng__legend" id="ohaengLegend"></div>
+        <p class="ohaeng__read" id="ohaengRead"></p>
+      </div>
+
+      <!-- 2027 세운 -->
+      <div class="saewoon">
+        <div class="saewoon__top">
+          <p class="eyebrow">2027 丁未年 歲運</p>
+          <div class="saewoon__pillars" aria-label="2027년 간지">
+            <span>丁</span><span>未</span>
+          </div>
+        </div>
+        <p class="saewoon__keys" id="saewoonKeys"></p>
+        <blockquote class="myeonggu" id="myeonggu"></blockquote>
+        <div class="saewoon__body" id="saewoonBody"></div>
+      </div>
+
+      <!-- 도사 컷 · 결과 중간 -->
+      <figure class="say">
+        <img src="img/story-scene.webp" alt="부채를 펴 든 백운 도사" loading="lazy" decoding="async">
+        <figcaption>
+          <b>白雲 道士</b>
+          “좋은 달에 아무것도 하지 않으면, 좋은 달도 그냥 지나간다네.”
+        </figcaption>
+      </figure>
+
+      <!-- 세 때 미리보기 -->
+      <div class="card three">
+        <div class="card__head">
+          <h3>2027년, 돈과 사람이 움직이는 때</h3>
+        </div>
+        <ul class="three__list" id="threeList"></ul>
+        <p class="three__note">절기 기준으로 계산한 열두 달 가운데 골랐다.</p>
+      </div>
+
+      <!-- 유료: 부분 가림 -->
+      <div class="paid" id="paid">
+        <div class="paid__head">
+          <p class="eyebrow">백운 도사의 전체 풀이</p>
+          <h3>나머지 반쪽은 여기 있다</h3>
+          <p class="paid__sub">총운·재물·직업·연애·건강·열두 달·개운법, 일곱 파트를 하나하나 길게 짚었습니다.</p>
+        </div>
+
+        <div class="paid__done" id="paidDone" hidden>
+          <p>복채를 받았네. 여기서부터는 천천히 읽어라.</p>
+        </div>
+
+        <p class="paid__hint" id="paidHint">앞 문단은 그대로 읽힙니다. 달과 날짜, 이름만 가렸습니다.</p>
+        <div class="paid__teaser" id="paidTeaser"></div>
+
+        <div class="lock" id="lockCard">
+          <div class="lock__card">
+            <span class="lock__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            </span>
+            <p class="lock__title">여기서부터는 복채가 있어야 하네</p>
+            <p class="lock__desc">가려 둔 달과 날짜, 남은 네 파트까지 <b>일곱 파트</b> 전체.</p>
+            <div class="lock__price">
+              <span class="price__was">39,000원</span>
+              <span class="price__now">17,900원</span>
+              <span class="price__badge">신년 특가 54%</span>
+            </div>
+            <p class="lock__timer">특가 마감까지 <b class="js-timer">00:00:00</b> · 오늘 자정</p>
+            <button class="btn btn--primary btn--block" id="openPay" type="button">전체 풀이 열기</button>
+            <p class="lock__fine">결제일로부터 1년간 다시 볼 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="paid__body" id="paidBody" hidden></div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq">
+        <h3 class="faq__title">미리 물어볼 만한 것들</h3>
+        <div id="faqList"></div>
+      </div>
+
+      <button class="btn btn--ghost btn--block" data-scroll="top">처음으로</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__brand">
+      <span class="seal seal--sm" aria-hidden="true"><span>白</span><span>雲</span><span>堂</span><span>印</span></span>
+      <span>백운당 · 白雲堂</span>
+    </div>
+    <p class="foot__note">
+      풀이는 전통 명리 이론에 근거한 참고 자료이며, 미래의 일을 확정하지 않습니다.
+      의료·투자·법률상의 판단은 전문가와 상의하십시오.
+    </p>
+
+    <dl class="foot__biz">
+      <div><dt>상호명</dt><dd>에스엔더블유</dd></div>
+      <div><dt>대표</dt><dd>최상욱</dd></div>
+      <div><dt>사업자등록번호</dt><dd>발급 후 기재</dd></div>
+      <div><dt>통신판매업 신고</dt><dd>발급 후 기재</dd></div>
+      <div><dt>고객문의</dt><dd>발급 후 기재</dd></div>
+      <div><dt>주소</dt><dd>발급 후 기재</dd></div>
+    </dl>
+
+    <details class="foot__policy">
+      <summary>결제 · 환불 안내</summary>
+      <div>
+        <p>풀이는 결제가 확인된 뒤 바로 화면에 열리는 디지털 콘텐츠입니다. 결제일로부터 1년간 같은 풀이를 다시 볼 수 있습니다.</p>
+        <p>콘텐츠가 제공된 뒤에는 청약철회가 제한됩니다. 다만 결제 후 풀이가 열리지 않았거나 오류로 내용이 표시되지 않은 경우에는 전액 환불해 드립니다.</p>
+        <p>환불 문의는 위 연락처로 주문 일시와 이름을 적어 보내 주십시오. 확인 후 3영업일 안에 처리합니다.</p>
+      </div>
+    </details>
+
+    <details class="foot__policy">
+      <summary>개인정보 처리 안내</summary>
+      <div>
+        <p>이름과 생년월일·시각은 사주를 계산하는 데에만 쓰고, 화면을 닫으면 저장하지 않습니다.</p>
+        <p>결제가 이루어지는 경우 결제 대행사가 결제 확인을 위해 이름·연락처·결제수단 정보를 처리하며, 백운당은 카드번호를 보관하지 않습니다.</p>
+      </div>
+    </details>
+
+    <p class="foot__copy">© 2026 白雲堂. 계산 기준 — 한국 표준시, 절기 입절 시각, 자정 일 경계.</p>
+  </div>
+</footer>
+
+<!-- 결제 모달 -->
+<div class="modal" id="payModal" hidden>
+  <div class="modal__back" data-close></div>
+  <div class="modal__sheet" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+    <button class="modal__close" data-close aria-label="닫기" type="button">×</button>
+    <p class="eyebrow">2027 정미년 전체 풀이</p>
+    <h3 id="payTitle">백운 도사의 전체 풀이 열기</h3>
+
+    <ul class="pay__list">
+      <li>2027년 신년 총운 · 한 해의 큰 흐름</li>
+      <li>재물운 · 돈이 새는 자리와 들어오는 달</li>
+      <li>직업·사업운 · 계약과 귀인, 이동의 때</li>
+      <li>연애·결혼·인연운</li>
+      <li>건강·사고운 · 취약 부위와 관리 시기</li>
+      <li>1~12월 월별 상세 운세</li>
+      <li>백운 도사의 마지막 당부 · 개운법</li>
+      <li>1년간 다시 보기</li>
+    </ul>
+
+    <div class="pay__price">
+      <span class="price__was">정가 39,000원</span>
+      <span class="price__now price__now--lg">17,900원</span>
+      <span class="price__badge">54% 할인</span>
+    </div>
+    <p class="pay__timer">특가 마감까지 <b class="js-timer">00:00:00</b> · 오늘 자정</p>
+
+    <div class="seg seg--pay seg--pay4" role="group" aria-label="결제 수단">
+      <button type="button" class="seg__btn is-on" data-pay="kakao">카카오페이</button>
+      <button type="button" class="seg__btn" data-pay="naver">네이버페이</button>
+      <button type="button" class="seg__btn" data-pay="toss">토스페이</button>
+      <button type="button" class="seg__btn" data-pay="card">카드결제</button>
+    </div>
+    <p class="pay__hint" id="payHint">카카오톡으로 결제창이 열립니다.</p>
+
+    <label class="consent" for="payAgree">
+      <input type="checkbox" id="payAgree">
+      <span>결제·환불 규정과 개인정보 처리 안내를 확인했으며 이에 동의합니다.</span>
+    </label>
+
+    <button class="btn btn--primary btn--block" id="payBtn" type="button" disabled>17,900원 결제하기</button>
+    <p class="pay__fine">결제가 확인되면 이 화면에서 풀이가 바로 열립니다.</p>
+  </div>
+</div>
+
+<!-- 잠금 상태 하단 바 -->
+<div class="sticky" id="sticky" hidden>
+  <div class="sticky__txt">
+    <span>전체 풀이 · 일곱 파트</span>
+    <b>17,900원 <s>39,000원</s></b>
+  </div>
+  <button class="btn btn--primary btn--sm" id="stickyBtn" type="button">열기</button>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="vendor/korean-lunar-calendar.min.js"></script>
+<script src="js/jeolgi.js"></script>
+<script src="js/manseryeok.js"></script>
+<script src="js/content.js?v=20261214b"></script>
+<script src="js/paid-stems.js?v=20261213h"></script>
+<script src="js/paid-gods.js?v=20261214c"></script>
+<script src="js/app.js?v=20261215a"></script>
+<script src="js/store.js?v=20261214a"></script>
+<script src="js/funnel.js?v=20261214a"></script>
+<script src="js/sinnyeon-funnel.js?v=20261215a"></script>
+<script src="js/tabbar.js?v=20261214a"></script>
+</body>
+</html>

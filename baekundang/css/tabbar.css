@@ -1,0 +1,42 @@
+/* 백운당 하단 고정 탭바 — 모든 페이지 공용 (탭바 외 스타일 없음) */
+:root { --btab-h: 62px; }
+
+.btab {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  display: flex; align-items: stretch; justify-content: center;
+  background: rgba(9, 9, 11, .96);
+  border-top: 1px solid #27272F;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.btab__in {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  width: 100%; max-width: 720px;
+}
+.btab__a {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: 9px 2px 8px; min-height: var(--btab-h);
+  color: #8E8E9A; text-decoration: none; font-size: 10.5px; letter-spacing: -0.01em;
+  font-family: 'Pretendard', 'Noto Sans KR', -apple-system, sans-serif;
+  transition: color .18s;
+}
+.btab__a svg { width: 21px; height: 21px; stroke-width: 1.5; }
+.btab__a.is-on { color: #E7D0A3; }
+.btab__a.is-on::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 26px; height: 2px; background: linear-gradient(90deg, transparent, #D4B475, transparent);
+}
+.btab__a:active { color: #F7F7FA; }
+
+/* 탭바가 있는 페이지에서 본문이 가리지 않게 */
+body.has-btab { padding-bottom: calc(var(--btab-h) + env(safe-area-inset-bottom)); }
+
+/* 잠금 하단 바는 탭바 위로 */
+body.has-btab #sticky,
+body.has-btab .sticky {
+  bottom: calc(var(--btab-h) + env(safe-area-inset-bottom)) !important;
+}
+/* 결제 모달 시트는 탭바 아래까지 */
+body.has-btab .modal__sheet { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }

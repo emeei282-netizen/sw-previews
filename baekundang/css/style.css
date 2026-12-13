@@ -1155,3 +1155,13 @@ p > .paid-lbl:first-child { margin-top: 0; }
 
 .story__btn[disabled] { opacity: .35; cursor: default; }
 .story__btn[disabled]:hover { border-color: rgba(255,255,255,.16); color: var(--text-2); }
+
+/* ── 결제수단 4종 · 고민 한 줄 (2026-12-14 통합 마켓) ── */
+.seg--pay4 { gap: 5px; }
+.seg--pay4 .seg__btn { font-size: 12px; padding: 10px 2px; letter-spacing: -0.02em; }
+.verdict__worry {
+  display: inline-block; margin: 0 0 10px;
+  font-size: 10.5px; letter-spacing: .02em; color: #D8CBB0;
+  background: rgba(212, 180, 117, .12); border: 1px solid rgba(212, 180, 117, .3);
+  border-radius: 999px; padding: 2px 9px;
+}

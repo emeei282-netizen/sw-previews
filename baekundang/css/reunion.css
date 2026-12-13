@@ -928,3 +928,9 @@ select.input:disabled { opacity: .38; }
 .pay__list li { padding: 5px 0 5px 16px; }
 
 .toon:focus, .toon:focus-visible { outline: none; }
+
+/* ── 1문 1답 퍼널 · 결제수단 4종 (2026-12-14 통합) ── */
+.funnel { --fun-accent: var(--amber-2, #F3D2A3); --fun-soft: var(--amber-soft, rgba(224,169,109,.14)); }
+.seg--pay4 { gap: 5px; }
+.seg--pay4 .seg__btn { font-size: 12px; padding: 10px 2px; letter-spacing: -0.02em; }
+.rworry { color: var(--amber-2, #F3D2A3); font-size: 11.5px; }

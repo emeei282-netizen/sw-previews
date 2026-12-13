@@ -12,7 +12,9 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='4' fill='%230A0B10' stroke='%23C84B61' stroke-width='4'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='32' fill='%23C84B61' text-anchor='middle'%3E%E7%B7%A3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/noto-serif-kr.css">
-<link rel="stylesheet" href="css/reunion.css?v=20261214b">
+<link rel="stylesheet" href="css/reunion.css?v=20261215a">
+<link rel="stylesheet" href="css/funnel.css?v=20261214a">
+<link rel="stylesheet" href="css/tabbar.css?v=20261214a">
 </head>
 <body class="is-toon">
 <div class="grain" aria-hidden="true"></div>
@@ -59,7 +61,9 @@
         <span class="re-brand__name">백운당</span>
       </div>
       <nav class="topnav" aria-label="백운당 페이지">
-        <a href="index.html">2027 신년운세</a>
+        <a href="index.html">마켓</a>
+        <span class="topnav__dot" aria-hidden="true">·</span>
+        <a href="sinnyeon.html">신년운세</a>
         <span class="topnav__dot" aria-hidden="true">·</span>
         <a href="reunion.html" class="is-on" aria-current="page">재회운</a>
       </nav>
@@ -109,123 +113,142 @@
         <p class="sec-sub">네 것만 정확하면 반은 본 거다. 그 사람 생일은 몰라도 된다.</p>
       </div>
 
-      <form class="sheet reveal" id="reunionForm" novalidate>
-        <fieldset class="fset">
-          <legend class="sr-only">내 사주</legend>
-          <div class="fset__head">
-            <span class="num">01</span>
-            <h3>내 사주</h3>
+            <div class="funnel">
+        <div class="funnel__stage">
+          <div class="funnel__art">
+            <img id="funnelArt" src="img/reunion/grandmother.webp" alt="연화 할머니 일러스트" decoding="async">
           </div>
-          <p class="fset__note">풀이에서 부를 이름과, 정확한 생년월일.</p>
-
-          <div class="field">
-            <label class="label" for="myName">내 이름 또는 호칭 <em>필수</em></label>
-            <input class="input" id="myName" name="myName" type="text" maxlength="12" placeholder="예: 지은, 나, 나 자신" autocomplete="off" required aria-required="true" aria-describedby="errMyName">
-            <p class="field__err" id="errMyName" hidden></p>
+          <span class="funnel__who"><b>緣</b>연화 할머니</span>
+          <div class="funnel__prog"><b data-cur>1</b>/<span data-total>5</span><i><span data-bar></span></i></div>
+          <div class="funnel__bubble">
+            <p class="fs-react" data-react></p>
+            <p class="fs-q" data-q></p>
           </div>
+        </div>
 
-          <div class="field">
-            <span class="label">성별</span>
-            <div class="seg" role="group" aria-label="내 성별">
-              <button type="button" class="seg__btn is-on" data-my-gender="남">남</button>
-              <button type="button" class="seg__btn" data-my-gender="여">여</button>
+        <form class="funnel__panel" id="reunionForm" novalidate>
+          <div class="step" data-step="1" data-crop="50% 16%" data-q="아가, 네 이름이 뭐니">
+            <div class="field">
+              <label class="label" for="myName">내 이름 또는 호칭 <em>필수</em></label>
+              <input class="input" id="myName" name="myName" type="text" maxlength="12" placeholder="예: 지은, 나" autocomplete="off" data-req data-req-msg="이름을 적어 보렴. 그 이름으로 불러 줄게." aria-describedby="errMyName">
+              <p class="field__err" id="errMyName" hidden></p>
+              <p class="step__hint">풀이에서 부를 이름이면 된다. 실명이 아니어도 된다.</p>
             </div>
           </div>
 
-          <div class="field">
-            <span class="label">달력</span>
-            <div class="seg seg--cal" role="group" aria-label="내 달력">
-              <button type="button" class="seg__btn is-on" data-my-cal="solar">양력</button>
-              <button type="button" class="seg__btn" data-my-cal="lunar">음력</button>
-              <button type="button" class="seg__btn" data-my-leap="1" id="myLeapBtn" disabled>윤달</button>
+          <div class="step" data-step="2" data-who="me" data-crop="50% 30%" data-q="성별과 생년월일을 적어 보렴">
+            <div class="field">
+              <span class="label">성별</span>
+              <div class="seg" role="group" aria-label="내 성별">
+                <button type="button" class="seg__btn is-on" data-my-gender="남">남</button>
+                <button type="button" class="seg__btn" data-my-gender="여">여</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">달력</span>
+              <div class="seg seg--cal" role="group" aria-label="내 달력">
+                <button type="button" class="seg__btn is-on" data-my-cal="solar">양력</button>
+                <button type="button" class="seg__btn" data-my-cal="lunar">음력</button>
+                <button type="button" class="seg__btn" data-my-leap="1" id="myLeapBtn" disabled>윤달</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label" id="myLabel">내 생년월일 <em>필수</em></span>
+              <div class="date-row" role="group" aria-labelledby="myLabel">
+                <input class="input date-in" id="myY" type="text" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="YYYY" aria-label="내 태어난 해 네 자리">
+                <input class="input date-in" id="myM" type="text" inputmode="numeric" autocomplete="bday-month" maxlength="2" placeholder="MM" aria-label="내 태어난 달 두 자리">
+                <input class="input date-in" id="myD" type="text" inputmode="numeric" autocomplete="bday-day" maxlength="2" placeholder="DD" aria-label="내 태어난 날 두 자리">
+              </div>
+              <p class="step__hint" id="myDateHint">양력으로 계산한다. 연·월·일을 각각 숫자로 넣어라.</p>
+              <p class="field__err" id="errMyDate" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="myT">태어난 시간 <small>모르면 비워 둬도 된다</small></label>
+              <select class="input" id="myT">
+                  <option value="">시간 모름 · 세 기둥으로 본다</option>
+                  <option value="0">자시 (23:00–01:00)</option>
+                  <option value="2">축시 (01:00–03:00)</option>
+                  <option value="4">인시 (03:00–05:00)</option>
+                  <option value="6">묘시 (05:00–07:00)</option>
+                  <option value="8">진시 (07:00–09:00)</option>
+                  <option value="10">사시 (09:00–11:00)</option>
+                  <option value="12">오시 (11:00–13:00)</option>
+                  <option value="14">미시 (13:00–15:00)</option>
+                  <option value="16">신시 (15:00–17:00)</option>
+                  <option value="18">유시 (17:00–19:00)</option>
+                  <option value="20">술시 (19:00–21:00)</option>
+                  <option value="22">해시 (21:00–23:00)</option>
+              </select>
+              <p class="step__hint">자시는 자정을 지난 시각으로 본다. 밤 11시대 출생은 다음 날로 넣어라.</p>
             </div>
           </div>
 
-          <div class="field">
-            <span class="label" id="myLabel">내 생년월일 <em>필수</em></span>
-            <div class="date-row" role="group" aria-labelledby="myLabel">
-              <input class="input date-in" id="myY" type="text" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="YYYY" aria-label="내 태어난 해 네 자리">
-              <input class="input date-in" id="myM" type="text" inputmode="numeric" autocomplete="bday-month" maxlength="2" placeholder="MM" aria-label="내 태어난 달 두 자리">
-              <input class="input date-in" id="myD" type="text" inputmode="numeric" autocomplete="bday-day" maxlength="2" placeholder="DD" aria-label="내 태어난 날 두 자리">
-            </div>
-            <p class="field__hint" id="myDateHint">양력으로 계산한다. 연·월·일을 각각 숫자로 넣어라.</p>
-            <p class="field__err" id="errMyDate" hidden></p>
-          </div>
-
-          <div class="field" style="margin-bottom:6px">
-            <label class="label" for="myT">태어난 시간 <small>모르면 비워둬도 된다</small></label>
-            <select class="input" id="myT">
-              <option value="">시간 모름 · 세 기둥으로 봄</option>
-              <option value="0">자시 (23:00–01:00)</option>
-              <option value="2">축시 (01:00–03:00)</option>
-              <option value="4">인시 (03:00–05:00)</option>
-              <option value="6">묘시 (05:00–07:00)</option>
-              <option value="8">진시 (07:00–09:00)</option>
-              <option value="10">사시 (09:00–11:00)</option>
-              <option value="12">오시 (11:00–13:00)</option>
-              <option value="14">미시 (13:00–15:00)</option>
-              <option value="16">신시 (15:00–17:00)</option>
-              <option value="18">유시 (17:00–19:00)</option>
-              <option value="20">술시 (19:00–21:00)</option>
-              <option value="22">해시 (21:00–23:00)</option>
-            </select>
-            <p class="field__hint">자시는 자정을 지난 시각으로 본다. 밤 11시대 출생은 다음 날로 넣어라.</p>
-          </div>
-        </fieldset>
-
-        <fieldset class="fset">
-          <legend class="sr-only">상대방 사주</legend>
-          <div class="fset__head">
-            <span class="num">02</span>
-            <h3>그 사람</h3>
-          </div>
-          <p class="fset__note">이름은 몰라도, 부르던 호칭이면 된다. 생일을 모르면 아래를 체크해라.</p>
-
-          <div class="field">
-            <label class="label" for="exName">상대방 이름 또는 호칭 <em>필수</em></label>
-            <input class="input" id="exName" name="exName" type="text" maxlength="12" placeholder="예: 그 사람, 민준, 걔" autocomplete="off" required aria-required="true" aria-describedby="errExName">
-            <p class="field__err" id="errExName" hidden></p>
-          </div>
-
-          <div class="field">
-            <span class="label">성별</span>
-            <div class="seg" role="group" aria-label="상대방 성별">
-              <button type="button" class="seg__btn is-on" data-ex-gender="여">여</button>
-              <button type="button" class="seg__btn" data-ex-gender="남">남</button>
+          <div class="step" data-step="3" data-crop="50% 38%" data-q="지금 네 고민이 뭐니" data-final="재회 명식 보기">
+            <div class="wchips" data-worry-group data-worry-msg="궁금한 것을 하나 골라 보렴.">
+              <button type="button" class="wchip" data-group="worry" data-worry="재회 가능성"><i>回</i><span>재회 가능성<small>다시 만날 수 있을까</small></span></button>
+              <button type="button" class="wchip" data-group="worry" data-worry="그 사람 마음"><i>心</i><span>그 사람 마음<small>지금 무슨 생각인지</small></span></button>
+              <button type="button" class="wchip" data-group="worry" data-worry="연락 타이밍"><i>時</i><span>연락 타이밍<small>언제 먼저 연락할지</small></span></button>
+              <button type="button" class="wchip" data-group="worry" data-worry="정리·이별"><i>別</i><span>정리·이별<small>놓아야 할지 모르겠다</small></span></button>
+              <button type="button" class="wchip" data-group="worry" data-worry="새 인연"><i>新</i><span>새 인연<small>다른 사람을 만나야 하나</small></span></button>
             </div>
           </div>
 
-          <div class="field">
-            <label class="check" for="exUnknown">
-              <input type="checkbox" id="exUnknown">
-              <span>그 사람 생년월일은 <b>정확히 모름</b> — 내 일주와 연애 원국 중심으로 본다</span>
-            </label>
-          </div>
-
-          <div class="field" id="exDateField">
-            <span class="label" id="exLabel">상대방 생년월일</span>
-            <div class="date-row" role="group" aria-labelledby="exLabel">
-              <input class="input date-in" id="exY" type="text" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="YYYY" aria-label="상대방 태어난 해 네 자리">
-              <input class="input date-in" id="exM" type="text" inputmode="numeric" autocomplete="bday-month" maxlength="2" placeholder="MM" aria-label="상대방 태어난 달 두 자리">
-              <input class="input date-in" id="exD" type="text" inputmode="numeric" autocomplete="bday-day" maxlength="2" placeholder="DD" aria-label="상대방 태어난 날 두 자리">
+          <div class="step" data-step="4" data-who="ex" data-crop="50% 22%" data-q="그 사람은 뭐라고 부르니">
+            <div class="field">
+              <label class="label" for="exName">상대방 이름 또는 호칭 <em>필수</em></label>
+              <input class="input" id="exName" name="exName" type="text" maxlength="12" placeholder="예: 그 사람, 민준, 걔" autocomplete="off" data-req data-req-msg="그 사람을 부르던 호칭을 적어 보렴." aria-describedby="errExName">
+              <p class="field__err" id="errExName" hidden></p>
             </div>
-            <p class="field__hint">양력 기준. 음력이면 달력에서 양력으로 바꿔 넣어라.</p>
-            <p class="field__err" id="errExDate" hidden></p>
-          </div>
 
-          <div class="field" id="exCalField">
-            <span class="label">달력</span>
-            <div class="seg seg--cal" role="group" aria-label="상대방 달력">
-              <button type="button" class="seg__btn is-on" data-ex-cal="solar">양력</button>
-              <button type="button" class="seg__btn" data-ex-cal="lunar">음력</button>
+            <div class="field">
+              <span class="label">성별</span>
+              <div class="seg" role="group" aria-label="상대방 성별">
+                <button type="button" class="seg__btn is-on" data-ex-gender="여">여</button>
+                <button type="button" class="seg__btn" data-ex-gender="남">남</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="check" for="exUnknown">
+                <input type="checkbox" id="exUnknown">
+                <span>그 사람 생년월일은 <b>정확히 모름</b> — 내 일주와 연애 원국 중심으로 본다</span>
+              </label>
             </div>
           </div>
-        </fieldset>
 
-        <p class="form__error" id="formError" role="alert" hidden></p>
-        <button class="btn btn--rose" type="submit">재회 명식 펼쳐보기</button>
-        <p class="form__fine">한국 표준시 · 절기 시각 기준. 진태양시 보정은 하지 않는다.</p>
-      </form>
+          <div class="step" data-step="5" data-who="ex" data-crop="50% 30%" data-q="그 사람 생일은 언제니" data-skip-when="#exUnknown">
+            <div class="field" id="exDateField">
+              <span class="label" id="exLabel">상대방 생년월일</span>
+              <div class="date-row" role="group" aria-labelledby="exLabel">
+                <input class="input date-in" id="exY" type="text" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="YYYY" aria-label="상대방 태어난 해 네 자리">
+                <input class="input date-in" id="exM" type="text" inputmode="numeric" autocomplete="bday-month" maxlength="2" placeholder="MM" aria-label="상대방 태어난 달 두 자리">
+                <input class="input date-in" id="exD" type="text" inputmode="numeric" autocomplete="bday-day" maxlength="2" placeholder="DD" aria-label="상대방 태어난 날 두 자리">
+              </div>
+              <p class="step__hint">양력 기준. 음력이면 달력에서 양력으로 바꿔 넣어라.</p>
+              <p class="field__err" id="errExDate" hidden></p>
+            </div>
+
+            <div class="field" id="exCalField">
+              <span class="label">달력</span>
+              <div class="seg seg--cal" role="group" aria-label="상대방 달력">
+                <button type="button" class="seg__btn is-on" data-ex-cal="solar">양력</button>
+                <button type="button" class="seg__btn" data-ex-cal="lunar">음력</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="funnel__err" hidden></p>
+          <p class="form__error" id="formError" role="alert" hidden></p>
+          <div class="funnel__nav">
+            <button type="button" class="funnel__back" data-back aria-label="이전 단계">‹</button>
+            <button type="button" class="btn btn--rose" data-next>다음</button>
+          </div>
+          <p class="form__fine">한국 표준시 · 절기 시각 기준. 진태양시 보정은 하지 않는다.</p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -303,12 +326,12 @@
     <p class="foot__note">풀이는 전통 명리 이론에 근거한 참고 자료이며, 사람의 마음과 미래의 일을 확정하지 않는다. 재회는 두 사람의 선택으로 이루어지는 일이다.</p>
 
     <dl class="foot__biz">
-      <div><dt>상호</dt><dd>백운당</dd></div>
-      <div><dt>대표</dt><dd>○○○</dd></div>
-      <div><dt>사업자등록번호</dt><dd>000-00-00000</dd></div>
-      <div><dt>통신판매업 신고</dt><dd>제2026-○○○○-0000호</dd></div>
-      <div><dt>주소</dt><dd>○○○ ○○○</dd></div>
-      <div><dt>문의</dt><dd>○○○@○○○.○○</dd></div>
+      <div><dt>상호명</dt><dd>에스엔더블유</dd></div>
+      <div><dt>대표</dt><dd>최상욱</dd></div>
+      <div><dt>사업자등록번호</dt><dd>발급 후 기재</dd></div>
+      <div><dt>통신판매업 신고</dt><dd>발급 후 기재</dd></div>
+      <div><dt>고객문의</dt><dd>발급 후 기재</dd></div>
+      <div><dt>주소</dt><dd>발급 후 기재</dd></div>
     </dl>
 
     <details class="foot__policy">
@@ -357,10 +380,11 @@
     </div>
     <p class="lock__timer">특가 마감까지 <b class="js-timer">00:00:00</b> · 오늘 자정</p>
 
-    <div class="seg seg--pay" role="group" aria-label="결제 수단">
+    <div class="seg seg--pay seg--pay4" role="group" aria-label="결제 수단">
       <button type="button" class="seg__btn is-on" data-pay="kakao">카카오페이</button>
-      <button type="button" class="seg__btn" data-pay="bank">계좌이체</button>
-      <button type="button" class="seg__btn" data-pay="card">카드</button>
+      <button type="button" class="seg__btn" data-pay="naver">네이버페이</button>
+      <button type="button" class="seg__btn" data-pay="toss">토스페이</button>
+      <button type="button" class="seg__btn" data-pay="card">카드결제</button>
     </div>
     <p class="pay__hint" id="payHint">카카오톡으로 결제창이 열린다.</p>
 
@@ -379,6 +403,10 @@
 <script src="vendor/korean-lunar-calendar.min.js"></script>
 <script src="js/jeolgi.js"></script>
 <script src="js/manseryeok.js"></script>
-<script src="js/reunion.js?v=20261214d"></script>
+<script src="js/reunion.js?v=20261215a"></script>
+<script src="js/store.js?v=20261214a"></script>
+<script src="js/funnel.js?v=20261214a"></script>
+<script src="js/reunion-funnel.js?v=20261215a"></script>
+<script src="js/tabbar.js?v=20261214a"></script>
 </body>
 </html>
