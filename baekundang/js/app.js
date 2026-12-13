@@ -130,6 +130,7 @@
     startTimer();
     initReveal();
     initSticky();
+    initHeroVideo();
   }
 
   function rebuildDays() {
@@ -562,6 +563,18 @@
       });
     }, { threshold: .08 });
     io.observe(paid);
+  }
+
+  function initHeroVideo() {
+    var v = $('.hero__video');
+    if (!v) return;
+    function ready() { v.classList.add('is-ready'); }
+    if (v.readyState >= 2) ready();
+    v.addEventListener('playing', ready);
+    v.addEventListener('loadeddata', ready);
+    v.addEventListener('error', function () { v.classList.remove('is-ready'); });
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

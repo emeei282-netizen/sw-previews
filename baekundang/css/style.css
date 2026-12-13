@@ -154,11 +154,18 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; margin: 0; letter-
   overflow: hidden; background: var(--ink);
 }
 .hero__media { position: absolute; inset: 0; z-index: 0; background: #09090B; }
-.hero__media img {
+.hero__media img,
+.hero__media video {
   width: 100%; height: 100%; display: block;
-  object-fit: cover; object-position: 50% 14%;
+  object-fit: cover; object-position: 50% 16%;
   filter: contrast(1.08) saturate(.94) brightness(.9);
 }
+.hero__video {
+  position: absolute; inset: 0; z-index: 1;
+  opacity: 0; transition: opacity .7s ease;
+  background: transparent;
+}
+.hero__video.is-ready { opacity: 1; }
 .hero__media::after {
   content: ''; position: absolute; inset: 0;
   background:
@@ -697,14 +704,15 @@ select.input {
   }
   .wrap { max-width: 460px; padding: 0 26px; }
   .hero { min-height: 720px; min-height: 100svh; }
-  .hero__media img { object-fit: contain; object-position: 50% 100%; }
+  /* 큰 화면에서도 인물이 화면을 꽉 채우도록 cover 유지 (얼굴·상반신 중심) */
+  .hero__media img,
+  .hero__media video { object-fit: cover; object-position: 50% 18%; }
   .hero__media::before {
-    content: ''; position: absolute; inset: 0; z-index: 1;
-    background: linear-gradient(90deg, #09090B 0%, rgba(9, 9, 11, 0) 14%, rgba(9, 9, 11, 0) 86%, #09090B 100%);
+    content: ''; position: absolute; inset: 0; z-index: 2;
+    background: linear-gradient(90deg, rgba(9, 9, 11, .55) 0%, rgba(9, 9, 11, 0) 9%, rgba(9, 9, 11, 0) 91%, rgba(9, 9, 11, .55) 100%);
   }
   .hero__inner { padding-bottom: 34px; }
   .hero__title-lg { font-size: 82px; }
-  .hero__media img { object-position: 50% 12%; }
   .topbar { padding: calc(env(safe-area-inset-top) + 20px) calc(50% - 230px) 0; }
   .modal__sheet { border: 1px solid var(--line-2); border-radius: 18px; margin-bottom: 8vh; }
   .modal { align-items: center; }
@@ -715,4 +723,5 @@ select.input {
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   html { scroll-behavior: auto; }
+  .hero__video { display: none; }
 }
