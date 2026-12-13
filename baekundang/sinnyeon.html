@@ -11,61 +11,18 @@
 <meta property="og:description" content="2027년, 움직여도 되는 때와 버텨야 하는 때. 사주 네 기둥과 오행까지 무료로.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='4' fill='%2309090B' stroke='%23B93228' stroke-width='4'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' fill='%23B93228' text-anchor='middle'%3E%E7%99%BD%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="img/story-scene.webp">
+<link rel="preload" as="image" href="img/entry/sinnyeon-poster.webp">
 <link rel="stylesheet" href="fonts/noto-serif-kr.css">
 <link rel="stylesheet" href="css/style.css?v=20261214b">
 <link rel="stylesheet" href="css/funnel.css?v=20261214a">
+<link rel="stylesheet" href="css/entry.css?v=20261215a">
 <link rel="stylesheet" href="css/tabbar.css?v=20261214a">
+<script src="js/entry.js?v=20261215a"></script>
 </head>
 <body>
 <div class="paper-grain" aria-hidden="true"></div>
 
 <main>
-
-  <!-- ── 스토리 인트로 (5컷) ───────────────────── -->
-  <section class="story" id="story" aria-label="백운 도사의 신년운세 이야기">
-    <div class="story__stage">
-      <div class="story__cuts" id="storyCuts"></div>
-      <div class="story__veil" aria-hidden="true"></div>
-      <div class="story__frame" aria-hidden="true"></div>
-      <button class="story__tap" id="storyTap" type="button" aria-label="다음 대사 보기"></button>
-
-      <header class="topbar story__bar">
-        <div class="brand">
-          <span class="seal seal--sm" aria-hidden="true"><span>白</span><span>雲</span><span>堂</span><span>印</span></span>
-          <span class="brand__name">백운당</span>
-        </div>
-        <nav class="topnav" aria-label="백운당 페이지">
-          <a href="index.html">마켓</a>
-          <span class="topnav__dot" aria-hidden="true">·</span>
-          <a href="sinnyeon.html" class="is-on" aria-current="page">신년운세</a>
-          <span class="topnav__dot" aria-hidden="true">·</span>
-          <a href="reunion.html">재회운</a>
-        </nav>
-      </header>
-
-      <div class="story__box">
-        <p class="story__who" id="storyWho"></p>
-        <p class="story__line" id="storyLine" aria-live="polite"></p>
-      </div>
-
-      <div class="story__foot">
-        <div class="story__end" id="storyEnd">
-          <button class="btn btn--primary" type="button" data-scroll="form">내 명식 펼쳐보기</button>
-          <p class="story__endfine">이름과 태어난 날만 있으면 된다</p>
-        </div>
-        <div class="story__ctl">
-          <button class="story__btn" id="storyBack" type="button">‹ 이전</button>
-          <button class="story__btn" id="storySkip" type="button">건너뛰기</button>
-          <button class="story__btn story__btn--next" id="storyNext" type="button">다음 ›</button>
-        </div>
-        <div class="story__prog">
-          <span><b id="storyNum">1</b> / 5</span>
-          <span class="story__ticks" id="storyTicks" aria-hidden="true"></span>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ── 히어로 ───────────────────────────────── -->
   <section class="hero" id="top">
@@ -519,5 +476,6 @@
 <script src="js/funnel.js?v=20261214a"></script>
 <script src="js/sinnyeon-funnel.js?v=20261215a"></script>
 <script src="js/tabbar.js?v=20261214a"></script>
+<script src="js/entries.js?v=20261215a"></script>
 </body>
 </html>

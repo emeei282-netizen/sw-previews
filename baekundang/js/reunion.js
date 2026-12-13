@@ -158,12 +158,11 @@
     setTimeout(function () {
       if (!toon.open) toon.root.hidden = true;
     }, 480);
-    if (where === 'form') {
+    if (where === 'form' || where === 'skip') {
+      /* 프롤로그를 끝봤든 건너뛰었든 다음은 1문 1답이다. 입력칸에는 포커스를 주지 않는다(모바일 키보드). */
       setTimeout(function () {
         var f = $('#form');
-        if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        var n = $('#myName');
-        if (n) setTimeout(function () { n.focus({ preventScroll: true }); }, 600);
+        if (f) f.scrollIntoView({ behavior: 'auto', block: 'start' });
       }, 220);
     } else {
       var h = $('#top');
@@ -1509,7 +1508,15 @@
   function init() {
     buildToon();
     initForm();
-    openToon();
+    /* 보관함에서 ?r=<id> 로 다시 연 경우: 웹툰 인트로를 건너뛰고 바로 결과로 */
+    var reopen = /([?&])r=/.test(location.search);
+    if (reopen) {
+      document.body.classList.remove('is-toon');
+      var t = $('#toon');
+      if (t) t.hidden = true;
+    } else {
+      openToon();
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

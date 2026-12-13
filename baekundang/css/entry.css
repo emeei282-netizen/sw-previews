@@ -1,0 +1,302 @@
+/* 백운당 진입 랜딩 · 웹툰 프롤로그 — 전 상품 공용
+   흐름: 마켓에서 항목 클릭 → ① 풀스크린 9:16 포스터 → ② 4컷 프롤로그 → ③ 1문 1답
+   ?r= 로 보관함에서 열면 이 화면을 건너뛴다. (js/entry.js 가 판단) */
+
+html.entry-on,
+html.entry-on body { overflow: hidden; }
+html.entry-on body > main,
+html.entry-on body > .foot,
+html.entry-on #toon,
+html.entry-on #story { visibility: hidden !important; }
+
+.entry {
+  position: fixed; inset: 0; z-index: 9000;
+  display: flex; justify-content: center; align-items: stretch;
+  background: #050507;
+  opacity: 0; transition: opacity .34s ease;
+}
+.entry.is-in { opacity: 1; }
+.entry.is-out { opacity: 0; pointer-events: none; }
+.entry:focus, .entry:focus-visible { outline: none; }
+
+.entry__frame {
+  position: relative;
+  width: min(100vw, 56.25vh);
+  height: 100%;
+  max-width: 560px;
+  overflow: hidden;
+  background: #08080A;
+  isolation: isolate;
+}
+@supports (height: 100dvh) {
+  .entry__frame { width: min(100vw, 56.25dvh); height: 100dvh; }
+}
+@media (min-width: 900px) {
+  .entry__frame {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .05), 0 40px 120px rgba(0, 0, 0, .8);
+  }
+}
+
+/* ── ① 포스터 랜딩 ───────────────────────── */
+.ep { position: absolute; inset: 0; transition: opacity .32s ease; }
+.ep.is-gone { opacity: 0; pointer-events: none; }
+
+.ep__img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 26%;
+  filter: saturate(.96) contrast(1.02);
+  transform: scale(1.02);
+  transition: transform 8s ease-out;
+}
+.entry.is-in .ep__img { transform: scale(1); }
+
+.ep__shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 5, 7, .82) 0%, rgba(5, 5, 7, .18) 18%, rgba(5, 5, 7, 0) 34%, rgba(5, 5, 7, .22) 52%, rgba(5, 5, 7, .84) 74%, #050507 92%),
+    radial-gradient(120% 60% at 50% 110%, rgba(5, 5, 7, .9), transparent 62%);
+}
+
+.ep__top {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(env(safe-area-inset-top) + 14px) 18px 0;
+}
+.ep__brand { display: inline-flex; align-items: center; gap: 8px; }
+.ep__seal {
+  display: inline-grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+  width: 28px; height: 28px; padding: 2px;
+  border: 1.4px solid #B93228; border-radius: 3px;
+  background: rgba(185, 50, 40, .18);
+  color: #E0685C; font-family: var(--serif, serif); font-weight: 700;
+  font-size: 8.5px; line-height: 1; text-align: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .5);
+}
+.ep__seal span { display: grid; place-items: center; }
+.ep__name {
+  font-family: var(--serif, serif); font-size: 13px;
+  letter-spacing: .3em; color: #F3EDE2; text-shadow: 0 2px 10px rgba(0, 0, 0, .8);
+}
+.ep__jump {
+  appearance: none; border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(8, 8, 10, .5); backdrop-filter: blur(8px);
+  color: #D6D3CC; font-family: var(--sans, sans-serif); font-size: 11.5px;
+  letter-spacing: .06em; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+}
+.ep__jump:active { transform: translateY(1px); }
+
+.ep__foot {
+  position: absolute; left: 0; right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 126px);
+  padding: 0 24px;
+  text-align: left;
+}
+.ep__mark {
+  margin: 0 0 14px;
+  display: inline-block;
+  padding: 3px 9px;
+  border: 1px solid rgba(212, 180, 117, .45);
+  border-radius: 3px;
+  font-family: var(--serif, serif); font-size: 11px; letter-spacing: .28em;
+  color: #E2C895;
+}
+.ep__kick {
+  margin: 0 0 8px;
+  font-size: 11px; letter-spacing: .2em;
+  color: #C9A868;
+}
+.ep__title {
+  margin: 0 0 12px;
+  font-family: var(--serif, serif); font-weight: 700;
+  font-size: 34px; line-height: 1.28; letter-spacing: -.01em;
+  color: #FBF7EF;
+  text-shadow: 0 4px 26px rgba(0, 0, 0, .85);
+}
+.ep__q {
+  margin: 0;
+  font-family: var(--serif, serif);
+  font-size: 14.5px; line-height: 1.75; letter-spacing: -.01em;
+  color: #E6DCCB;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .9);
+  word-break: keep-all;
+}
+
+.ep__cta {
+  position: absolute; left: 0; right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
+  padding: 0 20px;
+}
+.ep__btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 56px; padding: 15px 18px;
+  border: 0; border-radius: 12px; cursor: pointer;
+  background: linear-gradient(180deg, #E9D4A9, #C7A363);
+  color: #17130B;
+  font-family: var(--sans, sans-serif); font-weight: 700; font-size: 16px;
+  letter-spacing: -.01em;
+  box-shadow: 0 10px 26px rgba(201, 168, 104, .26), inset 0 1px 0 rgba(255, 255, 255, .5);
+  transition: transform .12s ease, filter .2s ease;
+}
+.ep__btn:active { transform: translateY(1px); filter: brightness(.97); }
+.ep__fine {
+  margin: 9px 0 0; text-align: center;
+  font-size: 11.5px; letter-spacing: .02em; color: #9A968D;
+}
+
+/* 로즈 테마 (재회운) */
+.entry--rose .ep__kick { color: #D98A97; }
+.entry--rose .ep__btn {
+  background: linear-gradient(180deg, #D4737F, #A9414F);
+  color: #FFF6F4;
+  box-shadow: 0 10px 26px rgba(200, 75, 97, .3), inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+.entry--rose .ep__mark {
+  border-color: rgba(200, 75, 97, .5); color: #EFAAB4;
+}
+
+/* ── ② 웹툰 프롤로그 ─────────────────────── */
+.et { position: absolute; inset: 0; background: #050507; }
+.et__cuts { position: absolute; inset: 0; }
+.et__cut {
+  position: absolute; inset: 0;
+  opacity: 0; transition: opacity .5s ease;
+}
+.et__cut.is-on { opacity: 1; }
+.et__cut img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(.96) contrast(1.02);
+}
+.et__veil {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 5, 7, .78) 0%, rgba(5, 5, 7, .12) 16%, rgba(5, 5, 7, 0) 32%, rgba(5, 5, 7, .3) 56%, rgba(5, 5, 7, .92) 82%, #050507 96%);
+}
+
+.et__tap {
+  position: absolute; inset: 0; z-index: 2;
+  appearance: none; border: 0; background: transparent; cursor: pointer;
+}
+
+.et__top {
+  position: absolute; top: 0; right: 0; left: 0; z-index: 4;
+  display: flex; justify-content: flex-end;
+  padding: calc(env(safe-area-inset-top) + 14px) 16px 0;
+  pointer-events: none;
+}
+.et__skip {
+  pointer-events: auto;
+  appearance: none; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(8, 8, 10, .55); backdrop-filter: blur(8px);
+  color: #E4E0D8; font-family: var(--sans, sans-serif); font-size: 11.5px;
+  letter-spacing: .04em; padding: 7px 13px; border-radius: 999px;
+}
+
+.et__box {
+  position: absolute; left: 0; right: 0; z-index: 3;
+  bottom: calc(env(safe-area-inset-bottom) + 104px);
+  padding: 0 24px;
+  transition: bottom .3s ease;
+}
+.et__who {
+  margin: 0 0 7px;
+  font-size: 10.5px; letter-spacing: .18em; color: #D4B475;
+}
+.et__who:empty { display: none; }
+.et__line {
+  margin: 0;
+  font-family: var(--serif, serif);
+  font-size: 19px; line-height: 1.7;
+  color: #FCF8F0;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, .95), 0 1px 3px rgba(0, 0, 0, .8);
+  word-break: keep-all;
+}
+.et__line.is-narr {
+  font-family: var(--sans, sans-serif);
+  font-size: 15px; line-height: 1.78; color: #DAD5CB;
+}
+.et__line.is-in { animation: etLine .42s cubic-bezier(.22, .8, .3, 1) both; }
+@keyframes etLine {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: none; }
+}
+.et.has-end .et__box { bottom: calc(env(safe-area-inset-bottom) + 150px); }
+
+.et__bar {
+  position: absolute; left: 0; right: 0; z-index: 4;
+  bottom: calc(env(safe-area-inset-bottom) + 18px);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 0 20px;
+  transition: opacity .25s ease;
+}
+.et.has-end .et__bar { opacity: 0; pointer-events: none; }
+.et__back,
+.et__next {
+  appearance: none; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(10, 10, 12, .55); backdrop-filter: blur(8px);
+  color: #EDE9E1; font-family: var(--sans, sans-serif); font-size: 13px;
+  padding: 9px 16px; border-radius: 999px;
+}
+.et__back { width: 40px; padding: 9px 0; font-size: 16px; line-height: 1; }
+.et__back[disabled] { opacity: .3; }
+.et__count {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; letter-spacing: .1em; color: #ABA69C;
+}
+.et__count b { color: #E4D3AE; font-weight: 600; font-size: 12px; }
+.et__ticks { display: inline-flex; gap: 4px; }
+.et__ticks i {
+  display: block; width: 14px; height: 2px; border-radius: 2px;
+  background: rgba(255, 255, 255, .2);
+  transition: background .25s ease, width .25s ease;
+}
+.et__ticks i.is-on { background: #D4B475; width: 20px; }
+
+.et__end {
+  position: absolute; left: 0; right: 0; z-index: 5;
+  bottom: calc(env(safe-area-inset-bottom) + 18px);
+  padding: 0 20px;
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+}
+.et.has-end .et__end { opacity: 1; transform: none; pointer-events: auto; }
+.et__endbtn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 54px; padding: 15px 18px;
+  border: 0; border-radius: 12px; cursor: pointer;
+  background: linear-gradient(180deg, #E9D4A9, #C7A363);
+  color: #17130B; font-family: var(--sans, sans-serif);
+  font-weight: 700; font-size: 15.5px;
+  box-shadow: 0 10px 26px rgba(201, 168, 104, .24), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.et__endbtn:active { transform: translateY(1px); }
+.et__endfine {
+  margin: 8px 0 0; text-align: center;
+  font-size: 11px; color: #95918A;
+}
+.entry--rose .et__endbtn {
+  background: linear-gradient(180deg, #D4737F, #A9414F); color: #FFF6F4;
+  box-shadow: 0 10px 26px rgba(200, 75, 97, .3), inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+.entry--rose .et__ticks i.is-on { background: #D98A97; }
+.entry--rose .et__who { color: #E39BA6; }
+
+@media (min-width: 700px) {
+  .ep__title { font-size: 40px; }
+  .ep__q { font-size: 15.5px; }
+  .et__line { font-size: 21px; }
+  .et__line.is-narr { font-size: 16px; }
+  .et__box { padding: 0 32px; }
+  .ep__foot { padding: 0 32px; }
+  .ep__cta, .et__end { padding: 0 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry, .ep, .et__cut, .entry.is-in .ep__img { transition: none; animation: none; }
+  .ep__img { transform: none; }
+  .et__line.is-in { animation: none; }
+}
