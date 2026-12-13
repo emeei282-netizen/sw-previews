@@ -145,6 +145,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; margin: 0; letter-
 .section--teaser { padding-top: 44px; }
 .section--proof { padding: 0; }
 #paid { scroll-margin-top: 20px; }
+#paidDone { scroll-margin-top: 20px; }
 
 /* ── 히어로 ─────────────────────────────── */
 .hero {
@@ -626,7 +627,7 @@ select.input {
 .lock__fine { margin: 10px 0 0; font-size: 13px; color: var(--muted-2); }
 .lock__timer { margin: -6px 0 14px; font-size: 13.5px; color: var(--muted-2); }
 .lock__timer b { color: #E9705F; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
-.paid__done { margin-top: 14px; padding: 15px 16px; border: 1px solid var(--gold-line); border-radius: 10px; background: rgba(212, 180, 117, .06); }
+.paid__done { margin: 0 0 22px; padding: 15px 16px; border: 1px solid var(--gold-line); border-radius: 10px; background: rgba(212, 180, 117, .06); }
 .paid__done p { margin: 0; font-family: var(--serif); font-size: 16px; color: var(--gold-2); text-align: center; }
 
 /* ── 유료 7개 파트 ─────────────────────── */

@@ -1183,7 +1183,7 @@
     $('#paidDone').hidden = false;
     $('#sticky').hidden = true;
     toast('풀이가 열렸습니다');
-    var head = $('#paid-sec-1') || $('.paid__head');
+    var head = $('#paidDone') || $('.paid__head');
     if (head) head.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
