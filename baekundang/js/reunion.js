@@ -556,7 +556,7 @@
      6. 사주 계산 보조
      ══════════════════════════════════════════ */
   var STEM_HAP = { 0: 5, 1: 6, 2: 7, 3: 8, 4: 9, 5: 0, 6: 1, 7: 2, 8: 3, 9: 4 };
-  var REL_POINT = { '합': 16, '삼합': 12, '충': 8, '해': 2, '형': -7, '원진': -9 };
+  var REL_POINT = { '합': 16, '삼합': 13, '충': 8, '해': 3, '형': -6, '원진': -8 };
 
   function stemRel(a, b) {
     if (STEM_HAP[a] === b) return { type: '합' };
@@ -591,14 +591,14 @@
   }
 
   function scoreOf(a) {
-    var s = 44;
+    var s = 52;
     var my = a.my, ex = a.ex;
     if (ex) {
       var key = a.branchRel ? a.branchRel.type : 'none';
       s += (REL_POINT[key] != null ? REL_POINT[key] : 4);
-      if (a.stemRel.type === '합') s += 13;
-      else if (a.stemRel.type === '생') s += 7;
-      else if (a.stemRel.type === '극') s -= 3;
+      if (a.stemRel.type === '합') s += 11;
+      else if (a.stemRel.type === '생') s += 6;
+      else if (a.stemRel.type === '극') s -= 4;
       else s += 3;
       var exEls = chartElems(ex);
       var fills = my.counts.missing.filter(function (e) { return exEls.indexOf(e) >= 0; });
