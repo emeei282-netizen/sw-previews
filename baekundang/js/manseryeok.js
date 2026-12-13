@@ -1,4 +1,4 @@
-/* 만세력 계산 엔진 — 백운당 2027 신년운세 시안
+/* 만세력 계산 엔진 — 백운당 2027 신년운세
    · 연주: 입춘 절입 시각 기준
    · 월주: 12절(節) 절입 시각 기준
    · 일주: 1900년 기준 일진 역산 (JDN + 49) % 60
@@ -239,12 +239,22 @@
   }
 
   function relationsWith(chart, branch) {
-    var found = [];
+    /* 같은 지지·같은 관계가 여러 기둥에서 겹치면 한 줄로 묶는다(삼합 3중 반복 방지) */
+    var found = [], index = {};
     ['year', 'month', 'day', 'hour'].forEach(function (k) {
       var p = chart.pillars[k];
       if (!p) return;
       var r = branchRelation(branch, p.branch);
-      if (r) found.push({ pillar: k, type: r.type, label: r.label, branch: p.branch });
+      if (!r) return;
+      var key = r.type + '|' + p.branch;
+      if (index[key]) {
+        index[key].count += 1;
+        index[key].pillars.push(k);
+        return;
+      }
+      var item = { pillar: k, pillars: [k], count: 1, type: r.type, label: r.label, branch: p.branch };
+      index[key] = item;
+      found.push(item);
     });
     /* 세운 천간과 일간의 관계는 십신으로 따로 본다 */
     return found;

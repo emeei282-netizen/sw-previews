@@ -145,7 +145,7 @@
     toon.root.hidden = false;
     toon.root.classList.remove('is-out');
     showCut(0, 0);
-    $('#toonSkip').focus({ preventScroll: true });
+    toon.root.focus({ preventScroll: true });
   }
 
   function closeToon(where) {
@@ -528,6 +528,7 @@
     'unknown': {
       short: '반쪽만 본 끈',
       why: '그 사람 사주를 네가 모른다고 했다. 그래서 할미는 네 명식의 연애 자리만 폈다. 재회는 상대의 사주보다 네 사주의 그 자리에서 먼저 열린다. 네가 어디서 넘어졌는지 알면, 같은 자리에서 다시 넘어지지는 않으니까.',
+      why2: '재회는 상대의 사주보다 네 사주의 그 자리에서 먼저 열린다. 네가 어디서 넘어졌는지 알면, 같은 자리에서 다시 넘어지지는 않으니까.',
       broken: '끊어진 건 사랑이 아니라 네가 하지 못한 말이다. 그 말이 무엇인지는 네가 안다. 지금도 문장으로 만들면 나올 것이다.',
       mind: '상대의 속은 사주로 보지 못한다. 다만 네가 그 사람을 놓지 못한다는 건, 그 사람이 네게 무언가를 남겼다는 뜻이다. 그것을 찾으면 문이 보인다.',
       contact: '네 사주만으로 보면, 지금은 네가 먼저 움직이는 쪽이 맞다. 다만 감정이 앞서는 때다. 한 달만 두고, 그 뒤에 한 문장으로 보내라.',
@@ -751,6 +752,9 @@
   function H5(t) { return '<h5 class="h5">' + t + '</h5>'; }
 
   var NUM = ['01', '02', '03', '04', '05', '06', '07'];
+  var MK = '<b class="mask">●</b>';
+  var MKW = '<b class="mask">●월(●)</b>';
+  var MKD = '<b class="mask">●일</b>';
 
   function part(n, title, sub, badges, body) {
     return '<article class="part" id="part-' + n + '">' +
@@ -773,6 +777,11 @@
   function unknownExRead(a) {
     return '그 사람 사주는 네가 모른다고 했다. 그래도 괜찮다. 할미는 네 명식에서 그 사람이 앉았던 자리를 본다. ' +
       '네 일지 ' + M.BRANCHES[a.myBranch] + '(' + M.BRANCHES_KO[a.myBranch] + ')가 배우자궁이다. ' +
+      '그 자리가 지금 어떤지를 보면, 네가 누구를 잊지 못하는지가 나온다.';
+  }
+
+  function unknownExBrief(a) {
+    return '네 일지 ' + M.BRANCHES[a.myBranch] + '(' + M.BRANCHES_KO[a.myBranch] + ')가 배우자궁이다. ' +
       '그 자리가 지금 어떤지를 보면, 네가 누구를 잊지 못하는지가 나온다.';
   }
 
@@ -821,7 +830,7 @@
       '<div class="free-card">' +
         '<h3>무료로 먼저 짚어주는 세 가지</h3>' +
         myLine + exLine + relLine +
-        '<p style="font-size:12.5px;color:var(--muted-2)">여기까지가 미리보기다. 아래부터는 한 자리씩 길게 짚은 일곱 파트다.</p>' +
+        '<p style="font-size:12.5px;color:var(--muted-2)">여기까지가 미리보기다. 아래는 일곱 자리 가운데 앞 세 자리를, 달과 날짜만 가린 채로 펼쳐 두었다.</p>' +
       '</div>';
   }
 
@@ -832,8 +841,8 @@
     body.push(P('<b class="rose">' + esc(myName) + '</b>의 일간은 <b>' + M.STEMS[a.myStem] + elHa(a.myElem) + '(' + M.STEMS_KO[a.myStem] + a.myElem + ')</b>다. ' + S.self));
     body.push(P(S.love + ' ' + (a.known
       ? '그리고 그 상대가 누구였는지, 할미가 그 사람 명식도 폈다. ' + EX[M.STEMS[a.exStem]].read
-      : unknownExRead(a))));
-    body.push(P('두 명식의 사이를 봤다. ' + REL[a.relKey].why + (stemLine(a) ? ' ' + stemLine(a) : '')));
+      : unknownExBrief(a))));
+    body.push(P('두 명식의 사이를 봤다. ' + (a.known ? REL[a.relKey].why : REL.unknown.why2) + (stemLine(a) ? ' ' + stemLine(a) : '')));
     body.push(P('<b>그래서 끊어진 거다.</b> ' + REL[a.relKey].broken + ' ' + S.wound + ' ' + (a.known ? EX[M.STEMS[a.exStem]].hold : '')));
     body.push(GQ('“끊어진 건 사랑이 아니다. 말이다.”', '白雲堂 할미'));
 
@@ -980,7 +989,7 @@
           ? '그런데 그 사람에게 그 기운이 있다. 네게 없는 것을 가진 사람에게 끌리는 건 사주가 하는 일이다. 그게 이 인연이 쉽게 지워지지 않는 이유다.'
           : '그 기운이 드는 달에 네 마음이 먼저 흔들린다. 4번째 파트의 달을 다시 봐라.')));
     } else {
-      body.push(P('네 여덟 글자에 다섯 기운이 다 있다. 크게 비는 데가 없으니, 이 인연은 네가 어느 쪽으로 기울이느냐에 따라 달라진다. 사주가 정해놓은 답이 없는 자리다.'));
+      body.push(P('네 ' + (a.my.counts.letters === 8 ? '여덟' : '여섯') + ' 글자에 다섯 기운이 다 있다. 크게 비는 데가 없으니, 이 인연은 네가 어느 쪽으로 기울이느냐에 따라 달라진다. 사주가 정해놓은 답이 없는 자리다.'));
     }
     body.push(P('<b>정직하게 말하마.</b> 사주는 사람 마음을 정하지 않는다. 그 사람이 지금 어떤 선택을 할지는 사주 밖에 있다. ' +
       '다만 네가 어디서 넘어지고, 어디서 붙잡히는지는 안다. 그래서 이 글은 보증서가 아니라 지도다. 지도를 들고 걷는 건 네 몫이다.'));
@@ -1017,8 +1026,8 @@
     ], body.join(''));
   }
 
-  function renderPaid(a, myName, exName) {
-    var html = [
+  function paidHtml(a, myName, exName) {
+    return [
       part1(a, myName, exName),
       part2(a, myName, exName),
       part3(a, myName, exName),
@@ -1027,7 +1036,55 @@
       part6(a, myName, exName),
       part7(a, myName, exName)
     ].join('');
-    $('#paidBody').innerHTML = html;
+  }
+
+  /* 잠금 상태 — 앞 문단은 읽히고, 달·날짜·핵심 한 단어만 가린다 */
+  function teaserSec(num, title, body, more) {
+    return '<section class="teaser-sec">' +
+      '<header class="teaser-sec__head"><span class="teaser-sec__num">' + num + '</span>' +
+        '<h4 class="teaser-sec__title">' + title + '</h4></header>' +
+      '<div class="teaser-sec__body">' + body.map(function (t) { return P(t); }).join('') + '</div>' +
+      '<p class="teaser-sec__more">' + more + '</p>' +
+    '</section>';
+  }
+
+  function renderTeaser(a, myName, exName) {
+    var S = MY[M.STEMS[a.myStem]];
+    var R = REL[a.relKey];
+    var best = a.timing.best[0];
+    var r = best ? monthRange(best) : null;
+    var body2;
+    if (a.known) {
+      body2 = [EX[M.STEMS[a.exStem]].read,
+        '지금 그 사람은 ' + MK + '하는 중이다. 연락을 못 하는 이유는 셋이다. ' + MK + ', ' + MK + ', 그리고 ' + MK + '.'
+      ];
+    } else {
+      body2 = [unknownExRead(a),
+        '상대의 속은 사주로 보지 못한다. 다만 네 배우자궁 ' + M.BRANCHES[a.myBranch] + '(' + M.BRANCHES_KO[a.myBranch] + ')에 ' + MK + '가 아직 앉아 있다.'
+      ];
+    }
+    $('#paidBody').innerHTML = [
+      teaserSec('01', '두 사람의 인연과<br>끊어진 진짜 이유', [
+        S.self,
+        S.love,
+        '그래서 끊어진 거다. 끊어진 건 사랑이 아니라 ' + MK + '이다. 두 일지의 자리가 ' + MK + '으로 얽혀 있기 때문이다.'
+      ], '남은 네 문단 · 그 사람이 놓지 못한 이유'),
+
+      teaserSec('02', '지금 그 사람의 속마음과<br>현재 상태', body2,
+        '남은 네 문단 · 속을 읽는 세 가지 신호'),
+
+      teaserSec('03', '먼저 연락할까,<br>기다려야 할까', [
+        '먼저 연락할까, 기다릴까. 할미가 보기에는 ' + MK + '가 맞다. 다만 문을 여는 방식이 틀리면 그 문은 다시 닫히고, 이번엔 잠긴다.',
+        '때는 ' + (best ? MKW : MK) + '이다. 그 달 ' + (r ? MKD + '에서 ' + MKD : MK) + ' 사이, 평일 낮에 보내라. 밤은 감정이 먼저 나간다.',
+        '첫 연락은 안부 한 줄, 용건 한 줄, 질문 한 줄. 그 이상 쓰면 네 감정이 먼저 도착한다.'
+      ], '남은 세 문단 · 하면 안 되는 것 세 가지')
+    ].join('') +
+      '<ul class="teaser-rest">' +
+        '<li><b>04 · 연락이 닿고 다시 만나는 시기</b><span>잠김</span></li>' +
+        '<li><b>05 · 재회 후 다시 어긋나지 않으려면</b><span>잠김</span></li>' +
+        '<li><b>06 · 재회 가능성과 인연의 무게</b><span>잠김</span></li>' +
+        '<li><b>07 · 할머니의 재회 비책</b><span>잠김</span></li>' +
+      '</ul>';
   }
 
   /* ══════════════════════════════════════════
@@ -1040,21 +1097,51 @@
     data: null, unlocked: false
   };
 
-  function fillYears(sel) {
-    sel.appendChild(new Option('년', ''));
-    for (var y = MAX_Y; y >= MIN_Y; y--) sel.appendChild(new Option(y + '년', y));
+  /* ── 생년월일 숫자 입력 ─────────────────── */
+  function digits(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+  var DATE_GROUPS = [['#myY', '#myM', '#myD'], ['#exY', '#exM', '#exD']];
+
+  function initDateInputs() {
+    DATE_GROUPS.forEach(function (group) {
+      group.forEach(function (sel, idx) {
+        var el = $(sel);
+        if (!el) return;
+        var max = idx === 0 ? 4 : 2;
+        el.addEventListener('focus', function () { el.select(); });
+        el.addEventListener('input', function () {
+          var v = digits(el.value).slice(0, max);
+          if (el.value !== v) el.value = v;
+          if (v.length >= max && group[idx + 1]) $(group[idx + 1]).focus();
+          el.classList.remove('is-bad');
+          el.removeAttribute('aria-invalid');
+          var err = idx === 0 ? $('#' + (group[0] === '#myY' ? 'errMyDate' : 'errExDate')) : null;
+          if (err) { err.hidden = true; err.textContent = ''; }
+          $('#formError').hidden = true;
+        });
+        el.addEventListener('blur', function () {
+          var v = digits(el.value);
+          if (idx > 0 && v.length === 1) el.value = '0' + v;
+        });
+      });
+    });
   }
-  function fillMonths(sel) {
-    sel.appendChild(new Option('월', ''));
-    for (var m = 1; m <= 12; m++) sel.appendChild(new Option(m + '월', m));
+
+  function readDate(group) {
+    var y = +digits($(group[0]).value);
+    var m = +digits($(group[1]).value);
+    var d = +digits($(group[2]).value);
+    return { y: y, m: m, d: d };
   }
-  function rebuildDays(ySel, mSel, dSel) {
-    var yV = ySel.value, mV = mSel.value, keep = dSel.value;
-    var days = mV ? new Date(yV ? +yV : 2000, +mV, 0).getDate() : 31;
-    dSel.innerHTML = '';
-    dSel.appendChild(new Option('일', ''));
-    for (var d = 1; d <= days; d++) dSel.appendChild(new Option(d + '일', d));
-    dSel.value = (keep && +keep <= days) ? keep : '';
+
+  function dateProblem(v, cal) {
+    if (!v.y || !v.m || !v.d) return { msg: '생년월일을 모두 넣어라. 연·월·일 세 칸이다.', idx: !v.y ? 0 : (!v.m ? 1 : 2) };
+    if (v.y < MIN_Y || v.y > MAX_Y) return { msg: MIN_Y + '년부터 ' + MAX_Y + '년까지 넣을 수 있다.', idx: 0 };
+    if (v.m < 1 || v.m > 12) return { msg: '달은 1월부터 12월까지다. 두 자리로 넣어라.', idx: 1 };
+    var dayMax = cal === 'lunar' ? 30 : new Date(v.y, v.m, 0).getDate();
+    if (v.d < 1 || v.d > dayMax) {
+      return { msg: cal === 'lunar' ? '음력은 1일부터 30일까지 넣을 수 있다.' : v.m + '월은 ' + dayMax + '일까지 있다.', idx: 2 };
+    }
+    return null;
   }
 
   function bindSeg(sel, attr, cb) {
@@ -1067,16 +1154,7 @@
   }
 
   function initForm() {
-    ['#myY', '#exY'].forEach(function (s) { fillYears($(s)); });
-    ['#myM', '#exM'].forEach(function (s) { fillMonths($(s)); });
-    ['#myY', '#myM'].forEach(function (s) {
-      $(s).addEventListener('change', function () { rebuildDays($('#myY'), $('#myM'), $('#myD')); });
-    });
-    ['#exY', '#exM'].forEach(function (s) {
-      $(s).addEventListener('change', function () { rebuildDays($('#exY'), $('#exM'), $('#exD')); });
-    });
-    rebuildDays($('#myY'), $('#myM'), $('#myD'));
-    rebuildDays($('#exY'), $('#exM'), $('#exD'));
+    initDateInputs();
 
     bindSeg('[data-my-gender]', 'data-my-gender', function (v) { state.myGender = v; });
     bindSeg('[data-ex-gender]', 'data-ex-gender', function (v) { state.exGender = v; });
@@ -1106,19 +1184,20 @@
     });
 
     $('#reunionForm').addEventListener('submit', onSubmit);
+    $('#reunionForm').addEventListener('input', function () { $('#formError').hidden = true; });
     $('#openPay').addEventListener('click', function () { $('#payModal').hidden = false; });
-    $('#payBtn').addEventListener('click', function () {
-      $('#payModal').hidden = true;
-      $('#demoModal').hidden = false;
+    $('#payAgree').addEventListener('change', function () {
+      $('#payBtn').disabled = !this.checked;
     });
-    $('#demoBtn').addEventListener('click', unlock);
-    $('#demoBtn2').addEventListener('click', function () { $('#payModal').hidden = true; unlock(); });
-    $('#demoOpen').addEventListener('click', function () { $('#demoModal').hidden = true; unlock(); });
+    $('#payBtn').addEventListener('click', function () {
+      if (!state.data) return;
+      unlock();
+    });
     $$('[data-close]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        $('#payModal').hidden = true;
-        $('#demoModal').hidden = true;
-      });
+      el.addEventListener('click', function () { $('#payModal').hidden = true; });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('#payModal').hidden) $('#payModal').hidden = true;
     });
     $$('.seg--pay .seg__btn').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -1147,38 +1226,52 @@
     }
   }
 
-  function readDate(ySel, mSel, dSel) {
-    var yV = ySel.value, mV = mSel.value, dV = dSel.value;
-    var y = +yV, m = +mV, d = +dV;
-    var maxD = mV ? new Date(yV ? y : 2000, m, 0).getDate() : 31;
-    var bad = [];
-    if (!yV || y < MIN_Y || y > MAX_Y) bad.push(ySel);
-    if (!mV || m < 1 || m > 12) bad.push(mSel);
-    if (!dV || d < 1 || d > maxD) bad.push(dSel);
-    return { ok: bad.length === 0, y: y, m: m, d: d, bad: bad };
+  /* 칸별 안내 — 제출을 막고 해당 입력칸에 붙인다 */
+  function fieldError(errSel, msg, target) {
+    var box = $(errSel);
+    if (box) { box.textContent = msg; box.hidden = false; }
+    if (target) {
+      target.classList.add('is-bad');
+      target.setAttribute('aria-invalid', 'true');
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function clearFieldErrors() {
+    ['#errMyName', '#errMyDate', '#errExName', '#errExDate', '#formError'].forEach(function (id) {
+      var el = $(id);
+      if (el) { el.hidden = true; el.textContent = ''; }
+    });
+    ['#myName', '#myY', '#myM', '#myD', '#exName', '#exY', '#exM', '#exD'].forEach(function (id) {
+      var el = $(id);
+      if (el) { el.classList.remove('is-bad'); el.removeAttribute('aria-invalid'); }
+    });
   }
 
   function onSubmit(e) {
     if (e) e.preventDefault();
-    $('#formError').hidden = true;
+    clearFieldErrors();
 
     var myNameEl = $('#myName');
     var myName = (myNameEl.value || '').trim();
-    if (!myName) { setError('내 이름 또는 호칭을 입력해 주세요.', myNameEl); return; }
+    if (!myName) { fieldError('#errMyName', '내 이름 또는 호칭을 넣어라. 풀이에서 이 이름으로 부른다.', myNameEl); return; }
 
-    var d1 = readDate($('#myY'), $('#myM'), $('#myD'));
-    if (!d1.ok) { setError('내 생년월일을 모두 입력해 주세요.', d1.bad[0]); return; }
+    var d1 = readDate(DATE_GROUPS[0]);
+    var p1 = dateProblem(d1, state.myCal);
+    if (p1) { fieldError('#errMyDate', p1.msg, $(DATE_GROUPS[0][p1.idx])); return; }
 
     var exNameEl = $('#exName');
     var exName = (exNameEl.value || '').trim();
-    if (!exName) { setError('상대방 이름 또는 호칭을 입력해 주세요.', exNameEl); return; }
+    if (!exName) { fieldError('#errExName', '상대방 이름 또는 호칭을 넣어라. 이름을 몰라도 부르던 호칭이면 된다.', exNameEl); return; }
 
     var unknown = $('#exUnknown').checked;
     var d2 = null;
     if (!unknown) {
-      d2 = readDate($('#exY'), $('#exM'), $('#exD'));
-      if (!d2.ok) {
-        setError('상대방 생년월일을 넣거나, ‘정확히 모름’을 체크해 주세요.', d2.bad[0]);
+      d2 = readDate(DATE_GROUPS[1]);
+      var p2 = dateProblem(d2, state.exCal);
+      if (p2) {
+        fieldError('#errExDate', '상대방 생년월일을 넣거나, ‘정확히 모름’을 체크해라. ' + p2.msg, $(DATE_GROUPS[1][p2.idx]));
         return;
       }
     }
@@ -1277,7 +1370,7 @@
     $('#resultMeta').innerHTML = '<span>' + esc(myLine) + '</span><br><span>' + exLine + '</span>';
 
     renderFree(a, d.myName, d.exName);
-    renderPaid(a, d.myName, d.exName);
+    renderTeaser(a, d.myName, d.exName);
 
     $('#paidTitle').textContent = j(d.myName, 'a') + ', 여기서부터는 할머니의 본 이야기다';
     $('#paidSub').textContent = '끊어진 이유부터 다시 만나는 달까지, 일곱 자리를 하나하나 길게.';
@@ -1285,12 +1378,17 @@
   }
 
   function unlock() {
+    if (state.unlocked) return;
+    var d = state.data;
+    var a = state.analysis;
+    if (!d || !a) return;
     state.unlocked = true;
     $('#payModal').hidden = true;
-    $('#demoModal').hidden = true;
+    $('#paidBody').innerHTML = paidHtml(a, d.myName, d.exName);
+    $('#paid').classList.add('is-open');
     $('#lock').classList.add('is-open');
-    $('#paidBody').classList.add('is-open');
     $('#paidDone').hidden = false;
+    $('#sticky') && ($('#sticky').hidden = true);
     toast('재회 비책이 열렸습니다');
     setTimeout(function () {
       var first = $('#part-1');
@@ -1308,21 +1406,23 @@
   }
 
   function startTimer() {
-    var end = new Date('2027-01-01T00:00:00+09:00').getTime();
     var els = $$('.js-timer');
     if (!els.length) return;
+    function msToMidnight() {
+      var now = Date.now();
+      var k = new Date(now + 9 * 3600 * 1000);
+      var next = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() + 1) - 9 * 3600 * 1000;
+      return next - now;
+    }
+    var end = Date.now() + msToMidnight();
     (function tick() {
       var d = end - Date.now();
-      var txt;
-      if (d <= 0) txt = '마감';
-      else {
-        txt = Math.floor(d / 86400000) + '일 ' +
-          pad(Math.floor(d % 86400000 / 3600000)) + ':' +
-          pad(Math.floor(d % 3600000 / 60000)) + ':' +
-          pad(Math.floor(d % 60000 / 1000));
-      }
+      if (d <= 0) { end = Date.now() + msToMidnight() + 1000; d = end - Date.now(); }
+      var txt = pad(Math.floor(d / 3600000)) + ':' +
+        pad(Math.floor(d % 3600000 / 60000)) + ':' +
+        pad(Math.floor(d % 60000 / 1000));
       els.forEach(function (el) { el.textContent = txt; });
-      if (d > 0) setTimeout(tick, 1000);
+      setTimeout(tick, 1000);
     })();
   }
 

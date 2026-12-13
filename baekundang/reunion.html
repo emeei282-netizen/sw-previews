@@ -12,13 +12,13 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='4' fill='%230A0B10' stroke='%23C84B61' stroke-width='4'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='32' fill='%23C84B61' text-anchor='middle'%3E%E7%B7%A3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/noto-serif-kr.css">
-<link rel="stylesheet" href="css/reunion.css?v=20261213c">
+<link rel="stylesheet" href="css/reunion.css?v=20261214b">
 </head>
 <body class="is-toon">
 <div class="grain" aria-hidden="true"></div>
 
 <!-- ══ 웹툰 인트로 ═══════════════════════════ -->
-<div class="toon" id="toon" role="dialog" aria-modal="true" aria-label="재회운 스토리 인트로">
+<div class="toon" id="toon" role="dialog" aria-modal="true" aria-label="재회운 스토리 인트로" tabindex="-1">
   <div class="toon__stage" id="toonStage">
     <div id="toonCuts"></div>
     <button class="toon__tap" id="toonTap" type="button" aria-label="다음 대사 보기"></button>
@@ -105,7 +105,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow">緣 · 사주 넣기</p>
-        <h2>너와 그 사람의<br>여덟 글자를 적어라</h2>
+        <h2>너와 그 사람의<br>네 기둥을 적어라</h2>
         <p class="sec-sub">네 것만 정확하면 반은 본 거다. 그 사람 생일은 몰라도 된다.</p>
       </div>
 
@@ -120,7 +120,8 @@
 
           <div class="field">
             <label class="label" for="myName">내 이름 또는 호칭 <em>필수</em></label>
-            <input class="input" id="myName" name="myName" type="text" maxlength="12" placeholder="예: 지은, 나, 나 자신" autocomplete="off" required aria-required="true">
+            <input class="input" id="myName" name="myName" type="text" maxlength="12" placeholder="예: 지은, 나, 나 자신" autocomplete="off" required aria-required="true" aria-describedby="errMyName">
+            <p class="field__err" id="errMyName" hidden></p>
           </div>
 
           <div class="field">
@@ -141,13 +142,14 @@
           </div>
 
           <div class="field">
-            <label class="label" for="myY">내 생년월일 <em>필수</em></label>
-            <div class="date-row">
-              <select class="input" id="myY" aria-label="내 태어난 해" required aria-required="true"></select>
-              <select class="input" id="myM" aria-label="내 태어난 달" required aria-required="true"></select>
-              <select class="input" id="myD" aria-label="내 태어난 날" required aria-required="true"></select>
+            <span class="label" id="myLabel">내 생년월일 <em>필수</em></span>
+            <div class="date-row" role="group" aria-labelledby="myLabel">
+              <input class="input date-in" id="myY" type="text" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="YYYY" aria-label="내 태어난 해 네 자리">
+              <input class="input date-in" id="myM" type="text" inputmode="numeric" autocomplete="bday-month" maxlength="2" placeholder="MM" aria-label="내 태어난 달 두 자리">
+              <input class="input date-in" id="myD" type="text" inputmode="numeric" autocomplete="bday-day" maxlength="2" placeholder="DD" aria-label="내 태어난 날 두 자리">
             </div>
-            <p class="field__hint" id="myDateHint">양력으로 계산한다.</p>
+            <p class="field__hint" id="myDateHint">양력으로 계산한다. 연·월·일을 각각 숫자로 넣어라.</p>
+            <p class="field__err" id="errMyDate" hidden></p>
           </div>
 
           <div class="field" style="margin-bottom:6px">
@@ -181,7 +183,8 @@
 
           <div class="field">
             <label class="label" for="exName">상대방 이름 또는 호칭 <em>필수</em></label>
-            <input class="input" id="exName" name="exName" type="text" maxlength="12" placeholder="예: 그 사람, 민준, 걔" autocomplete="off" required aria-required="true">
+            <input class="input" id="exName" name="exName" type="text" maxlength="12" placeholder="예: 그 사람, 민준, 걔" autocomplete="off" required aria-required="true" aria-describedby="errExName">
+            <p class="field__err" id="errExName" hidden></p>
           </div>
 
           <div class="field">
@@ -200,13 +203,14 @@
           </div>
 
           <div class="field" id="exDateField">
-            <label class="label" for="exY">상대방 생년월일</label>
-            <div class="date-row">
-              <select class="input" id="exY" aria-label="상대방 태어난 해"></select>
-              <select class="input" id="exM" aria-label="상대방 태어난 달"></select>
-              <select class="input" id="exD" aria-label="상대방 태어난 날"></select>
+            <span class="label" id="exLabel">상대방 생년월일</span>
+            <div class="date-row" role="group" aria-labelledby="exLabel">
+              <input class="input date-in" id="exY" type="text" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="YYYY" aria-label="상대방 태어난 해 네 자리">
+              <input class="input date-in" id="exM" type="text" inputmode="numeric" autocomplete="bday-month" maxlength="2" placeholder="MM" aria-label="상대방 태어난 달 두 자리">
+              <input class="input date-in" id="exD" type="text" inputmode="numeric" autocomplete="bday-day" maxlength="2" placeholder="DD" aria-label="상대방 태어난 날 두 자리">
             </div>
             <p class="field__hint">양력 기준. 음력이면 달력에서 양력으로 바꿔 넣어라.</p>
+            <p class="field__err" id="errExDate" hidden></p>
           </div>
 
           <div class="field" id="exCalField">
@@ -262,6 +266,7 @@
         <div class="paid__done" id="paidDone" hidden>촛불을 다시 켰다. 여기서부터는 천천히 읽어라.</div>
 
         <div class="paid__stage">
+          <p class="paid__hint" id="paidHint">앞 문단은 그대로 읽힌다. 달과 날짜, 한 단어만 가렸다.</p>
           <div class="paid__body" id="paidBody"></div>
 
           <div class="lock" id="lock">
@@ -270,15 +275,14 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
               </span>
               <p class="lock__title">여기서부터는 복채가 있어야 하네</p>
-              <p class="lock__desc">두 사람의 인연부터 마음 다스리는 법까지 <b>일곱 자리</b> 전체.</p>
+              <p class="lock__desc">가려 둔 달과 날짜, 남은 네 자리까지 <b>일곱 자리</b> 전체.</p>
               <div class="lock__price">
-                <span class="price__was">29,000원</span>
-                <span class="price__now">12,900원</span>
-                <span class="price__badge">재회 특가 55%</span>
+                <span class="price__was">39,000원</span>
+                <span class="price__now">17,900원</span>
+                <span class="price__badge">재회 특가 54%</span>
               </div>
-              <p class="lock__timer">특가 마감까지 <b class="js-timer">00일 00:00:00</b></p>
+              <p class="lock__timer">특가 마감까지 <b class="js-timer">00:00:00</b> · 오늘 자정</p>
               <button class="btn btn--rose" id="openPay" type="button">재회 비책 열기</button>
-              <button class="lock__demo" id="demoBtn" type="button">시안 확인용 · 결제 없이 열기</button>
               <p class="lock__fine">결제일로부터 1년간 다시 볼 수 있다.</p>
             </div>
           </div>
@@ -296,8 +300,33 @@
       <span class="re-brand__seal" aria-hidden="true"><span>白</span><span>雲</span><span>堂</span><span>印</span></span>
       <span>백운당 · 白雲堂</span>
     </div>
-    <p class="foot__note">백운당과 재회운은 시안용 가칭입니다. 사업자 정보·통신판매업 신고·환불 규정은 실제 오픈 시 기재됩니다.</p>
-    <p class="foot__note">풀이는 전통 명리 이론에 근거한 참고 자료이며, 사람의 마음과 미래의 일을 확정하지 않습니다. 재회는 두 사람의 선택으로 이루어지는 일입니다.</p>
+    <p class="foot__note">풀이는 전통 명리 이론에 근거한 참고 자료이며, 사람의 마음과 미래의 일을 확정하지 않는다. 재회는 두 사람의 선택으로 이루어지는 일이다.</p>
+
+    <dl class="foot__biz">
+      <div><dt>상호</dt><dd>백운당</dd></div>
+      <div><dt>대표</dt><dd>○○○</dd></div>
+      <div><dt>사업자등록번호</dt><dd>000-00-00000</dd></div>
+      <div><dt>통신판매업 신고</dt><dd>제2026-○○○○-0000호</dd></div>
+      <div><dt>주소</dt><dd>○○○ ○○○</dd></div>
+      <div><dt>문의</dt><dd>○○○@○○○.○○</dd></div>
+    </dl>
+
+    <details class="foot__policy">
+      <summary>결제 · 환불 안내</summary>
+      <div>
+        <p>풀이는 결제가 확인된 뒤 바로 화면에 열리는 디지털 콘텐츠다. 결제일로부터 1년간 같은 풀이를 다시 볼 수 있다.</p>
+        <p>콘텐츠가 제공된 뒤에는 청약철회가 제한된다. 다만 결제 후 풀이가 열리지 않았거나 오류로 내용이 표시되지 않은 경우에는 전액 환불한다.</p>
+        <p>환불 문의는 위 연락처로 주문 일시와 이름을 적어 보내라. 확인 후 3영업일 안에 처리한다.</p>
+      </div>
+    </details>
+
+    <details class="foot__policy">
+      <summary>개인정보 처리 안내</summary>
+      <div>
+        <p>이름과 생년월일·시각은 사주를 계산하는 데에만 쓰고, 화면을 닫으면 저장하지 않는다.</p>
+        <p>결제가 이루어지는 경우 결제 대행사가 결제 확인을 위해 이름·연락처·결제수단 정보를 처리하며, 백운당은 카드번호를 보관하지 않는다.</p>
+      </div>
+    </details>
     <p class="foot__copy">© 2026 白雲堂. 계산 기준 — 한국 표준시, 절기 입절 시각, 자정 일 경계.</p>
   </div>
 </footer>
@@ -322,11 +351,11 @@
     </ul>
 
     <div class="pay__price">
-      <span class="price__was">정가 29,000원</span>
-      <span class="price__now">12,900원</span>
-      <span class="price__badge">55% 할인</span>
+      <span class="price__was">정가 39,000원</span>
+      <span class="price__now">17,900원</span>
+      <span class="price__badge">54% 할인</span>
     </div>
-    <p class="lock__timer">특가 마감까지 <b class="js-timer">00일 00:00:00</b></p>
+    <p class="lock__timer">특가 마감까지 <b class="js-timer">00:00:00</b> · 오늘 자정</p>
 
     <div class="seg seg--pay" role="group" aria-label="결제 수단">
       <button type="button" class="seg__btn is-on" data-pay="kakao">카카오페이</button>
@@ -335,22 +364,13 @@
     </div>
     <p class="pay__hint" id="payHint">카카오톡으로 결제창이 열린다.</p>
 
-    <button class="btn btn--rose" id="payBtn" type="button">12,900원 결제하기</button>
-    <button class="btn btn--quiet" id="demoBtn2" type="button" style="margin-top:9px">시안 확인용 · 결제 없이 열기</button>
-    <p class="pay__fine">이 화면은 시안입니다. 실제 결제는 이루어지지 않습니다.</p>
-  </div>
-</div>
+    <label class="consent" for="payAgree">
+      <input type="checkbox" id="payAgree">
+      <span>결제·환불 규정과 개인정보 처리 안내를 확인했으며 이에 동의한다.</span>
+    </label>
 
-<!-- 결제 시안 안내 -->
-<div class="modal" id="demoModal" hidden>
-  <div class="modal__back" data-close></div>
-  <div class="modal__sheet" role="dialog" aria-modal="true">
-    <button class="modal__close" data-close aria-label="닫기" type="button">×</button>
-    <p class="eyebrow">시안 안내</p>
-    <h3>여기서 결제는 일어나지 않는다</h3>
-    <p class="pay__hint">실제 서비스에서는 카카오페이·계좌이체·카드 결제 후 이 자리에서 풀이가 열린다. 시안에서는 아래 버튼으로 열린 결과를 확인할 수 있다.</p>
-    <button class="btn btn--rose" id="demoOpen" type="button">결과 열어 보기</button>
-    <button class="btn btn--quiet" data-close type="button" style="margin-top:9px">닫기</button>
+    <button class="btn btn--rose" id="payBtn" type="button" disabled>17,900원 결제하기</button>
+    <p class="pay__fine">결제가 확인되면 이 자리에서 풀이가 바로 열린다.</p>
   </div>
 </div>
 
@@ -359,6 +379,6 @@
 <script src="vendor/korean-lunar-calendar.min.js"></script>
 <script src="js/jeolgi.js"></script>
 <script src="js/manseryeok.js"></script>
-<script src="js/reunion.js?v=20261213c"></script>
+<script src="js/reunion.js?v=20261214b"></script>
 </body>
 </html>

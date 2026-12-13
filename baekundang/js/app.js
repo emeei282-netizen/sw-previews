@@ -14,7 +14,7 @@
     });
   };
 
-  var state = { gender: '남', calendar: 'solar', leap: false, hour: null, chart: null, summary: null, unlocked: false };
+  var state = { gender: '남', calendar: 'solar', leap: false, hour: null, chart: null, summary: null, name: '', unlocked: false };
 
   var EL_CLASS = { '목': 'el-mok', '화': 'el-hwa', '토': 'el-to', '금': 'el-geum', '수': 'el-su' };
   var EL_COLOR = { '목': 'var(--mok)', '화': 'var(--hwa)', '토': 'var(--to)', '금': 'var(--geum)', '수': 'var(--su)' };
@@ -22,6 +22,8 @@
   var PILLAR_LABEL = { year: '년주', month: '월주', day: '일주', hour: '시주' };
   var PILLAR_LABEL_H = { year: '年柱', month: '月柱', day: '日柱', hour: '時柱' };
   var BRANCH_POS = { year: '년지', month: '월지', day: '일지', hour: '시지' };
+  var POS_NAME = { year: '년지', month: '월지', day: '일지', hour: '시지' };
+  var POS_MEAN = { year: '초년과 집안', month: '부모와 직장', day: '배우자와 내 몸', hour: '자식과 말년' };
 
   function ganji(stem, branch) { return M.STEMS[stem] + M.BRANCHES[branch]; }
   function ganjiKo(stem, branch) { return M.STEMS_KO[stem] + M.BRANCHES_KO[branch]; }
@@ -46,77 +48,43 @@
   }
   function branchRef(b) { return M.BRANCHES_KO[b] + '(' + M.BRANCHES[b] + ')'; }
 
+  /* 글자 수 — 시주를 모르면 여섯 글자다. '여덟 글자'를 고정하지 않는다. */
+  function letterWord(chart) { return chart.counts.letters === 8 ? '여덟' : '여섯'; }
+
   /* ── 초기화 ────────────────────────────── */
   function init() {
-    var ySel = $('#birthY');
-    var nowY = 2026;
-    ySel.appendChild(new Option('년', ''));
-    for (var y = nowY; y >= 1900; y--) {
-      ySel.appendChild(new Option(y + '년', y));
-    }
-    ySel.value = '';
+    initStory();
+    initForm();
 
-    var mSel = $('#birthM');
-    mSel.appendChild(new Option('월', ''));
-    for (var m = 1; m <= 12; m++) mSel.appendChild(new Option(m + '월', m));
-    mSel.value = '';
-
-    rebuildDays();
-    mSel.addEventListener('change', rebuildDays);
-    ySel.addEventListener('change', rebuildDays);
-
-    $$('[data-gender]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        state.gender = b.getAttribute('data-gender');
-        $$('[data-gender]').forEach(function (x) { x.classList.toggle('is-on', x === b); });
-      });
-    });
-
-    $$('[data-cal]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        state.calendar = b.getAttribute('data-cal');
-        state.leap = false;
-        $$('[data-cal]').forEach(function (x) { x.classList.toggle('is-on', x === b); });
-        var leapBtn = $('#leapBtn');
-        leapBtn.disabled = state.calendar !== 'lunar';
-        leapBtn.classList.remove('is-on');
-        $('#dateHint').textContent = state.calendar === 'lunar'
-          ? '음력으로 넣으면 한국천문연구원 기준으로 양력으로 바꿔 계산합니다.'
-          : '양력으로 계산합니다.';
-      });
-    });
-
-    $('#leapBtn').addEventListener('click', function () {
-      if (this.disabled) return;
-      state.leap = !state.leap;
-      this.classList.toggle('is-on', state.leap);
-    });
-
-    $('#sajuForm').addEventListener('submit', onSubmit);
     ['#name', '#birthY', '#birthM', '#birthD', '#birthT'].forEach(function (sel) {
       var f = $(sel);
-      if (f) f.addEventListener('input', function () { $('#formError').hidden = true; });
-      if (f) f.addEventListener('change', function () { $('#formError').hidden = true; });
+      if (!f) return;
+      var clear = function () {
+        f.classList.remove('is-bad');
+        f.removeAttribute('aria-invalid');
+        var box = sel === '#name' ? $('#errName') : (sel === '#birthT' ? null : $('#errDate'));
+        if (box) { box.hidden = true; box.textContent = ''; }
+        $('#formError').hidden = true;
+      };
+      f.addEventListener('input', clear);
+      f.addEventListener('change', clear);
     });
+
     $('#openPay').addEventListener('click', openPay);
     $('#stickyBtn').addEventListener('click', openPay);
+    $('#payAgree').addEventListener('change', function () {
+      $('#payBtn').disabled = !this.checked;
+    });
     $('#payBtn').addEventListener('click', function () {
+      if (!state.chart) return;
       $('#payModal').hidden = true;
-      $('#demoModal').hidden = false;
-    });
-    $('#demoBtn').addEventListener('click', function () {
-      $('#payModal').hidden = true;
-      unlock();
-    });
-    $('#demoOpen').addEventListener('click', function () {
-      $('#demoModal').hidden = true;
       unlock();
     });
     $$('[data-close]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        $('#payModal').hidden = true;
-        $('#demoModal').hidden = true;
-      });
+      el.addEventListener('click', function () { $('#payModal').hidden = true; });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('#payModal').hidden) $('#payModal').hidden = true;
     });
     $$('.seg--pay .seg__btn').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -139,135 +107,316 @@
       });
     });
 
-    renderReviews($('#reviews'), C.reviews.slice(0, 4));
-    renderReviews($('#reviewsResult'), C.reviews.slice(1));
     renderFaq();
     startTimer();
     initReveal();
     initSticky();
     initHeroVideo();
-    initVoice();
   }
 
-  /* ── 도사 목소리 ─────────────────────── */
-  var voice = { btn: null, audio: null, label: null, on: false };
+  /* ══════════════════════════════════════════
+     5컷 스토리 인트로 — 진입을 막지 않는다
+     ══════════════════════════════════════════ */
+  var STORY = [
+    {
+      img: 'img/story-scene.webp', pos: '34% 30%',
+      lines: [
+        { who: '내레이션', narr: true, text: '동짓달, 해가 짧아지면 백운당의 문이 먼저 열린다.' },
+        { who: '백운 도사', text: '“어허, 들어오게. 올해 네가 어디서 막혔는지부터 보자꾸나.”' }
+      ]
+    },
+    {
+      img: 'img/story-face.webp', pos: '50% 16%',
+      lines: [
+        { who: '백운 도사', text: '“2027년은 정미년. 들판의 흙이 다시 무르는 해야.”' },
+        { who: '내레이션', narr: true, text: '말은 짧았는데, 방 안의 촛불이 한 번 흔들렸다.' }
+      ]
+    },
+    {
+      img: 'img/story-scene.webp', pos: '38% 84%',
+      lines: [
+        { who: '내레이션', narr: true, text: '부채를 펴자 향 연기가 한 줄로 섰다. 연기가 멈춘 자리가, 그 해의 답이었다.' }
+      ]
+    },
+    {
+      img: 'img/story-face.webp', pos: '50% 34%',
+      lines: [
+        { who: '백운 도사', text: '“네 사주에서 문이 열리는 달은 딱 셋. 그 셋만 알아도 반은 이긴 해야.”' },
+        { who: '내레이션', narr: true, text: '손끝이 명식의 한 칸을 짚었다. 거기서 내내 멈춰 있었다.' }
+      ]
+    },
+    {
+      img: 'img/story-scene.webp', pos: '22% 60%',
+      lines: [
+        { who: '백운 도사', text: '“겁내지 말게. 때를 알면 기다림도 겁이 아니야.”' },
+        { who: '내레이션', narr: true, text: '명식은 여기 두겠네. 네가 펴 보게.' }
+      ]
+    }
+  ];
 
-  function initVoice() {
-    voice.btn = $('#voiceBtn');
-    voice.audio = $('#voiceAudio');
-    voice.label = $('#voiceLabel');
-    if (!voice.btn || !voice.audio) return;
+  var story = { i: 0, li: 0, typing: false, timer: null, auto: null, full: '', shown: 0, done: false };
 
-    voice.audio.volume = 0.9;
-    voice.btn.addEventListener('click', toggleVoice);
-    voice.audio.addEventListener('ended', function () { setVoice(false); });
-    voice.audio.addEventListener('error', function () {
-      setVoice(false);
-      voice.btn.hidden = true;
+  function initStory() {
+    var cutsEl = $('#storyCuts');
+    if (!cutsEl) return;
+
+    cutsEl.innerHTML = STORY.map(function (c, i) {
+      return '<div class="story__cut' + (i === 0 ? ' is-on' : '') + '" data-cut="' + i + '">' +
+        '<img src="' + c.img + '" alt="" style="object-position:' + c.pos + '"' +
+        (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">' +
+        '</div>';
+    }).join('');
+    $('#storyTicks').innerHTML = STORY.map(function () { return '<i></i>'; }).join('');
+
+    $('#storyTap').addEventListener('click', nextStoryLine);
+    $('#storyNext').addEventListener('click', nextStoryLine);
+    $('#storyBack').addEventListener('click', prevStoryLine);
+    $('#storySkip').addEventListener('click', skipStory);
+
+    document.addEventListener('keydown', function (e) {
+      var stage = $('#story');
+      if (!stage) return;
+      var r = stage.getBoundingClientRect();
+      var visible = r.bottom > 80 && r.top < window.innerHeight * .6;
+      if (!visible) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); nextStoryLine(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevStoryLine(); }
     });
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden && voice.on) setVoice(false);
-    });
-    window.addEventListener('pagehide', function () { pauseVoice(); });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) clearTimeout(story.auto);
+          else if (!story.typing && !story.done) scheduleAuto();
+        });
+      }, { threshold: .25 }).observe($('#story'));
+    }
+
+    typeStory();
   }
 
-  function toggleVoice() {
-    if (voice.on) { setVoice(false); return; }
-    try {
-      if (voice.audio.ended || voice.audio.currentTime > 0) voice.audio.currentTime = 0;
-    } catch (e) {}
-    var p = voice.audio.play();
-    if (p && p.then) {
-      p.then(function () { setVoice(true); }).catch(function () { setVoice(false); });
+  function showStoryCut(i, li) {
+    story.i = i;
+    story.li = li || 0;
+    $$('.story__cut').forEach(function (c, k) {
+      c.classList.toggle('is-on', k === i);
+    });
+    $('#storyNum').textContent = String(i + 1);
+    $$('#storyTicks i').forEach(function (t, k) { t.classList.toggle('is-on', k <= i); });
+    $('#storyEnd').classList.remove('is-on');
+    var nx = $('#storyNext');
+    if (nx) nx.disabled = false;
+    story.done = false;
+    typeStory();
+  }
+
+  function typeStory() {
+    var cut = STORY[story.i];
+    if (!cut) return;
+    var line = cut.lines[story.li];
+    clearTimeout(story.timer);
+    clearTimeout(story.auto);
+
+    story.full = line.text;
+    story.shown = 0;
+    story.typing = true;
+
+    var who = $('#storyWho');
+    var el = $('#storyLine');
+    who.textContent = line.who;
+    who.classList.toggle('is-master', line.who !== '내레이션');
+    el.className = 'story__line' + (line.narr ? ' is-narr' : '');
+    el.textContent = '';
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { finishStoryLine(); return; }
+
+    var step = line.narr ? 15 : 23;
+    (function tick() {
+      story.shown += 1;
+      el.textContent = story.full.slice(0, story.shown);
+      if (story.shown >= story.full.length) { finishStoryLine(); return; }
+      story.timer = setTimeout(tick, step);
+    })();
+  }
+
+  function finishStoryLine() {
+    story.typing = false;
+    clearTimeout(story.timer);
+    $('#storyLine').textContent = story.full;
+    if (isStoryLast()) {
+      story.done = true;
+      $('#storyEnd').classList.add('is-on');
+      var nx = $('#storyNext');
+      if (nx) nx.disabled = true;
     } else {
-      setVoice(true);
+      scheduleAuto();
     }
   }
 
-  function pauseVoice() {
-    if (!voice.audio) return;
-    voice.audio.pause();
-    try { voice.audio.currentTime = 0; } catch (e) {}
+  function isStoryLast() {
+    var cut = STORY[story.i];
+    return story.i === STORY.length - 1 && story.li === cut.lines.length - 1;
   }
 
-  function setVoice(on) {
-    voice.on = !!on;
-    if (!on) pauseVoice();
-    if (voice.btn) {
-      voice.btn.classList.toggle('is-on', !!on);
-      voice.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      voice.btn.setAttribute('aria-label', on ? '도사 목소리 끄기' : '백운 도사 목소리 듣기');
+  function scheduleAuto() {
+    clearTimeout(story.auto);
+    story.auto = setTimeout(function () {
+      if (!story.typing && !story.done) nextStoryLine();
+    }, 4400);
+  }
+
+  function nextStoryLine() {
+    if (story.typing) { finishStoryLine(); return; }
+    if (story.done) return;
+    var cut = STORY[story.i];
+    if (story.li + 1 < cut.lines.length) { story.li += 1; typeStory(); return; }
+    if (story.i + 1 < STORY.length) { showStoryCut(story.i + 1, 0); return; }
+    finishStoryLine();
+  }
+
+  function prevStoryLine() {
+    clearTimeout(story.auto);
+    if (story.typing) { finishStoryLine(); return; }
+    if (story.li > 0) { story.li -= 1; typeStory(); return; }
+    if (story.i > 0) {
+      var p = story.i - 1;
+      showStoryCut(p, STORY[p].lines.length - 1);
     }
-    if (voice.label) voice.label.textContent = on ? '소리 끄기' : '도사 목소리 듣기';
   }
 
-  function stopVoice() {
-    if (!voice.audio) return;
-    setVoice(false);
+  function skipStory() {
+    clearTimeout(story.timer);
+    clearTimeout(story.auto);
+    if (story.typing) {
+      story.typing = false;
+      $('#storyLine').textContent = story.full;
+    }
+    var f = $('#form');
+    if (f) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function rebuildDays() {
-    var yV = $('#birthY').value, mV = $('#birthM').value;
-    var dSel = $('#birthD');
-    var keep = dSel.value;
-    var days = mV ? new Date(yV ? +yV : 2000, +mV, 0).getDate() : 31;
-    dSel.innerHTML = '';
-    dSel.appendChild(new Option('일', ''));
-    for (var d = 1; d <= days; d++) dSel.appendChild(new Option(d + '일', d));
-    if (keep && +keep <= days) dSel.value = keep;
-    else dSel.value = '';
+  /* ── 폼 ─────────────────────────────────── */
+  function digits(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+  var DATE_IDS = ['#birthY', '#birthM', '#birthD'];
+
+  function initForm() {
+    DATE_IDS.forEach(function (sel, idx) {
+      var el = $(sel);
+      if (!el) return;
+      var max = idx === 0 ? 4 : 2;
+      el.addEventListener('focus', function () { el.select(); });
+      el.addEventListener('input', function () {
+        var v = digits(el.value).slice(0, max);
+        if (el.value !== v) el.value = v;
+        if (v.length >= max) {
+          var next = DATE_IDS[idx + 1];
+          if (next) $(next).focus();
+        }
+      });
+      el.addEventListener('blur', function () {
+        var v = digits(el.value);
+        if (idx > 0 && v.length === 1) el.value = '0' + v;
+      });
+    });
+
+    $$('[data-gender]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.gender = b.getAttribute('data-gender');
+        $$('[data-gender]').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+      });
+    });
+
+    $$('[data-cal]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.calendar = b.getAttribute('data-cal');
+        state.leap = false;
+        $$('[data-cal]').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        var leapBtn = $('#leapBtn');
+        leapBtn.disabled = state.calendar !== 'lunar';
+        leapBtn.classList.remove('is-on');
+        $('#dateHint').textContent = state.calendar === 'lunar'
+          ? '음력으로 넣으면 한국천문연구원 기준으로 양력으로 바꿔 계산합니다.'
+          : '양력으로 계산합니다. 연·월·일을 각각 숫자로 넣어 주세요. (예: 1995 / 03 / 21)';
+      });
+    });
+
+    $('#leapBtn').addEventListener('click', function () {
+      if (this.disabled) return;
+      state.leap = !state.leap;
+      this.classList.toggle('is-on', state.leap);
+    });
+
+    $('#sajuForm').addEventListener('submit', onSubmit);
   }
 
-  function renderReviews(root, list) {
-    if (!root) return;
-    root.innerHTML = list.map(function (r) {
-      return '<article class="review">' +
-        '<div class="review__stars">' + '★'.repeat(r.stars) + '<span style="opacity:.25">' + '★'.repeat(5 - r.stars) + '</span></div>' +
-        '<p class="review__text">' + esc(r.text) + '</p>' +
-        '<div class="review__who"><b>' + esc(r.nick) + '</b><span>' + esc(r.meta) + '</span></div>' +
-        '</article>';
-    }).join('');
+  function readBirth() {
+    var y = +digits($('#birthY').value);
+    var m = +digits($('#birthM').value);
+    var d = +digits($('#birthD').value);
+    return { y: y, m: m, d: d };
   }
 
-  function renderFaq() {
-    $('#faqList').innerHTML = C.faq.map(function (f) {
-      return '<details><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>';
-    }).join('');
+  /* 칸별 안내 — 제출을 막고 해당 입력칸에 붙인다 */
+  function clearFieldErrors() {
+    ['#errName', '#errDate', '#formError'].forEach(function (id) {
+      var el = $(id);
+      if (el) { el.hidden = true; el.textContent = ''; }
+    });
+    ['#name', '#birthY', '#birthM', '#birthD'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.classList.remove('is-bad');
+    });
+  }
+
+  function fieldError(errSel, msg, targetSel) {
+    var box = $(errSel);
+    if (box) { box.textContent = msg; box.hidden = false; }
+    var t = $(targetSel);
+    if (t) {
+      t.classList.add('is-bad');
+      t.setAttribute('aria-invalid', 'true');
+      t.focus({ preventScroll: true });
+      t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   }
 
   /* ── 제출 ──────────────────────────────── */
   function onSubmit(e) {
     e.preventDefault();
-    var err = $('#formError');
-    err.hidden = true;
+    clearFieldErrors();
 
     var nameEl = $('#name');
     var name = (nameEl.value || '').trim();
     if (!name) {
-      err.textContent = '성함을 입력해 주세요.';
-      err.hidden = false;
-      nameEl.focus();
+      fieldError('#errName', '이름 또는 닉네임을 넣어 주세요. 풀이에서 이 이름으로 부릅니다.', '#name');
       return;
     }
 
-    var ySel = $('#birthY'), mSel = $('#birthM'), dSel = $('#birthD');
-    var yV = ySel.value, mV = mSel.value, dV = dSel.value;
-    var y = +yV, m = +mV, d = +dV;
-    var dayMax = mV ? new Date(yV ? y : 2000, m, 0).getDate() : 31;
-    var bad = [];
-    if (!yV || y < 1900 || y > 2026) bad.push(ySel);
-    if (!mV || m < 1 || m > 12) bad.push(mSel);
-    if (!dV || d < 1 || d > dayMax) bad.push(dSel);
-    if (bad.length) {
-      err.textContent = '생년월일을 모두 입력해 주세요.';
-      err.hidden = false;
-      bad[0].focus();
+    var b = readBirth();
+    if (!b.y || !b.m || !b.d) {
+      fieldError('#errDate', '생년월일을 모두 넣어 주세요. 연·월·일 세 칸입니다.', !b.y ? '#birthY' : (!b.m ? '#birthM' : '#birthD'));
+      return;
+    }
+    if (b.y < 1900 || b.y > 2026) {
+      fieldError('#errDate', '태어난 해는 1900년부터 2026년까지 넣을 수 있습니다.', '#birthY');
+      return;
+    }
+    if (b.m < 1 || b.m > 12) {
+      fieldError('#errDate', '달은 1월부터 12월까지입니다. 두 자리로 넣어 주세요.', '#birthM');
+      return;
+    }
+    var dayMax = state.calendar === 'lunar' ? 30 : new Date(b.y, b.m, 0).getDate();
+    if (b.d < 1 || b.d > dayMax) {
+      fieldError('#errDate', state.calendar === 'lunar'
+        ? '음력은 1일부터 30일까지 넣을 수 있습니다.'
+        : b.m + '월은 ' + dayMax + '일까지 있습니다.', '#birthD');
       return;
     }
 
     var tVal = $('#birthT').value;
     var hour = tVal === '' ? null : +tVal;
-    var input = { y: y, m: m, d: d, hour: hour, calendar: state.calendar, leap: state.leap };
+    var input = { y: b.y, m: b.m, d: b.d, hour: hour, calendar: state.calendar, leap: state.leap };
 
     var chart = M.buildChart(input);
     if (!chart || chart.error) {
@@ -281,16 +430,14 @@
     state.chart = chart;
     state.hour = hour;
     state.name = name;
-
-    stopVoice();
-    $('#landing') && $('#landing').remove();
-    $$('.section--teaser .almanac').forEach(function (n) { n.style.display = 'none'; });
     document.title = '백운당 · ' + (state.name || '당신') + '의 2027 신년운세';
 
     showLoading(function () {
       renderResult(chart);
       $('#loading').hidden = true;
-      $('#result').hidden = false;
+      var res = $('#result');
+      res.style.display = '';
+      res.hidden = false;
       window.scrollTo({ top: 0, behavior: 'auto' });
     });
   }
@@ -298,14 +445,17 @@
   function showLoading(done) {
     var steps = [
       '생년월일을 절기 시각에 맞추는 중',
-      '여덟 글자의 오행을 세는 중',
+      '명식의 오행을 세는 중',
       '2027 정미년과 마주 세우는 중',
       '백운 도사의 문장을 고르는 중'
     ];
     var box = $('#loading');
     box.hidden = false;
-    $('#top') && ($('#top').style.display = 'none');
-    $$('.section').forEach(function (s) { s.style.display = 'none'; });
+    $$('main > section').forEach(function (s) {
+      if (s.id !== 'loading' && s.id !== 'result') s.style.display = 'none';
+    });
+    $('#result').style.display = 'none';
+    $('#result').hidden = true;
     window.scrollTo({ top: 0, behavior: 'auto' });
 
     var i = 0;
@@ -323,6 +473,12 @@
       clearInterval(timer);
       done();
     }, 3050);
+  }
+
+  function renderFaq() {
+    $('#faqList').innerHTML = C.faq.map(function (f) {
+      return '<details><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>';
+    }).join('');
   }
 
   /* ── 결과 렌더 ─────────────────────────── */
@@ -345,14 +501,16 @@
     if (chart.lunar) line2 += ' · 음력 ' + chart.lunar.y + '.' + pad(chart.lunar.m) + '.' + pad(chart.lunar.d) + (chart.lunar.leap ? ' (윤달)' : '');
     $('#resultMeta').innerHTML = '<span class="result__meta-h">' + esc(line1) + '</span><span>' + esc(line2) + '</span>';
 
+    var summary = M.summarizeYear(chart, YEAR);
+    state.summary = summary;
+
+    renderVerdict(chart, summary);
     renderChart(chart);
     renderIlgan(chart);
     renderOhaeng(chart);
-    var summary = M.summarizeYear(chart, YEAR);
-    state.summary = summary;
     renderSaewoon(chart, summary);
     renderThree(summary);
-    renderPaid(chart, summary);
+    renderTeaser(chart, summary);
   }
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -367,6 +525,58 @@
       start = prev = cur;
     }
     return out.join(', ');
+  }
+
+  /* ── 판정 ──────────────────────────────── */
+  var RANK_TG = { '비견': 0.6, '겁재': -1, '식신': 2, '상관': 0.6, '편재': 1, '정재': 2, '편관': -1, '정관': 1.5, '편인': -0.4, '정인': 1.2 };
+  var RANK_REL = { '충': -1.5, '합': 1.5, '형': -1.5, '원진': -1, '해': -0.5, '삼합': 2 };
+  var GRADES = [
+    { key: '대길', min: 3.2, cls: 'grade-pill--top' },
+    { key: '길', min: 1.5, cls: '' },
+    { key: '중길', min: -0.2, cls: '' },
+    { key: '소길', min: -1.9, cls: 'grade-pill--low' },
+    { key: '평', min: -99, cls: 'grade-pill--low' }
+  ];
+
+  function rankOf(s) {
+    var v = RANK_TG[s.tenGod] || 0;
+    var seen = {};
+    s.relations.forEach(function (r) {
+      if (seen[r.type]) return;
+      seen[r.type] = 1;
+      v += (RANK_REL[r.type] || 0);
+    });
+    var good = 0, bad = 0;
+    s.months.forEach(function (m) {
+      if (m.grade === '길') good += 1;
+      else if (m.grade === '주의') bad += 1;
+    });
+    return v + (good - bad) * 0.16;
+  }
+
+  function renderVerdict(chart, s) {
+    var r = rankOf(s);
+    var grade = GRADES[GRADES.length - 1];
+    for (var i = 0; i < GRADES.length; i++) {
+      if (r >= GRADES[i].min) { grade = GRADES[i]; break; }
+    }
+    var gEl = $('#verdictGrade');
+    gEl.textContent = grade.key;
+    gEl.className = 'grade-pill ' + (grade.cls || '');
+    $('#verdictYear').textContent = YEAR + ' ' + C.yearName + ' · 세운 ' + ganji(s.saewoon.stem, s.saewoon.branch);
+
+    var dm = chart.dayMaster.stem;
+    $('#verdictWho').textContent = (state.name ? state.name + '님' : '당신') + ' · ' + M.STEMS[dm] + EL_HANJA[chart.dayMaster.element] + ' 일간 · ' + C.ilgan[M.STEMS[dm]].title;
+    $('#verdictLine').textContent = YEAR + '년, ' + (C.verdict[s.tenGod] || C.tenGods[s.tenGod].keyword + '의 해');
+
+    var nums = [
+      { l: '문이 열리는 달', v: s.best.month + '월' },
+      { l: '숨을 고를 달', v: s.worst.month + '월' },
+      { l: '올해의 결', v: C.tenGods[s.tenGod].keyword }
+    ];
+    $('#verdictNums').innerHTML = nums.map(function (n) {
+      return '<div class="verdict__num"><span>' + esc(n.l) + '</span><b>' + esc(n.v) + '</b></div>';
+    }).join('');
   }
 
   function renderChart(chart) {
@@ -409,6 +619,7 @@
 
   function renderOhaeng(chart) {
     var c = chart.counts;
+    var L = letterWord(chart);
     var bar = $('#ohaengBar');
     bar.innerHTML = M.ELEMENTS.map(function (e) {
       var pct = c.ratio[e] * 100;
@@ -422,7 +633,7 @@
 
     var strong = c.strongest, weak = c.weakest;
     var lines = [];
-    lines.push('여덟 글자 가운데 ' + iga(strong) + ' ' + c.counts[strong] + '개로 가장 두텁다. ' + C.elements[strong].nature);
+    lines.push(L + ' 글자 가운데 ' + iga(strong) + ' ' + c.counts[strong] + '개로 가장 두텁다. ' + C.elements[strong].nature);
     if (c.counts[strong] >= 3) lines.push(C.elements[strong].over);
     if (c.missing.length) {
       lines.push('빈 자리는 ' + ida(c.missing.join(', ')) + '. ' + C.elements[c.missing[0]].lack);
@@ -433,14 +644,17 @@
       lines.push('가장 얇은 기운도 ' + weak + '. ' + C.elements[weak].lack);
     }
     $('#ohaengRead').textContent = lines.join(' ');
-    $('#ohaengCap').textContent = chart.counts.letters === 8 ? '여덟 글자 기준' : '여섯 글자 기준';
+    $('#ohaengCap').textContent = L + ' 글자 기준';
   }
 
   function renderSaewoon(chart, s) {
     var sw = s.saewoon;
     var tg = s.tenGod, bg = s.branchGod;
     var keys = [C.tenGods[tg].keyword, C.tenGods[bg].keyword];
-    s.relations.forEach(function (r) { keys.push(relKeyword(r.type)); });
+    s.relations.forEach(function (r) {
+      var k = relKeyword(r.type);
+      if (k && keys.indexOf(k) < 0) keys.push(k);
+    });
     $('#saewoonKeys').innerHTML = keys.slice(0, 4).map(function (k, i) {
       return '<span class="key' + (i === 0 ? ' key--jusa' : '') + '">' + esc(k) + '</span>';
     }).join('');
@@ -452,11 +666,9 @@
       '땅에는 ' + M.BRANCHES[sw.branch] + '(' + M.BRANCHES_KO[sw.branch] + ')' + M.BRANCH_ELEM[sw.branch] + '가 깔린다. ' +
       '네 일간 ' + M.STEMS[dm] + M.ELEMENTS_HANJA[chart.dayMaster.element] + '(' + M.STEMS_KO[dm] + chart.dayMaster.element + ')' + (hasJong(chart.dayMaster.element) ? '과는 ' : '와는 ') + tg + '의 자리에서 만난다. ' +
       C.tenGods[tg].work;
-    var p2 = '';
+    var p2;
     if (s.relations.length) {
-      p2 = '땅에서 미' + "(未)토가 " + s.relations.map(function (r) {
-        return withJosa(BRANCH_POS[r.pillar] + ' ' + branchRef(r.branch), M.BRANCHES_KO[r.branch], 'g') + ' ' + r.label;
-      }).join(', ') + '으로 얽힌다. ' + C.relations[s.relations[0].type].line;
+      p2 = '땅에서 미' + '(未)토가 ' + relationPhrase(s.relations) + '으로 얽힌다. ' + C.relations[s.relations[0].type].line;
     } else {
       p2 = '땅에서는 크게 부딪히는 자리가 없다. 판을 새로 벌이기보다 이미 잡은 것을 다지는 쪽이 맞다.';
     }
@@ -467,6 +679,40 @@
 
   function relKeyword(type) {
     return { '충': '변화', '합': '인연', '형': '매듭', '원진': '감정 정리', '삼합': '판', '해': '뒷정리' }[type] || '';
+  }
+
+  function relWhere(r) {
+    var keys = r.pillars || [r.pillar];
+    var names = keys.map(function (k) { return POS_NAME[k]; });
+    return (names.length > 1 ? names.join('·') + '의 ' : names[0] + ' ') + branchRef(r.branch);
+  }
+
+  /* 같은 관계·같은 지지는 한 번만 말한다 (삼합 3중 반복 방지) */
+  function relationPhrase(rels) {
+    var order = [], map = {};
+    rels.forEach(function (r) {
+      var k = r.type + '|' + r.label;
+      if (!map[k]) {
+        map[k] = { label: r.label, reading: M.BRANCHES_KO[r.branch], wheres: [] };
+        order.push(k);
+      }
+      map[k].wheres.push(relWhere(r));
+    });
+    return order.map(function (k) {
+      var g = map[k];
+      return g.wheres.join(', ') + (hasJong(g.reading) ? '과 ' : '와 ') + g.label;
+    }).join(', ');
+  }
+
+  function relPosList(rels) {
+    var out = [];
+    rels.forEach(function (r) {
+      (r.pillars || [r.pillar]).forEach(function (k) {
+        var p = POS_MEAN[k];
+        if (out.indexOf(p) < 0) out.push(p);
+      });
+    });
+    return out.join('·');
   }
 
   function firstHalf(chart, s) {
@@ -486,10 +732,17 @@
     var move = s.moveMonths;
     var moveTxt = formatMonths(move.map(function (x) { return x.month; }));
 
+    var warm = s.months.filter(function (m) {
+      return m.relations.some(function (r) { return r.type === '합' || r.type === '삼합'; });
+    }).sort(function (a, b) { return b.score - a.score; });
+    var warmPick = warm.filter(function (m) { return m.month !== s.moneyTop.month; })[0] || warm[0] || null;
+
     var rows = [
-      { m: s.moneyTop.month + '월', t: '돈이 들어오는 달', d: ganjiKo(s.moneyTop.stem, s.moneyTop.branch) + '월 · ' + C.tenGods[s.moneyTop.tenGod].month },
-      { m: s.worst.month + '월', t: '가장 조심할 달', d: ganjiKo(s.worst.stem, s.worst.branch) + '월 · ' + C.tenGods[s.worst.tenGod].month },
-      { wide: true, m: move.length ? move.map(function (x) { return x.month; }).join(' · ') + '월' : '뚜렷한 때 없음', t: '움직여도 되는 때 · 이직·이사', d: move.length ? move.map(function (x) { return ganjiKo(x.stem, x.branch) + '월'; }).join(' · ') + ' — 충이 걸린 달. 옮기고 바꾸는 일이 생긴다.' : '충이 걸린 달이 없다. 무리한 이동은 피하라.' }
+      { m: s.moneyTop.month + '월', t: '돈이 붙는 달', d: ganjiKo(s.moneyTop.stem, s.moneyTop.branch) + '월 · ' + C.tenGods[s.moneyTop.tenGod].month },
+      { wide: true, m: move.length ? move.map(function (x) { return x.month; }).join(' · ') + '월' : '뚜렷한 때 없음', t: '움직여도 되는 때 · 이직·이사', d: move.length ? move.map(function (x) { return ganjiKo(x.stem, x.branch) + '월'; }).join(' · ') + ' — 충이 걸린 달. 옮기고 바꾸는 일이 생긴다.' : '충이 걸린 달이 없다. 무리한 이동은 피하라.' },
+      warmPick
+        ? { m: warmPick.month + '월', t: '사람이 붙는 달', d: ganjiKo(warmPick.stem, warmPick.branch) + '월 · ' + C.relations[warmPick.relations.filter(function (r) { return r.type === '합' || r.type === '삼합'; })[0].type].short }
+        : { m: '스스로 만들어야', t: '사람이 붙는 달', d: '합이나 삼합이 걸린 달이 없다. 만나러 나가야 인연이 붙는다.' }
     ];
     $('#threeList').innerHTML = rows.map(function (r) {
       if (r.wide) {
@@ -506,12 +759,69 @@
     if (tv) tv.textContent = moveTxt;
   }
 
-  /* ── 유료 영역 ─────────────────────────── */
+  /* ══════════════════════════════════════════
+     유료 — 잠금 상태에서는 본문을 DOM에 넣지 않는다
+     ══════════════════════════════════════════ */
   var GODS = window.PAID_GODS || {};
   var STEMS_BANK = window.PAID_STEMS || {};
-  var POS_NAME = { year: '년지', month: '월지', day: '일지', hour: '시지' };
-  var POS_MEAN = { year: '초년과 집안', month: '부모와 직장', day: '배우자와 내 몸', hour: '자식과 말년' };
   var TITLE_NUM = ['一', '二', '三', '四', '五', '六', '七'];
+  var MK = '<b class="mask">●</b>';
+  var MKW = '<b class="mask">●월</b>';
+  var MKP = '<b class="mask">●월(●)</b>';
+  var MKP_D = '<b class="mask">●월(●)이고</b>';
+  var MKW_E = '<b class="mask">●월은</b>';
+
+  function tePart(num, title, paras, more) {
+    return '<section class="teaser-sec">' +
+      '<header class="teaser-sec__head">' +
+        '<span class="teaser-sec__num">' + num + '</span>' +
+        '<h4 class="teaser-sec__title">' + title + '</h4>' +
+      '</header>' +
+      '<div class="teaser-sec__body">' + paras.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</div>' +
+      '<p class="teaser-sec__more">' + more + '</p>' +
+    '</section>';
+  }
+
+  function renderTeaser(chart, s) {
+    var root = $('#paidTeaser');
+    if (!root) return;
+    var S = STEMS_BANK[M.STEMS[chart.dayMaster.stem]] || STEMS_BANK['甲'] || {};
+    var tg = s.tenGod;
+    var money = s.months.slice().sort(function (a, b) { return b.money - a.money || b.score - a.score; });
+    var low = money.slice().reverse().filter(function (m) { return m.month !== s.worst.month; })[0] || money[money.length - 1];
+
+    var w = { '정관': 4, '편관': 3, '정인': 3, '정재': 2, '편재': 1.5, '식신': 1.5, '상관': 1 };
+    var workRank = s.months.slice().sort(function (a, b) {
+      return ((w[b.tenGod] || 0) + b.score * .3) - ((w[a.tenGod] || 0) + a.score * .3);
+    });
+
+    root.innerHTML = [
+      tePart('一', '2027 정미년 신년 총운', [
+        S.nature[0],
+        S.nature[1],
+        YEAR + ' ' + C.yearName + ', ' + esc(C.tenGods[tg].keyword) + '의 결이 들어온다. 네게 문이 열리는 달은 ' + MKW + ', 숨을 고를 달은 ' + MKW + '이다. ' +
+        '그 두 달을 어떻게 쓰느냐가 한 해를 가른다.'
+      ], '남은 다섯 문단 · 올해의 세 관문'),
+
+      tePart('二', '재물운', [
+        S.money[0],
+        '돈이 가장 붙는 달은 ' + MKP_D + ', ' + MKW + '·' + MKW + '도 뒤를 받친다. 반대로 ' + MKW_E + ' ' + esc(C.tenGods[low.tenGod].month) +
+        '. 큰 지출과 보증, 새 결제를 이 달로 미루지 마라.'
+      ], '남은 네 문단 · 재물 수칙 네 가지'),
+
+      tePart('三', '직업 · 사업운', [
+        S.work[0],
+        '자리가 가장 잘 서는 달은 ' + MKP + ', 옮겨도 되는 때는 ' + MKW + '·' + MKW + '이다. 올해 네 귀인은 ' + MK + '이다. ' +
+        '계약서에서 반드시 볼 세 줄은 기한, 대가, 해지 조건이다.'
+      ], '남은 네 문단 · 직장에서 지킬 것 네 가지')
+    ].join('') +
+      '<ul class="teaser-rest">' +
+        '<li><b>四 · 연애 · 결혼 · 인연운</b><span>잠김</span></li>' +
+        '<li><b>五 · 건강 · 사고운</b><span>잠김</span></li>' +
+        '<li><b>六 · 1~12월 월별 상세</b><span>잠김</span></li>' +
+        '<li><b>七 · 백운 도사의 마지막 당부</b><span>잠김</span></li>' +
+      '</ul>';
+  }
 
   function pa(t, cls) { return '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + t + '</p>'; }
   function pb(t, tone) { return '<span class="paid-badge' + (tone ? ' paid-badge--' + tone : '') + '">' + t + '</span>'; }
@@ -534,23 +844,29 @@
     '</article>';
   }
 
+  function masterSay(line) {
+    return '<figure class="say">' +
+      '<img src="img/story-scene.webp" alt="부채를 펴 든 백운 도사" loading="lazy" decoding="async">' +
+      '<figcaption><b>白雲 道士</b>' + line + '</figcaption>' +
+      '</figure>';
+  }
+
   function tgCategory(tg) {
     return { '비견': '비겁', '겁재': '비겁', '식신': '식상', '상관': '식상', '편재': '재성', '정재': '재성', '편관': '관성', '정관': '관성', '편인': '인성', '정인': '인성' }[tg] || '재성';
   }
 
-  function renderPaid(chart, s) {
-    var body = $('#paidBody');
-    if (!body) return;
+  function paidHtml(chart, s) {
     var stem = M.STEMS[chart.dayMaster.stem];
     var S = STEMS_BANK[stem] || STEMS_BANK['甲'] || {};
     var tg = s.tenGod;
     var G = (GODS.god || {})[tg] || {};
     var Y = (GODS.year || {})[tg] || [];
-    body.innerHTML = [
+    return [
       secOverview(chart, s, S, Y, tg),
       secMoney(chart, s, S, G, tg),
       secWork(chart, s, S, G),
       secLove(chart, s, S, G, tg),
+      masterSay('“재물은 어디서 새는지 아는 것만으로 반은 지킨다네.”'),
       secHealth(chart, s, S, G),
       secMonths(s),
       secFinal(chart, s, S, G, tg)
@@ -569,7 +885,6 @@
     ps.push(pa(Y[1]));
     ps.push(pa(elementYearLine(chart, s)));
     ps.push(pa(relationLine(chart, s)));
-    ps.push(pa(halfYearLine(s)));
     var inner = ps.join('') +
       pQuote(S.motto) +
       '<h5 class="paid-h5">올해의 세 관문</h5>' +
@@ -586,12 +901,13 @@
 
   function elementYearLine(chart, s) {
     var c = chart.counts;
+    var L = letterWord(chart);
     var yEl = M.STEM_ELEM[s.saewoon.stem], yBrEl = M.BRANCH_ELEM[s.saewoon.branch];
     var strong = c.strongest, weak = c.weakest;
     var incoming = [];
     [yEl, yBrEl].forEach(function (e) { if (incoming.indexOf(e) < 0) incoming.push(e); });
     var missIn = incoming.filter(function (e) { return c.missing.indexOf(e) >= 0; });
-    var t = '네 여덟 글자에서 가장 두터운 기운은 ' + strong + '(' + c.counts[strong] + '개)이고, 가장 얇은 기운은 ' + weak + '(' + c.counts[weak] + '개)이다. ' + C.elements[strong].nature + ' ';
+    var t = '네 ' + L + ' 글자에서 가장 두터운 기운은 ' + strong + '(' + c.counts[strong] + '개)이고, 가장 얇은 기운은 ' + weak + '(' + c.counts[weak] + '개)이다. ' + C.elements[strong].nature + ' ';
     if (c.counts[strong] >= 3) t += C.elements[strong].over + ' ';
     if (missIn.length) {
       t += '2027년에 들어오는 ' + incoming.join('·') + '의 기운 가운데 ' + elEun(missIn.join('·')) + ' 네게 없던 것이다. ' + C.elements[missIn[0]].lack + ' 올해 그 빈 자리가 조금 채워지니, 없던 힘이 생기는 해로 보아라. 다만 한 해로 뿌리를 내리지는 못하니, 채워진 동안에 써 두어라.';
@@ -605,14 +921,13 @@
   }
 
   function relationLine(chart, s) {
+    var L = letterWord(chart);
     if (!s.relations.length) {
-      return '2027년 미토(未)와 네 여덟 글자 사이에 크게 부딪히거나 묶이는 자리가 없다. 그런 해는 밖에서 일이 들어오기보다 네가 움직여야 일이 생긴다. 앉아서 기다리면 한 해가 조용히 지나가고, 먼저 연락하고 먼저 지원하고 먼저 말을 걸면 그만큼 돌아온다. 조용한 해일수록 네 발이 운을 만든다.';
+      return '2027년 미토(未)와 네 ' + L + ' 글자 사이에 크게 부딪히거나 묶이는 자리가 없다. 그런 해는 밖에서 일이 들어오기보다 네가 움직여야 일이 생긴다. 앉아서 기다리면 한 해가 조용히 지나가고, 먼저 연락하고 먼저 지원하고 먼저 말을 걸면 그만큼 돌아온다. 조용한 해일수록 네 발이 운을 만든다.';
     }
-    return '세운 미토(未)가 ' + s.relations.map(function (r) {
-      return withJosa(POS_NAME[r.pillar] + ' ' + branchRef(r.branch), M.BRANCHES_KO[r.branch], 'g') + ' ' + r.label;
-    }).join(', ') + '으로 얽힌다. ' + s.relations.map(function (r) {
-      return POS_MEAN[r.pillar] + ' 자리에 ' + elI(relKeyword(r.type)) + ' 걸린다.';
-    }).join(' ') + ' ' + C.relations[s.relations[0].type].line + ' ' +
+    return '세운 미토(未)가 ' + relationPhrase(s.relations) + '으로 얽힌다. ' +
+      relPosList(s.relations) + ' 자리에 ' + elI(relKeyword(s.relations[0].type)) + ' 걸린다. ' +
+      C.relations[s.relations[0].type].line + ' ' +
       (((GODS.relations || {})[s.relations[0].type] || {}).people || '');
   }
 
@@ -646,7 +961,7 @@
       '올해 통장은 셋으로 나눠라. 들어오는 돈이 한 곳으로만 들어와도 비율로 나누면 된다. 생활비 통장에 절반, 지키는 통장에 30%, 기회 통장에 20%를 넣어라. 기회 통장은 아껴 두었다가 네가 확신하는 일에만 써라. 기회 통장이 비어 있으면 좋은 기회가 와도 손을 못 대고, 기회 통장이 넘치면 쓰지 않을 것에 쓴다.'
     ];
     if (chart.counts.missing.length) {
-      ps.push('네게 ' + chart.counts.missing.join('·') + '의 기운이 비어 있다. 그 기운이 드는 달에는 충동 지출이 는다. 그 달만 카드를 집에 두어라. 카드가 없으면 사지 않고, 사지 않으면 후회할 일도 없다.');
+      ps.push('그 기운이 드는 달에는 충동 지출이 는다. 그 달만 카드를 집에 두어라. 카드가 없으면 사지 않고, 사지 않으면 후회할 일도 없다.');
     }
     var inner = ps.map(function (t) { return pa(t); }).join('') +
       '<h5 class="paid-h5">2027년 재물 수칙 · ' + cat + '</h5>' + pList(rules);
@@ -693,7 +1008,7 @@
       return m.relations.some(function (r) { return r.type === '합' || r.type === '삼합'; });
     }).sort(function (a, b) { return b.score - a.score; });
     var relLine = s.relations.length
-      ? C.relations[s.relations[0].type].love + ' ' + (((GODS.relations || {})[s.relations[0].type] || {}).people || '')
+      ? C.relations[s.relations[0].type].love
       : '세운과 크게 얽히는 자리가 없으니, 인연은 앉아서 기다리지 말고 만나러 나가야 한다. 나가지 않으면 인연도 오지 않는다.';
     var ps = [S.love[0], S.love[1], G.love, relLine];
     ps.push(warm.length
@@ -821,19 +1136,15 @@
     ], inner);
   }
 
-  function worstRelation(rels) {
-    var order = ['형', '충', '원진', '해', '합', '삼합'];
-    return rels.slice().sort(function (a, b) { return order.indexOf(a.type) - order.indexOf(b.type); })[0];
-  }
-
   function leakLine(chart, s) {
+    var L = letterWord(chart);
     var bad = s.relations.filter(function (r) { return r.type === '형' || r.type === '원진' || r.type === '충'; });
     if (bad.length) {
       var b = bad[0];
-      return '네 여덟 글자에서 돈이 새는 자리는 ' + withJosa(POS_NAME[b.pillar] + ' ' + branchRef(b.branch), M.BRANCHES_KO[b.branch], 'ida') + '. 세운 미토와 ' + eul(b.label) + ' 이루니, ' + C.relations[b.type].line + ' 돈이 나가는 일은 사람과 약속을 통해 들어온다. 보증, 공동 지출, 대신 내주는 돈. 그 자리에서 내 몫을 먼저 적어 두어라. 적지 않으면 네가 낸 돈이 남의 공이 된다.';
+      return '네 ' + L + ' 글자에서 돈이 새는 자리는 ' + withJosa(relWhere(b), M.BRANCHES_KO[b.branch], 'ida') + '. 세운 미토와 ' + eul(b.label) + ' 이루니, ' + C.relations[b.type].line + ' 돈이 나가는 일은 사람과 약속을 통해 들어온다. 보증, 공동 지출, 대신 내주는 돈. 그 자리에서 내 몫을 먼저 적어 두어라. 적지 않으면 네가 낸 돈이 남의 공이 된다.';
     }
     var lack = chart.counts.missing[0] || chart.counts.weakest;
-    return '네 여덟 글자에 ' + lack + '의 기운이 얇다. ' + C.elements[lack].lack + ' 돈이 들어와도 붙잡는 힘이 약하니, 들어온 날 바로 나눠 담아라. 통장을 하나 더 만들어 묶어 두는 것만으로 새는 돈이 줄어든다. 현금을 들고 다니는 습관도 줄여라. 현금은 어디로 갔는지 남지 않는다.';
+    return '네 ' + L + ' 글자에 ' + lack + '의 기운이 얇다. ' + C.elements[lack].lack + ' 돈이 들어와도 붙잡는 힘이 약하니, 들어온 날 바로 나눠 담아라. 통장을 하나 더 만들어 묶어 두는 것만으로 새는 돈이 줄어든다. 현금을 들고 다니는 습관도 줄여라. 현금은 어디로 갔는지 남지 않는다.';
   }
 
   function guiinAnimals(chart, branch) {
@@ -858,15 +1169,21 @@
   /* ── 해제 · 결제 ───────────────────────── */
   function openPay() {
     $('#payModal').hidden = false;
+    var close = $('.modal__close');
+    if (close) close.focus({ preventScroll: true });
   }
 
   function unlock() {
+    if (state.unlocked || !state.chart) return;
     state.unlocked = true;
-    $('#paidStage').classList.add('is-open');
+    var body = $('#paidBody');
+    body.innerHTML = paidHtml(state.chart, state.summary);
+    body.hidden = false;
+    $('#paid').classList.add('is-open');
     $('#paidDone').hidden = false;
     $('#sticky').hidden = true;
     toast('풀이가 열렸습니다');
-    var head = $('.paid__head');
+    var head = $('#paid-sec-1') || $('.paid__head');
     if (head) head.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -879,25 +1196,25 @@
     toastTimer = setTimeout(function () { t.hidden = true; }, 2200);
   }
 
+  function msToKstMidnight() {
+    var now = Date.now();
+    var k = new Date(now + 9 * 3600 * 1000);
+    var next = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() + 1) - 9 * 3600 * 1000;
+    return next - now;
+  }
+
   function startTimer() {
-    var end = new Date('2027-01-01T00:00:00+09:00').getTime();
     var els = $$('.js-timer');
     if (!els.length) return;
+    var end = Date.now() + msToKstMidnight();
     function tick() {
       var d = end - Date.now();
-      var txt;
-      if (d <= 0) txt = '마감';
-      else {
-        var days = Math.floor(d / 86400000);
-        var h = Math.floor(d % 86400000 / 3600000);
-        var m = Math.floor(d % 3600000 / 60000);
-        var s = Math.floor(d % 60000 / 1000);
-        txt = days + '일 ' + pad(h) + ':' + pad(m) + ':' + pad(s);
-      }
+      if (d <= 0) { end = Date.now() + msToKstMidnight() + 1000; d = end - Date.now(); }
+      var txt = pad(Math.floor(d / 3600000)) + ':' + pad(Math.floor(d % 3600000 / 60000)) + ':' + pad(Math.floor(d % 60000 / 1000));
       els.forEach(function (el) { el.textContent = txt; });
-      if (d > 0) setTimeout(tick, 1000);
     }
     tick();
+    setInterval(tick, 1000);
   }
 
   function initReveal() {
@@ -914,15 +1231,23 @@
   }
 
   function initSticky() {
-    var paid = $('#paid');
+    var paid = $('#paid'), lock = $('#lockCard');
     if (!paid || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var show = en.isIntersecting && !state.unlocked && $('#result').hidden === false;
-        $('#sticky').hidden = !show;
-      });
-    }, { threshold: .08 });
-    io.observe(paid);
+    var inPaid = false, lockOn = false;
+    function sync() {
+      var show = inPaid && !lockOn && !state.unlocked && $('#result').hidden === false;
+      $('#sticky').hidden = !show;
+    }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { inPaid = en.isIntersecting; });
+      sync();
+    }, { threshold: .04 }).observe(paid);
+    if (lock) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { lockOn = en.isIntersecting; });
+        sync();
+      }, { threshold: .15 }).observe(lock);
+    }
   }
 
   function initHeroVideo() {
