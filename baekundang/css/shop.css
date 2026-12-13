@@ -883,6 +883,11 @@ body.is-result #formSec { display: none; }
   .foot__biz { grid-template-columns: repeat(3, 1fr); }
   .hour-grid { grid-template-columns: repeat(6, 1fr); }
 }
+@media (min-width: 720px) {
+  .funnel { max-width: 580px; margin-left: auto; margin-right: auto; }
+  #formSec .wrap, .result .wrap { max-width: 680px; }
+  .result .verdict__line { font-size: 24px; }
+}
 @media (min-width: 1040px) {
   :root { --wrap: 960px; }
   .p-grid { grid-template-columns: repeat(4, 1fr); }

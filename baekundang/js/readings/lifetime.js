@@ -113,7 +113,7 @@
       badges: [{ t: Uu.STEMS[st] + Uu.BRANCHES[br], k: 'gold' }, { t: B.stems[st].ko }],
       teaser: '이 사람의 일주는 <b class="mask">●</b>이다. 겉으로는 <b class="mask">●</b> 같으나, 속은 <b class="mask">●</b>에 가깝다.',
       body:
-        '<p>일주는 <b>' + Uu.STEMS[st] + Uu.BRANCHES[br] + ' ' + B.stems[st].ko + '일주</b>다. 일간이 ' + B.stems[st].img + '이고, 그 아래에 ' + B.branches[br].img + '가 앉았다.</p>' +
+        '<p>일주는 <b>' + Uu.STEMS[st] + Uu.BRANCHES[br] + ' ' + B.stems[st].ko + '일주</b>다. 일간 ' + Uu.STEMS[st] + ' ' + B.stems[st].ko + '은 ' + B.stems[st].img + ', 그 아래에 ' + B.branches[br].img + '가 앉았다.</p>' +
         '<p>겉으로 보이는 사람은 이렇다. ' + B.stems[st].self + '</p>' +
         '<p>그런데 그 아래에 앉은 자리가 <b>' + B.branches[br].img + '</b>다. ' + B.branches[br].self + ' 이 둘이 같은 방향을 보면 강하고, 반대를 보면 평생 자기 안에서 다툰다.</p>' +
         '<p>' + (B.stems[st].key === '곧게 뻗는' && (br === 5 || br === 11) ? '곧은 나무가 물 위에 앉았다. 뜻은 곧은데 처세가 유연해, 사람들이 이 사람을 두고 다르게 말한다.' :
