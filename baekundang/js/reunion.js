@@ -166,8 +166,8 @@
         if (n) setTimeout(function () { n.focus({ preventScroll: true }); }, 600);
       }, 220);
     } else {
-      var b = $('#openStory');
-      if (b) b.focus({ preventScroll: true });
+      var h = $('#top');
+      if (h) h.focus({ preventScroll: true });
     }
   }
 
