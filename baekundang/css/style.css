@@ -655,9 +655,10 @@ select.input {
 .paid-sec__body p { margin: 0 0 15px; font-size: 15.5px; line-height: 2.0; color: var(--muted); }
 .paid-sec__body p:last-child { margin-bottom: 0; }
 .paid-lbl {
-  display: inline-block; margin-right: 6px; font-size: 12px; font-weight: 600;
-  letter-spacing: .04em; color: var(--gold-2); vertical-align: 1px;
+  display: block; margin: 14px 0 2px; font-size: 12px; font-weight: 600;
+  letter-spacing: .04em; color: var(--gold-2);
 }
+p > .paid-lbl:first-child { margin-top: 0; }
 .paid-h5 { margin: 26px 0 12px; font-family: var(--serif); font-size: 16px; color: var(--gold-2); letter-spacing: .01em; }
 .paid-list { list-style: none; margin: 0 0 4px; padding: 0; }
 .paid-list li {
