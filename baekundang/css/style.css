@@ -707,7 +707,7 @@ select.input {
   .hero { min-height: 720px; min-height: 100svh; }
   /* 큰 화면: 인물이 화면을 꽉 채우도록 cover (얼굴·상반신 중심) */
   .hero__media img,
-  .hero__media video { object-fit: cover; object-position: 50% 18%; }
+  .hero__media video { object-fit: cover; object-position: 50% 23%; }
   .hero__media video { filter: contrast(1.06) saturate(.94) brightness(.86); }
   .hero__media::before {
     content: ''; position: absolute; inset: 0;
