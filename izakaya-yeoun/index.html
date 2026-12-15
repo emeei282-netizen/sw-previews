@@ -764,7 +764,8 @@ h2 em{font-style:normal;color:var(--amber)}
     lastFocus = trigger || document.activeElement;
     dwTitle.textContent = d.title;
     dwEyebrow.textContent = d.eyebrow;
-    dwBody.innerHTML = '<p class="dw-lead">' + d.lead + '</p>' + d.html;
+    dwBody.innerHTML = '<p class="dw-lead">' + d.lead + '</p>' + d.html +
+      (d.html.indexOf('dw-cta') > -1 ? '' : '<a class="dw-cta" href="#contact" data-close style="display:grid;place-items:center">창업 상담 접수하기</a>');
     dwBody.scrollTop = 0;
     scrim.hidden = false;
     requestAnimationFrame(function(){
