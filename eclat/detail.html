@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <!-- PG크로스브라우징필수내용 -->
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <!-- // PG크로스브라우징필수내용 -->
+
+    <title>ÉCLAT — Fine & Demi-Fine Jewelry</title>
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <link rel="stylesheet" href="css/eclat.css" />
+    <script src="js/eclat.js" defer></script>
+    <!-- ÉCLAT 스킨 스타일 -->
+    
+
+    
+    
+    
+    
+    
+</head>
+<body id="main">
+<div id="skipNavigation">
+    <p><a href="#contents">본문 바로가기</a></p>
+</div>
+
+<!-- ══════════ 상단 공지바 (문구 수정: 아래 announce__msg) ══════════ -->
+<div class="announce">
+    <div class="announce__in">
+        <p class="announce__msg"><b>COMPLIMENTARY SHIPPING</b> · 5만원 이상 무료배송</p>
+        <span class="announce__sep">|</span>
+        <p class="announce__msg announce__msg--sub">30일 이내 교환·반품 · 전 제품 각인 서비스</p>
+
+        <div class="announce__util">
+            <a href="#none" class="log header-login-btn">LOGIN</a>
+            <a href="#">JOIN</a>
+            <a href="#">ORDER</a>
+            <a class="" href="#">Q&amp;A</a>
+        </div>
+        <div class="announce__util" style="display:none">
+            <a href="#">최상욱님</a>
+            <a href="#none" class="log">LOGOUT</a>
+            <a href="#">MY</a>
+            <a class="" href="#">Q&amp;A</a>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ 헤더 ══════════ -->
+<header class="hd">
+    <div class="hd__in">
+        <div class="hd__left">
+            <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" data-open="menu">
+                <span></span><span></span>
+            </button>
+            <nav class="hd__nav" aria-label="주 메뉴">
+                <a href="list.html">SHOP</a>
+                <a href="index.html#collections">COLLECTIONS</a>
+                <a href="lookbook.html">LOOKBOOK</a>
+                <a href="company.html">ATELIER</a>
+            </nav>
+        </div>
+
+        <a class="brand" href="index.html" aria-label="ÉCLAT 홈">
+            <span class="brand__word">ÉCLAT</span>
+            <span class="brand__sub">Fine &amp; Demi-Fine Jewelry</span>
+        </a>
+
+        <div class="hd__util">
+            <button class="ico" type="button" aria-label="검색" data-open="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.6 15.6 21 21"/></svg>
+            </button>
+            <a class="ico" href="#" aria-label="마이쇼핑">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.9"/><path d="M4.6 20.4c1.3-3.6 4-5.5 7.4-5.5s6.1 1.9 7.4 5.5"/></svg>
+            </a>
+            <div class="ico-cart">
+                <a class="ico" href="basket.html" aria-label="장바구니">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1.1 13H7.1L6 8Z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></svg>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 카테고리 바 (관리자 > 상품 > 분류 관리의 메인분류가 자동 출력됩니다) -->
+    <div class="hd__bar">
+        <div class="wrap">
+            <ul style="display:flex;gap:30px;align-items:center;flex-wrap:wrap"><li><a href="list.html">RINGS</a></li><li><a href="list.html">NECKLACES</a></li><li><a href="list.html">EARRINGS</a></li><li><a href="list.html">BRACELETS</a></li><li><a href="list.html">GIFT</a></li></ul>
+            <a href="list.html">ALL</a>
+        </div>
+    </div>
+</header>
+
+<!-- ══════════ 본문 ══════════ -->
+<div id="wrap">
+    <div id="container">
+        <div id="contents">
+            
+<!-- ══════════════════════════════════════════════════════════════════════════
+     ▣ 상품 상세 페이지 (/product/detail.html)
+       · 왼쪽 : 대형 이미지 + 서브컷 / 오른쪽 : 상품명·가격·옵션·수량·구매
+       · 아래 : 상세설명 · 사이즈 가이드 · 배송/교환 안내 (탭)
+       · 옵션 영역은 카페24 product_option 모듈입니다.
+         (관리자 > 상품 > 옵션설정에서 등록한 옵션이 자동 출력됩니다)
+     ══════════════════════════════════════════════════════════════════════════ -->
+<div class="pdp">
+    <div class="wrap">
+
+        <nav class="pdp__crumb" aria-label="현재 위치">
+            <a href="index.html">HOME</a>
+            <span aria-hidden="true">/</span>
+            <a href="list.html">SHOP</a>
+            <span aria-hidden="true">/</span>
+            <strong>시그니처 밴드 링</strong>
+        </nav>
+
+        <div class="pdp__main" module="Product_detailpackage">
+
+            <!-- ── 갤러리 ─────────────────────────────────────────────── -->
+            <div class="pdp__gallery" module="product_image">
+                <div class="pdp__stage">
+                    <img src="assets/skinimg/eclat-p01.jpg" id="eListPrdImageL" alt="14K 골드 시그니처 밴드 링 두 개" data-stage />
+                    <span class="pdp__badge">Signature</span>
+                </div>
+                <div class="pdp__thumbs" module="product_addimage">
+                    <ul>
+                        <li><button type="button" class="is-active" data-thumb="assets/skinimg/eclat-p01.jpg"><img src="assets/skinimg/eclat-p01.jpg" alt="14K 골드 시그니처 밴드 링 두 개" /></button></li>
+                        <li><button type="button" data-thumb="assets/skinimg/eclat-p01.jpg"><img src="assets/skinimg/eclat-p01.jpg" alt="14K 골드 시그니처 밴드 링 두 개" /></button></li>
+                        <li><button type="button" data-thumb="assets/skinimg/eclat-p01.jpg"><img src="assets/skinimg/eclat-p01.jpg" alt="14K 골드 시그니처 밴드 링 두 개" /></button></li>
+                        <li><button type="button" data-thumb="assets/skinimg/eclat-p01.jpg"><img src="assets/skinimg/eclat-p01.jpg" alt="14K 골드 시그니처 밴드 링 두 개" /></button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ── 상품 정보 / 구매 ───────────────────────────────────── -->
+            <div class="pdp__info" module="product_detail">
+                <p class="pdp__cat">RINGS — 14K Solid Gold</p>
+                <h1 class="pdp__name">시그니처 밴드 링</h1>
+                <p class="pdp__sum">1.2mm의 얇은 14K 통금 밴드. 혼자 끼면 담담하고, 셋을 겹치면 리듬이 생깁니다.</p>
+
+                <div class="pdp__pricing">
+                    <span class="pdp__pricing-label">판매가</span>
+                    <strong class="pdp__pricing-num">129,000원</strong>
+                    <span class="pdp__pricing-ref"></span>
+                </div>
+
+                <dl class="pdp__spec">
+                    <div><dt>Material</dt><dd>14K solid gold</dd></div>
+                    <div><dt>Width</dt><dd>1.2mm</dd></div>
+                    <div><dt>Size</dt><dd>5호 — 17호</dd></div>
+                    <div><dt>Finish</dt><dd>Hand polished</dd></div>
+                </dl>
+
+                <form name="frm_product" id="pdpForm" action="#" method="post" target="ifrmProcess" data-form>
+                    <input type="hidden" name="product_no" value="1" />
+
+                    <!-- 옵션 (카페24 product_option 모듈 · 등록한 옵션이 행으로 출력됩니다) -->
+                    <div class="pdp__opts" module="product_option">
+                        <table class="pdp__opt-table">
+                            <caption class="sr-only">상품 옵션</caption>
+                            <tbody module="product_option">
+                                <tr>
+                                    <th scope="row">호수</th>
+                                    <td><select class="pdp__select" aria-label="호수"><option value="0">호수 선택</option><option value="1">5호</option><option value="2">6호</option><option value="3">7호</option><option value="4">8호</option><option value="5">9호</option><option value="6">10호</option><option value="7">11호</option><option value="8">12호</option><option value="9">13호</option><option value="10">14호</option><option value="11">15호</option><option value="12">16호</option><option value="13">17호</option></select></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">소재</th>
+                                    <td><select class="pdp__select" aria-label="소재"><option value="0">14K 골드 (+0원)</option><option value="1">925 실버 (-30,000원)</option></select></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">각인</th>
+                                    <td><select class="pdp__select" aria-label="각인"><option value="0">각인 없음</option><option value="1">각인 있음 (무료 · 최대 8자)</option></select></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 수량 -->
+                    <div class="pdp__qty">
+                        <span class="pdp__qty-label">수량</span>
+                        <div class="qty" data-qty>
+                            <button type="button" class="qty__btn" data-qty-step="-1" aria-label="수량 줄이기">−</button>
+                            <input type="text" name="quantity" value="1" inputmode="numeric" pattern="[0-9]*" aria-label="수량" data-qty-input />
+                            <button type="button" class="qty__btn" data-qty-step="1" aria-label="수량 늘리기">+</button>
+                        </div>
+                    </div>
+
+                    <!-- 합계 -->
+                    <div class="pdp__total">
+                        <span>총 상품금액 <em>(수량 반영)</em></span>
+                        <strong data-total>129,000원</strong>
+                    </div>
+
+                    <!-- CTA -->
+                    <div class="pdp__actions">
+                        <button type="submit" class="btn btn--line pdp__cart">장바구니 담기</button>
+                        <a class="btn btn--ink pdp__buy" href="basket.html" data-buy>바로 구매</a>
+                    </div>
+                </form>
+
+                <ul class="pdp__notes">
+                    <li><b>배송</b><span>평일 오후 2시 이전 결제 시 당일 발송 · CJ대한통운</span></li>
+                    <li><b>혜택</b><span>5만원 이상 무료배송 · 전 제품 무료 각인 (최대 8자)</span></li>
+                    <li><b>교환</b><span>수령 후 30일 이내 교환·반품 (각인 상품 제외)</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ── 탭 ─────────────────────────────────────────────────────── -->
+        <div class="pdp__tabs" role="tablist" aria-label="상품 정보 탭">
+            <button type="button" class="is-active" role="tab" aria-selected="true" data-tab="desc">상세설명</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="size">사이즈 가이드</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="ship">배송 · 교환 안내</button>
+        </div>
+
+        <div class="pdp__panels">
+            <!-- 상세설명 -->
+            <section class="pdp__panel is-active" data-panel="desc" role="tabpanel">
+                <div class="pdp__detail">
+<p>1.2mm의 밴드는 혼자 끼면 담담하고, 셋을 겹치면 리듬이 생깁니다.
+안쪽은 둥글게 다듬어 하루 종일 껴도 자국이 남지 않도록 마감했습니다.</p>
+<p>도금이 아닌 14K 통금이라 물과 땀에 변색되지 않습니다.
+샤워·설거지할 때도 그대로 착용하실 수 있고, 손가락 관절이 굵은 편이라면
+관절을 통과하는 치수로 선택하시는 편이 좋습니다.</p>
+</div>
+
+                <figure class="pdp__figure">
+                    <img src="assets/skinimg/eclat-hero-02.jpg" alt="크림 실크 위에 놓인 14K 골드 링 두 개" loading="lazy" />
+                    <figcaption>1.2mm의 밴드 두 개를 겹쳐 착용한 모습. 안쪽은 둥글게 다듬어 하루 종일 껴도 자국이 남지 않습니다.</figcaption>
+                </figure>
+
+                <div class="pdp__desc-grid">
+                    <div>
+                        <h3>가장 얇은 반지, 가장 오래 끼는 반지</h3>
+                        <p>
+                            혼자 끼면 담담하고, 셋을 겹치면 리듬이 생깁니다.
+                            주조한 그대로 보내지 않고 한 점씩 줄을 세우고 광을 올려 마감합니다.
+                        </p>
+                        <p>
+                            도금이 아닌 14K 통금이라 물과 땀에 변색되지 않습니다.
+                            샤워·설거지할 때도 그대로 착용하셔도 됩니다.
+                        </p>
+                    </div>
+                    <table class="pdp__table">
+                        <caption class="sr-only">상품 정보</caption>
+                        <tbody>
+                            <tr><th scope="row">소재</th><td>14K 골드 (58.5%) · 통금</td></tr>
+                            <tr><th scope="row">두께 / 폭</th><td>1.2mm / 1.2mm</td></tr>
+                            <tr><th scope="row">사이즈</th><td>5호 — 17호</td></tr>
+                            <tr><th scope="row">각인</th><td>무료 · 최대 8자 (한글/영문/숫자)</td></tr>
+                            <tr><th scope="row">제조</th><td>서울 아틀리에 · 주문 후 제작</td></tr>
+                            <tr><th scope="row">AS</th><td>구매 후 1년 무상 사이즈 조정</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 사이즈 가이드 -->
+            <section class="pdp__panel" data-panel="size" role="tabpanel">
+                <div class="pdp__size">
+                    <div class="pdp__size-body">
+                        <h3>반지 호수 재는 법</h3>
+                        <p>
+                            손가락 둘레를 실이나 종이 띠로 한 바퀴 감아 mm로 잰 뒤, 아래 표의 둘레와 비교해 주세요.
+                            손가락 관절이 굵은 편이라면 관절을 통과하는 치수로 선택하시는 편이 좋습니다.
+                        </p>
+                        <p class="pdp__size-tip">잘 모르겠다면 주문서 요청사항에 “사이즈 상담”이라고 적어 주세요. 교환은 1회 무료입니다.</p>
+                    </div>
+                    <table class="pdp__table pdp__table--size">
+                        <caption class="sr-only">반지 사이즈표</caption>
+                        <thead>
+                            <tr><th scope="col">호수</th><th scope="col">안지름 (mm)</th><th scope="col">둘레 (mm)</th><th scope="col">손가락</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">5호</th><td>14.3</td><td>45</td><td>가운뎃손가락</td></tr>
+                            <tr><th scope="row">7호</th><td>14.9</td><td>47</td><td>가운뎃손가락</td></tr>
+                            <tr><th scope="row">9호</th><td>15.6</td><td>49</td><td>검지 · 약지</td></tr>
+                            <tr><th scope="row">11호</th><td>16.2</td><td>51</td><td>검지 · 약지</td></tr>
+                            <tr><th scope="row">13호</th><td>16.9</td><td>53</td><td>엄지 · 약지</td></tr>
+                            <tr><th scope="row">15호</th><td>17.5</td><td>55</td><td>엄지</td></tr>
+                            <tr><th scope="row">17호</th><td>18.1</td><td>57</td><td>엄지</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 배송 · 교환 -->
+            <section class="pdp__panel" data-panel="ship" role="tabpanel">
+                <table class="pdp__table pdp__table--ship">
+                    <caption class="sr-only">배송 및 교환 안내</caption>
+                    <tbody>
+                        <tr><th scope="row">배송 방법</th><td>CJ대한통운 · 선불</td></tr>
+                        <tr><th scope="row">배송비</th><td>3,000원 · 5만원 이상 구매 시 무료</td></tr>
+                        <tr><th scope="row">배송 기간</th><td>평일 오후 2시 이전 결제 시 당일 발송 (1~2일 소요) · 각인 상품은 2~3일</td></tr>
+                        <tr><th scope="row">교환 · 반품</th><td>수령 후 30일 이내 가능 · 왕복 배송비 6,000원</td></tr>
+                        <tr><th scope="row">교환 불가</th><td>각인 상품 · 착용 흔적이 있는 상품 · 주문제작 상품</td></tr>
+                        <tr><th scope="row">AS</th><td>구매 후 1년 무상 사이즈 조정 · 파손 수리는 별도 견적</td></tr>
+                    </tbody>
+                </table>
+                <p class="pdp__ship-note">
+                    교환·반품은 마이쇼핑 &gt; 주문내역에서 신청하시거나, 고객센터(010-7557-2830)로 연락 주세요.
+                </p>
+            </section>
+        </div>
+
+        <!-- ── 함께 보는 아이템 ───────────────────────────────────────── -->
+        <section class="pdp__rel">
+            <header class="sechead">
+                <div>
+                    <p class="label sechead__label">You may also like</p>
+                    <h2 class="sechead__title">함께 보는 아이템<span class="en">More to layer</span></h2>
+                </div>
+                <a class="link-arrow" href="list.html">전체 상품</a>
+            </header>
+
+            <div module="product_listrelated" class="ec-base-product">
+                <!--
+                    $count = 4
+                    $basket_result = /product/add_basket.html
+                    $basket_option = /product/basket_option.html
+                -->
+                <ul class="prdList grid4">
+<li id="anchorBoxId_">
+                        <div class="thumbnail">
+                            <div class="prdImg">
+                                <a href="detail.html" name="anchorBoxName_100"><img src="assets/skinimg/eclat-p01.jpg" id="eListPrdImage100" alt="14K 골드 시그니처 밴드 링 두 개" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
+                                <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
+                            </div>
+                            <div class="icon">
+                                <div class="promotion">  </div>
+                            </div>
+                        </div>
+                        <div class="description">
+                            <strong class="name"><a href="detail.html">시그니처 밴드 링</a></strong>
+                            <ul module="product_ListItem" class="spec">
+                                <li class=""><strong class="title">판매가</strong> 129,000원</li>
+                            </ul>
+                        </div>
+                    </li>
+<li id="anchorBoxId_">
+                        <div class="thumbnail">
+                            <div class="prdImg">
+                                <a href="detail.html" name="anchorBoxName_101"><img src="assets/skinimg/eclat-p02.jpg" id="eListPrdImage101" alt="진주 펜던트 골드 목걸이" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
+                                <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
+                            </div>
+                            <div class="icon">
+                                <div class="promotion">  </div>
+                            </div>
+                        </div>
+                        <div class="description">
+                            <strong class="name"><a href="detail.html">도트 진주 목걸이</a></strong>
+                            <ul module="product_ListItem" class="spec">
+                                <li class=""><strong class="title">판매가</strong> 98,000원</li>
+                            </ul>
+                        </div>
+                    </li>
+<li id="anchorBoxId_">
+                        <div class="thumbnail">
+                            <div class="prdImg">
+                                <a href="detail.html" name="anchorBoxName_102"><img src="assets/skinimg/eclat-p03.jpg" id="eListPrdImage102" alt="14K 골드 링 귀걸이 한 쌍" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
+                                <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
+                            </div>
+                            <div class="icon">
+                                <div class="promotion">  </div>
+                            </div>
+                        </div>
+                        <div class="description">
+                            <strong class="name"><a href="detail.html">클래식 링 귀걸이</a></strong>
+                            <ul module="product_ListItem" class="spec">
+                                <li class=""><strong class="title">판매가</strong> 89,000원</li>
+                            </ul>
+                        </div>
+                    </li>
+<li id="anchorBoxId_">
+                        <div class="thumbnail">
+                            <div class="prdImg">
+                                <a href="detail.html" name="anchorBoxName_103"><img src="assets/skinimg/eclat-p04.jpg" id="eListPrdImage103" alt="골드 체인 팔찌" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
+                                <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
+                            </div>
+                            <div class="icon">
+                                <div class="promotion">  </div>
+                            </div>
+                        </div>
+                        <div class="description">
+                            <strong class="name"><a href="detail.html">플랫 체인 팔찌</a></strong>
+                            <ul module="product_ListItem" class="spec">
+                                <li class=""><strong class="title">판매가</strong> 112,000원</li>
+                            </ul>
+                        </div>
+                    </li>
+</ul>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<iframe name="ifrmProcess" src="about:blank" style="display:none" aria-hidden="true"></iframe>
+
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ 푸터 ══════════ -->
+<footer class="ft">
+    <div>
+        <div class="wrap ft__top">
+            <div class="ft__brand">
+                <p class="ft__logo">ÉCLAT</p>
+                <p class="ft__tag">14K 골드 · 925 실버 · 천연 진주.<br>서울의 작은 공방에서 손으로 마감합니다.</p>
+                <p class="ft__sns">
+                    <a href="#footer">Instagram</a>
+                    <a href="#footer">Pinterest</a>
+                    <a href="#footer">Kakao</a>
+                </p>
+            </div>
+
+            <div class="ft__col">
+                <h3>Customer Care</h3>
+                <p class="ft__phone">010-7557-2830</p>
+                <p>jkl3790@naver.com</p>
+                <p>평일 10:00 — 17:00<br>점심 12:30 — 13:30<br>주말·공휴일 휴무</p>
+                <p style="margin-top:10px;">
+                    <a href="#">1:1 문의</a> ·
+                    <a href="#">자주 묻는 질문</a>
+                </p>
+            </div>
+
+            <div class="ft__col">
+                <h3>Shipping &amp; Returns</h3>
+                <p>CJ대한통운 · 5만원 이상 무료배송<br>30일 이내 교환·반품<br>전 제품 무료 각인 (최대 8자)</p>
+                <h3 style="margin-top:22px;">Jewelry Care</h3>
+                <p>착용 후 마른 천으로 닦아<br>전용 파우치에 보관해 주세요.</p>
+            </div>
+
+            <div class="ft__col">
+                <h3>Menu</h3>
+                <ul>
+                    <li><a href="company.html">브랜드 소개</a></li>
+                    <li><a href="list.html">전체 상품</a></li>
+                    <li><a href="lookbook.html">룩북</a></li>
+                    <li><a href="basket.html">장바구니</a></li>
+                    <li><a href="#">저널</a></li>
+                    <li><a href="#">이용안내</a></li>
+                    <li><a href="#">이용약관</a></li>
+                    <li><a href="#">개인정보처리방침</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="wrap ft__legal">
+            <p>
+                상호 SW Studio · 대표 최상욱 · 사업자등록번호 000-00-00000<br>
+                통신판매업신고 제 2026-서울강남-0000 호 · 개인정보보호책임자 최상욱<br>
+                [06035] 서울 강남구 압구정로 158 샘플 아틀리에 2층 · 010-7557-2830
+            </p>
+            <p class="ft__copy">© 2026 ÉCLAT. All rights reserved. Hosted by Cafe24.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ══════════ 모바일 메뉴 (드로어) ══════════ -->
+<div class="layer layer--left" id="layer-menu" aria-hidden="true">
+    <div class="layer__dim" data-close></div>
+    <div class="layer__panel menu">
+        <div class="layer__head">
+            <span class="brand__word">ÉCLAT</span>
+            <button class="layer__close" type="button" aria-label="메뉴 닫기" data-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <nav class="menu__nav" aria-label="모바일 메뉴">
+            <ul style="display:flex;gap:30px;align-items:center;flex-wrap:wrap"><li><a href="list.html">RINGS</a></li><li><a href="list.html">NECKLACES</a></li><li><a href="list.html">EARRINGS</a></li><li><a href="list.html">BRACELETS</a></li><li><a href="list.html">GIFT</a></li></ul>
+            <a href="list.html">SHOP ALL</a>
+            <a href="index.html#collections">COLLECTIONS</a>
+            <a href="lookbook.html">LOOKBOOK</a>
+            <a href="company.html">ATELIER</a>
+            <a href="#">JOURNAL</a>
+            <a href="basket.html">CART</a>
+            <a href="#">MY PAGE</a>
+        </nav>
+        <div class="menu__foot">
+            <div><p>CS 010-7557-2830</p></div>
+            <p><a href="#">이용안내</a> · <a href="#">1:1 문의</a></p>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ 검색 레이어 ══════════ -->
+<div class="layer layer--right" id="layer-search" aria-hidden="true">
+    <div class="layer__dim" data-close></div>
+    <div class="layer__panel search">
+        <div class="layer__head">
+            <p class="label">Search</p>
+            <button class="layer__close" type="button" aria-label="검색 닫기" data-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <form class="search__form" action="#" method="get">
+            <label class="sr-only" for="search-input">검색어</label>
+            <input id="search-input" type="search" name="keyword" placeholder="찾으시는 주얼리를 입력하세요" autocomplete="off" />
+            <button type="submit" aria-label="검색 실행">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.6 15.6 21 21"/></svg>
+            </button>
+        </form>
+        <div class="search__body">
+            <p class="search__sub">추천 검색어</p>
+            <div class="search__chips">
+                <a href="#">반지</a>
+                <a href="#">목걸이</a>
+                <a href="#">귀걸이</a>
+                <a href="#">팔찌</a>
+                <a href="#">진주</a>
+                <a href="#">14K</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 결제를 위한 필수 영역 -->
+<div id="progressPaybar" style="display:none;">
+    <div id="progressPaybarBackground" class="layerProgress"></div>
+    <div id="progressPaybarView">
+        <div class="box">
+            <p class="graph">
+                <span><img src="//img.echosting.cafe24.com/skin/base_ko_KR/layout/txt_progress.gif" alt="현재 결제가 진행중입니다." /></span>
+                <span><img src="//img.echosting.cafe24.com/skin/base/layout/img_loading.gif" alt="" /></span>
+            </p>
+            <p class="txt">
+                본 결제 창은 결제완료 후 자동으로 닫히며, 결제 진행 중에 본 결제 창을 닫으시면<br />
+                주문이 되지 않으니 결제 완료 될 때 까지 닫지 마시기 바랍니다.
+            </p>
+        </div>
+    </div>
+</div>
+<!-- // 결제를 위한 필수 영역 -->
+
+
+
+
+</body>
+</html>

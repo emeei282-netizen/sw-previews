@@ -78,8 +78,8 @@
             <nav class="hd__nav" aria-label="주 메뉴">
                 <a href="list.html">SHOP</a>
                 <a href="index.html#collections">COLLECTIONS</a>
-                <a href="index.html#lookbook">LOOKBOOK</a>
-                <a href="index.html#atelier">ATELIER</a>
+                <a href="lookbook.html">LOOKBOOK</a>
+                <a href="company.html">ATELIER</a>
             </nav>
         </div>
 
@@ -96,9 +96,9 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.9"/><path d="M4.6 20.4c1.3-3.6 4-5.5 7.4-5.5s6.1 1.9 7.4 5.5"/></svg>
             </a>
             <div class="ico-cart">
-                <a class="ico" href="#" aria-label="장바구니">
+                <a class="ico" href="basket.html" aria-label="장바구니">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1.1 13H7.1L6 8Z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></svg>
-                    <span class="cart-count">2</span>
+                    <span class="cart-count">3</span>
                 </a>
             </div>
         </div>
@@ -121,11 +121,11 @@
 <div class="eclat-main">
 
     <!-- ══════════════════════════════════════════════════════════════════════
-         ▣ 메인 배너 (HERO)
+         ▣ 01. 메인 배너 (HERO)
            · 이미지 : assets/skinimg/eclat-hero-01.jpg  (같은 이름으로 올리면 자동 교체)
            · 문구   : hero__eyebrow / hero__title / hero__desc / 버튼 링크
          ══════════════════════════════════════════════════════════════════════ -->
-    <section class="hero" id="top" aria-label="시즌 컬렉션">
+    <section class="hero hero--compact" id="top" aria-label="시즌 컬렉션">
         <div class="hero__grid">
             <div class="hero__panel">
                 <p class="hero__eyebrow">Winter 26 — The Quiet Gold</p>
@@ -135,8 +135,8 @@
                     겹쳐도 가볍고, 혼자서도 충분한 주얼리.
                 </p>
                 <div class="hero__actions">
-                    <a class="btn btn--ink" href="#new">컬렉션 보기</a>
-                    <a class="link-arrow" href="#materials">소재 알아보기</a>
+                    <a class="btn btn--ink" href="list.html">컬렉션 보기</a>
+                    <a class="link-arrow" href="lookbook.html">룩북 보기</a>
                 </div>
                 <p class="hero__meta"><i></i>Hand-finished in Seoul — est. 2019</p>
             </div>
@@ -169,11 +169,11 @@
     </div>
 
     <!-- ══════════════════════════════════════════════════════════════════════
-         ▣ 컬렉션 (COLLECTIONS)
-           · 4개 타일 이미지 : assets/skinimg/eclat-col-rings.jpg 등
+         ▣ 02. 컬렉션 (COLLECTIONS) — 4개 타일
+           · 타일 이미지 : assets/skinimg/eclat-col-rings.jpg 등
            · 링크의 cate_no 는 관리자 > 상품 > 분류 관리의 분류번호로 맞춰주세요
          ══════════════════════════════════════════════════════════════════════ -->
-    <section class="coll" id="collections">
+    <section class="coll coll--compact" id="collections">
         <div class="wrap">
             <div class="coll__head">
                 <div>
@@ -217,19 +217,15 @@
                     </div>
                 </a>
             </div>
-
-            <div class="coll__foot">
-                <a class="btn btn--line" href="list.html">SHOP ALL ITEMS</a>
-            </div>
         </div>
     </section>
 
     <!-- ══════════════════════════════════════════════════════════════════════
-         ▣ NEW IN — 카페24 상품 진열 모듈 (product_listmain_2)
+         ▣ 03. NEW IN — 카페24 상품 진열 모듈 (product_listmain_2)
            · 진열 상품 수는 아래 주석의 $count 값으로 조절합니다.
            · 상품 변경은 관리자 > 상품 진열 > 자동/사용자지정 진열에서 합니다.
          ══════════════════════════════════════════════════════════════════════ -->
-    <section class="sec" id="new">
+    <section class="sec sec--tight" id="new">
         <div class="wrap">
             <header class="sechead">
                 <div>
@@ -249,7 +245,7 @@
 <li id="anchorBoxId_">
                         <div class="thumbnail">
                             <div class="prdImg">
-                                <a href="list.html" name="anchorBoxName_100"><img src="assets/skinimg/eclat-p01.jpg" id="eListPrdImage100" alt="14K 골드 시그니처 밴드 링 두 개" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
+                                <a href="detail.html" name="anchorBoxName_100"><img src="assets/skinimg/eclat-p01.jpg" id="eListPrdImage100" alt="14K 골드 시그니처 밴드 링 두 개" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
                                 <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
                             </div>
                             <div class="icon">
@@ -257,7 +253,7 @@
                             </div>
                         </div>
                         <div class="description">
-                            <strong class="name"><a href="list.html">시그니처 밴드 링</a></strong>
+                            <strong class="name"><a href="detail.html">시그니처 밴드 링</a></strong>
                             <ul module="product_ListItem" class="spec">
                                 <li class=""><strong class="title">판매가</strong> 129,000원</li>
                             </ul>
@@ -266,7 +262,7 @@
 <li id="anchorBoxId_">
                         <div class="thumbnail">
                             <div class="prdImg">
-                                <a href="list.html" name="anchorBoxName_101"><img src="assets/skinimg/eclat-p02.jpg" id="eListPrdImage101" alt="진주 펜던트 골드 목걸이" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
+                                <a href="detail.html" name="anchorBoxName_101"><img src="assets/skinimg/eclat-p02.jpg" id="eListPrdImage101" alt="진주 펜던트 골드 목걸이" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
                                 <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
                             </div>
                             <div class="icon">
@@ -274,7 +270,7 @@
                             </div>
                         </div>
                         <div class="description">
-                            <strong class="name"><a href="list.html">도트 진주 목걸이</a></strong>
+                            <strong class="name"><a href="detail.html">도트 진주 목걸이</a></strong>
                             <ul module="product_ListItem" class="spec">
                                 <li class=""><strong class="title">판매가</strong> 98,000원</li>
                             </ul>
@@ -283,7 +279,7 @@
 <li id="anchorBoxId_">
                         <div class="thumbnail">
                             <div class="prdImg">
-                                <a href="list.html" name="anchorBoxName_102"><img src="assets/skinimg/eclat-p03.jpg" id="eListPrdImage102" alt="14K 골드 링 귀걸이 한 쌍" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
+                                <a href="detail.html" name="anchorBoxName_102"><img src="assets/skinimg/eclat-p03.jpg" id="eListPrdImage102" alt="14K 골드 링 귀걸이 한 쌍" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
                                 <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
                             </div>
                             <div class="icon">
@@ -291,7 +287,7 @@
                             </div>
                         </div>
                         <div class="description">
-                            <strong class="name"><a href="list.html">클래식 링 귀걸이</a></strong>
+                            <strong class="name"><a href="detail.html">클래식 링 귀걸이</a></strong>
                             <ul module="product_ListItem" class="spec">
                                 <li class=""><strong class="title">판매가</strong> 89,000원</li>
                             </ul>
@@ -300,7 +296,7 @@
 <li id="anchorBoxId_">
                         <div class="thumbnail">
                             <div class="prdImg">
-                                <a href="list.html" name="anchorBoxName_103"><img src="assets/skinimg/eclat-p04.jpg" id="eListPrdImage103" alt="골드 체인 팔찌" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
+                                <a href="detail.html" name="anchorBoxName_103"><img src="assets/skinimg/eclat-p04.jpg" id="eListPrdImage103" alt="골드 체인 팔찌" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
                                 <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
                             </div>
                             <div class="icon">
@@ -308,7 +304,7 @@
                             </div>
                         </div>
                         <div class="description">
-                            <strong class="name"><a href="list.html">플랫 체인 팔찌</a></strong>
+                            <strong class="name"><a href="detail.html">플랫 체인 팔찌</a></strong>
                             <ul module="product_ListItem" class="spec">
                                 <li class=""><strong class="title">판매가</strong> 112,000원</li>
                             </ul>
@@ -320,251 +316,47 @@
     </section>
 
     <!-- ══════════════════════════════════════════════════════════════════════
-         ▣ 시그니처 피처 — 대표 상품 1종 소개
-           · 이미지 : assets/skinimg/eclat-hero-02.jpg
+         ▣ 04. 룩북 · 시그니처 콤팩트 배너 — 클릭하면 /lookbook.html 로 이동
+           · 이미지 : assets/skinimg/eclat-look-01.jpg
          ══════════════════════════════════════════════════════════════════════ -->
-    <section class="feat" id="signature">
-        <div class="wrap feat__grid">
-            <figure class="feat__media reveal">
-                <img src="assets/skinimg/eclat-hero-02.jpg" alt="크림 실크 위에 놓인 14K 골드 링 두 개" loading="lazy" />
-                <figcaption class="feat__card">
-                    <p class="label">Signature</p>
-                    <strong>No.01 Band</strong>
-                    <span>14K solid gold · 1.2mm</span>
-                </figcaption>
+    <section class="band" id="lookbook-band" aria-label="룩북">
+        <a class="band__link" href="lookbook.html">
+            <figure class="band__media">
+                <img src="assets/skinimg/eclat-look-01.jpg" alt="크림 니트를 입고 골드 목걸이와 귀걸이를 착용한 모델" loading="lazy" />
+                <span class="band__stamp">Lookbook No.04</span>
             </figure>
-
-            <div class="feat__body reveal">
-                <p class="label"><span>03</span> The Signature</p>
-                <h2 class="feat__title">가장 얇은 반지,<br><span class="gold">가장 오래 끼는 반지</span></h2>
-                <p class="feat__text">
-                    1.2mm의 밴드는 혼자 끼면 담담하고, 셋을 겹치면 리듬이 생깁니다.
-                    안쪽은 둥글게 다듬어 하루 종일 껴도 자국이 남지 않도록 마감했습니다.
+            <div class="band__body">
+                <p class="label"><span>03</span> Lookbook</p>
+                <h2 class="band__title">하나를 고르면<br><span class="gold">둘을 겹치게 되는</span></h2>
+                <p class="band__text">
+                    이번 시즌 룩북은 서울의 한 아틀리에에서 촬영했습니다.
+                    두꺼운 니트 위에 얇은 체인 하나, 그 옆에 진주 하나.
                 </p>
-                <dl class="facts">
-                    <div><dt>Material</dt><dd>14K solid gold</dd></div>
-                    <div><dt>Width</dt><dd>1.2mm</dd></div>
-                    <div><dt>Size</dt><dd>5호 — 17호</dd></div>
-                    <div><dt>Finish</dt><dd>Hand polished</dd></div>
-                </dl>
-                <a class="btn btn--ink" href="list.html?cate_no=24">시그니처 링 보기</a>
+                <p class="band__items">
+                    <span>도트 진주 목걸이</span><i>·</i><span>시그니처 밴드 링</span><i>·</i><span>드롭 진주 귀걸이</span>
+                </p>
+                <span class="btn btn--line btn--sm band__btn">LOOKBOOK 보기</span>
             </div>
-        </div>
+        </a>
     </section>
 
     <!-- ══════════════════════════════════════════════════════════════════════
-         ▣ BEST SELLERS — 카페24 상품 진열 모듈 (product_listmain_1)
+         ▣ 05. BEST SELLERS — 카페24 상품 진열 모듈 (product_listmain_1)
+           · SHOP ALL 진열을 쓰려면 아래 module 값을 product_listmain_3 으로 바꾸세요.
          ══════════════════════════════════════════════════════════════════════ -->
-    <section class="sec best" id="best">
+    <section class="sec sec--cream best" id="best">
         <div class="wrap">
-            <header class="sechead sechead--center">
-                <p class="label sechead__label"><span>04</span> Best Sellers</p>
-                <h2 class="sechead__title">가장 많이 선택받은 것<span class="en">Most Loved</span></h2>
+            <header class="sechead">
+                <div>
+                    <p class="label sechead__label"><span>04</span> Best Sellers</p>
+                    <h2 class="sechead__title">가장 많이 선택받은 것<span class="en">Most Loved</span></h2>
+                </div>
+                <a class="link-arrow" href="list.html">전체 상품</a>
             </header>
 
             <div module="product_listmain_1" class="ec-base-product">
                 <!--
-                    $count = 3
-                    $basket_result = /product/add_basket.html
-                    $basket_option = /product/basket_option.html
-                -->
-                <ul class="prdList grid3">
-<li id="anchorBoxId_">
-                        <div class="thumbnail">
-                            <div class="prdImg">
-                                <a href="list.html" name="anchorBoxName_100"><img src="assets/skinimg/eclat-p01.jpg" id="eListPrdImage100" alt="14K 골드 시그니처 밴드 링 두 개" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
-                                <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
-                            </div>
-                            <div class="icon">
-                                <div class="promotion">  </div>
-                            </div>
-                        </div>
-                        <div class="description">
-                            <strong class="name"><a href="list.html">시그니처 밴드 링</a></strong>
-                            <ul module="product_ListItem" class="spec">
-                                <li class=""><strong class="title">판매가</strong> 129,000원</li>
-                            </ul>
-                        </div>
-                    </li>
-<li id="anchorBoxId_">
-                        <div class="thumbnail">
-                            <div class="prdImg">
-                                <a href="list.html" name="anchorBoxName_101"><img src="assets/skinimg/eclat-p02.jpg" id="eListPrdImage101" alt="진주 펜던트 골드 목걸이" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
-                                <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
-                            </div>
-                            <div class="icon">
-                                <div class="promotion">  </div>
-                            </div>
-                        </div>
-                        <div class="description">
-                            <strong class="name"><a href="list.html">도트 진주 목걸이</a></strong>
-                            <ul module="product_ListItem" class="spec">
-                                <li class=""><strong class="title">판매가</strong> 98,000원</li>
-                            </ul>
-                        </div>
-                    </li>
-<li id="anchorBoxId_">
-                        <div class="thumbnail">
-                            <div class="prdImg">
-                                <a href="list.html" name="anchorBoxName_102"><img src="assets/skinimg/eclat-p03.jpg" id="eListPrdImage102" alt="14K 골드 링 귀걸이 한 쌍" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
-                                <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
-                            </div>
-                            <div class="icon">
-                                <div class="promotion">  </div>
-                            </div>
-                        </div>
-                        <div class="description">
-                            <strong class="name"><a href="list.html">클래식 링 귀걸이</a></strong>
-                            <ul module="product_ListItem" class="spec">
-                                <li class=""><strong class="title">판매가</strong> 89,000원</li>
-                            </ul>
-                        </div>
-                    </li>
-</ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════════════════
-         ▣ 소재 안내 (MATERIALS) — 3개 컬럼
-         ══════════════════════════════════════════════════════════════════════ -->
-    <section class="mat" id="materials">
-        <div class="wrap">
-            <div class="mat__head">
-                <p class="label"><span>05</span> Materials</p>
-                <h2 class="mat__title">변하지 않는 것만 씁니다<span class="en">What lasts</span></h2>
-            </div>
-
-            <div class="mat__grid">
-                <div class="mat__item">
-                    <p class="mat__num">01</p>
-                    <p class="mat__name">14K Gold</p>
-                    <p class="mat__ko">Solid Gold</p>
-                    <p class="mat__text">도금이 아닌 14K 통금. 물과 땀에 변색되지 않아 매일 착용해도 색이 그대로입니다.</p>
-                </div>
-                <div class="mat__item">
-                    <p class="mat__num">02</p>
-                    <p class="mat__name">925 Silver</p>
-                    <p class="mat__ko">Sterling Silver</p>
-                    <p class="mat__text">은 92.5%에 구리를 더해 단단하게. 화이트·로즈 두 가지 컬러로 마감합니다.</p>
-                </div>
-                <div class="mat__item">
-                    <p class="mat__num">03</p>
-                    <p class="mat__name">Pearl</p>
-                    <p class="mat__ko">Freshwater Pearl</p>
-                    <p class="mat__text">하나씩 다른 모양의 천연 진주. 크기와 광택을 눈으로 골라 짝을 맞춥니다.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════════════════
-         ▣ 룩북 (LOOKBOOK)
-           · 큰 이미지 : assets/skinimg/eclat-look-01.jpg
-           · 작은 상품 이미지 : assets/skinimg/eclat-p02.jpg 등
-         ══════════════════════════════════════════════════════════════════════ -->
-    <section class="look" id="lookbook">
-        <div class="look__grid">
-            <figure class="look__media">
-                <img src="assets/skinimg/eclat-look-01.jpg" alt="크림 니트를 입고 골드 목걸이와 귀걸이를 착용한 모델" loading="lazy" />
-            </figure>
-
-            <div class="look__side">
-                <p class="label"><span>06</span> Lookbook</p>
-                <h2 class="look__title">하나를 고르면<br>둘을 겹치게 되는</h2>
-                <p class="look__text">
-                    이번 시즌 룩북은 서울의 한 아틀리에에서 촬영했습니다.
-                    두꺼운 니트 위에 얇은 체인 하나, 그 옆에 진주 하나.
-                </p>
-
-                <div class="look__items">
-                    <div class="look__item">
-                        <img src="assets/skinimg/eclat-p02.jpg" alt="진주 펜던트 목걸이" loading="lazy" />
-                        <div class="look__item-txt">
-                            <p class="look__item-k">Necklace</p>
-                            <p class="look__item-n"><a href="list.html?cate_no=25">도트 진주 목걸이</a></p>
-                            <p class="look__item-p">98,000원</p>
-                        </div>
-                    </div>
-                    <div class="look__item">
-                        <img src="assets/skinimg/eclat-p05.jpg" alt="진주 드롭 귀걸이" loading="lazy" />
-                        <div class="look__item-txt">
-                            <p class="look__item-k">Earrings</p>
-                            <p class="look__item-n"><a href="list.html?cate_no=26">드롭 진주 귀걸이</a></p>
-                            <p class="look__item-p">76,000원</p>
-                        </div>
-                    </div>
-                </div>
-
-                <a class="link-arrow" href="list.html">룩북 전체 상품</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════════════════
-         ▣ 아틀리에 (ABOUT)
-         ══════════════════════════════════════════════════════════════════════ -->
-    <section class="ate" id="atelier">
-        <div class="wrap ate__grid">
-            <div class="ate__body">
-                <p class="label"><span>07</span> Atelier</p>
-                <h2 class="ate__title">손으로 두드리고,<br>손으로 마감합니다</h2>
-                <p class="ate__text">
-                    ÉCLAT는 2019년 서울에서 시작한 작은 주얼리 공방입니다.
-                    주조한 그대로 보내지 않고, 한 점씩 줄을 세우고 광을 올립니다.
-                </p>
-                <p class="ate__text">
-                    그래서 같은 디자인도 미세하게 다릅니다. 그 차이가 오래 끼는 이유가 됩니다.
-                </p>
-                <p class="ate__sign">— Atelier ÉCLAT, Seoul</p>
-            </div>
-            <figure class="ate__media reveal">
-                <img src="assets/skinimg/eclat-atelier.jpg" alt="작업대에서 반지를 다듬는 금세공사의 손" loading="lazy" />
-            </figure>
-        </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════════════════
-         ▣ 기프트 밴드
-         ══════════════════════════════════════════════════════════════════════ -->
-    <section class="gift" id="gift">
-        <img src="assets/skinimg/eclat-gift.jpg" alt="린넨 위에 놓인 주얼리 파우치와 링 박스" loading="lazy" />
-        <div class="gift__card">
-            <p class="label"><span>08</span> Gift</p>
-            <h2 class="gift__title">포장은 기본,<br>각인은 무료입니다</h2>
-            <p class="gift__text">
-                모든 주문은 파우치와 박스에 담아 보냅니다.
-                이름·날짜 등 최대 8자까지 각인을 무료로 새겨 드립니다.
-            </p>
-            <div class="gift__actions">
-                <a class="btn btn--ink btn--sm" href="list.html">기프트 보기</a>
-                <a class="btn btn--line btn--sm" href="#">각인 안내</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════════════════
-         ▣ SHOP ALL — 카페24 상품 진열 모듈 (product_listmain_3)
-           · 탭의 cate_no 는 분류번호에 맞춰 수정하세요
-         ══════════════════════════════════════════════════════════════════════ -->
-    <section class="sec sec--cream shop" id="shop">
-        <div class="wrap">
-            <header class="sechead sechead--center">
-                <p class="label sechead__label"><span>09</span> Shop</p>
-                <h2 class="sechead__title">전체 아이템<span class="en">All Jewelry</span></h2>
-            </header>
-
-            <div class="tabs" role="tablist" aria-label="카테고리">
-                <a class="is-active" href="list.html">ALL</a>
-                <a href="list.html?cate_no=24">RINGS</a>
-                <a href="list.html?cate_no=25">NECKLACES</a>
-                <a href="list.html?cate_no=26">EARRINGS</a>
-                <a href="list.html?cate_no=27">BRACELETS</a>
-            </div>
-
-            <div module="product_listmain_3" class="ec-base-product">
-                <!--
-                    $count = 8
+                    $count = 4
                     $basket_result = /product/add_basket.html
                     $basket_option = /product/basket_option.html
                 -->
@@ -572,7 +364,7 @@
 <li id="anchorBoxId_">
                         <div class="thumbnail">
                             <div class="prdImg">
-                                <a href="list.html" name="anchorBoxName_100"><img src="assets/skinimg/eclat-p01.jpg" id="eListPrdImage100" alt="14K 골드 시그니처 밴드 링 두 개" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
+                                <a href="detail.html" name="anchorBoxName_100"><img src="assets/skinimg/eclat-p03.jpg" id="eListPrdImage100" alt="14K 골드 링 귀걸이 한 쌍" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
                                 <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
                             </div>
                             <div class="icon">
@@ -580,41 +372,7 @@
                             </div>
                         </div>
                         <div class="description">
-                            <strong class="name"><a href="list.html">시그니처 밴드 링</a></strong>
-                            <ul module="product_ListItem" class="spec">
-                                <li class=""><strong class="title">판매가</strong> 129,000원</li>
-                            </ul>
-                        </div>
-                    </li>
-<li id="anchorBoxId_">
-                        <div class="thumbnail">
-                            <div class="prdImg">
-                                <a href="list.html" name="anchorBoxName_101"><img src="assets/skinimg/eclat-p02.jpg" id="eListPrdImage101" alt="진주 펜던트 골드 목걸이" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
-                                <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
-                            </div>
-                            <div class="icon">
-                                <div class="promotion">  </div>
-                            </div>
-                        </div>
-                        <div class="description">
-                            <strong class="name"><a href="list.html">도트 진주 목걸이</a></strong>
-                            <ul module="product_ListItem" class="spec">
-                                <li class=""><strong class="title">판매가</strong> 98,000원</li>
-                            </ul>
-                        </div>
-                    </li>
-<li id="anchorBoxId_">
-                        <div class="thumbnail">
-                            <div class="prdImg">
-                                <a href="list.html" name="anchorBoxName_102"><img src="assets/skinimg/eclat-p03.jpg" id="eListPrdImage102" alt="14K 골드 링 귀걸이 한 쌍" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
-                                <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
-                            </div>
-                            <div class="icon">
-                                <div class="promotion">  </div>
-                            </div>
-                        </div>
-                        <div class="description">
-                            <strong class="name"><a href="list.html">클래식 링 귀걸이</a></strong>
+                            <strong class="name"><a href="detail.html">클래식 링 귀걸이</a></strong>
                             <ul module="product_ListItem" class="spec">
                                 <li class=""><strong class="title">판매가</strong> 89,000원</li>
                             </ul>
@@ -623,7 +381,7 @@
 <li id="anchorBoxId_">
                         <div class="thumbnail">
                             <div class="prdImg">
-                                <a href="list.html" name="anchorBoxName_103"><img src="assets/skinimg/eclat-p04.jpg" id="eListPrdImage103" alt="골드 체인 팔찌" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
+                                <a href="detail.html" name="anchorBoxName_101"><img src="assets/skinimg/eclat-p04.jpg" id="eListPrdImage101" alt="골드 체인 팔찌" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
                                 <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
                             </div>
                             <div class="icon">
@@ -631,7 +389,7 @@
                             </div>
                         </div>
                         <div class="description">
-                            <strong class="name"><a href="list.html">플랫 체인 팔찌</a></strong>
+                            <strong class="name"><a href="detail.html">플랫 체인 팔찌</a></strong>
                             <ul module="product_ListItem" class="spec">
                                 <li class=""><strong class="title">판매가</strong> 112,000원</li>
                             </ul>
@@ -640,7 +398,7 @@
 <li id="anchorBoxId_">
                         <div class="thumbnail">
                             <div class="prdImg">
-                                <a href="list.html" name="anchorBoxName_104"><img src="assets/skinimg/eclat-p05.jpg" id="eListPrdImage104" alt="진주 드롭 귀걸이 한 쌍" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
+                                <a href="detail.html" name="anchorBoxName_102"><img src="assets/skinimg/eclat-p05.jpg" id="eListPrdImage102" alt="진주 드롭 귀걸이 한 쌍" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
                                 <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
                             </div>
                             <div class="icon">
@@ -648,7 +406,7 @@
                             </div>
                         </div>
                         <div class="description">
-                            <strong class="name"><a href="list.html">드롭 진주 귀걸이</a></strong>
+                            <strong class="name"><a href="detail.html">드롭 진주 귀걸이</a></strong>
                             <ul module="product_ListItem" class="spec">
                                 <li class=""><strong class="title">판매가</strong> 76,000원</li>
                             </ul>
@@ -657,7 +415,7 @@
 <li id="anchorBoxId_">
                         <div class="thumbnail">
                             <div class="prdImg">
-                                <a href="list.html" name="anchorBoxName_105"><img src="assets/skinimg/eclat-p06.jpg" id="eListPrdImage105" alt="실버 코인 레이어드 목걸이" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
+                                <a href="detail.html" name="anchorBoxName_103"><img src="assets/skinimg/eclat-p06.jpg" id="eListPrdImage103" alt="실버 코인 레이어드 목걸이" /><span module="product_Imagestyle"><span class="prdIcon " style="background-image:url('');"></span></span></a>
                                 <span class="wish"><span class="wish__heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2 4.9 13a4.55 4.55 0 0 1 6.45-6.42L12 7.2l.65-.62A4.55 4.55 0 0 1 19.1 13Z"/></svg></span><!-- wish icon (live: cafe24) --></span>
                             </div>
                             <div class="icon">
@@ -665,7 +423,7 @@
                             </div>
                         </div>
                         <div class="description">
-                            <strong class="name"><a href="list.html">코인 레이어드 목걸이</a></strong>
+                            <strong class="name"><a href="detail.html">코인 레이어드 목걸이</a></strong>
                             <ul module="product_ListItem" class="spec">
                                 <li class=""><strong class="title">판매가</strong> 118,000원</li>
                             </ul>
@@ -673,102 +431,9 @@
                     </li>
 </ul>
             </div>
-        </div>
-    </section>
 
-    <!-- ══════════════════════════════════════════════════════════════════════
-         ▣ 고객 후기 (샘플 문구 — 실제 후기로 바꿔 주세요)
-         ══════════════════════════════════════════════════════════════════════ -->
-    <section class="quotes" id="reviews">
-        <div class="wrap">
-            <header class="sechead sechead--center">
-                <p class="label sechead__label"><span>10</span> Reviews</p>
-                <h2 class="sechead__title">착용 후기<span class="en">Words from Wearers</span></h2>
-            </header>
-
-            <div class="quotes__grid">
-                <article class="quote">
-                    <p class="quote__stars">★★★★★</p>
-                    <p class="quote__text">"샤워할 때도 안 빼고 끼고 있는데 색이 그대로예요. 얇아서 다른 반지랑 겹쳐도 안 부딪혀요."</p>
-                    <p class="quote__who">김*은 · 시그니처 밴드 링</p>
-                </article>
-                <article class="quote">
-                    <p class="quote__stars">★★★★★</p>
-                    <p class="quote__text">"진주 모양이 사진이랑 똑같이 왔어요. 포장이 너무 예뻐서 선물용으로 한 번 더 샀습니다."</p>
-                    <p class="quote__who">이*주 · 도트 진주 목걸이</p>
-                </article>
-                <article class="quote">
-                    <p class="quote__stars">★★★★☆</p>
-                    <p class="quote__text">"각인까지 무료라서 결혼기념일 선물로 딱이었어요. 배송도 이틀이면 왔습니다."</p>
-                    <p class="quote__who">박*현 · 플랫 체인 팔찌</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════════════════
-         ▣ 자주 묻는 질문 (details/summary 아코디언 — 그대로 수정 가능)
-         ══════════════════════════════════════════════════════════════════════ -->
-    <section class="faq" id="faq">
-        <div class="wrap faq__inner">
-            <header class="sechead sechead--center">
-                <p class="label sechead__label"><span>11</span> Q&amp;A</p>
-                <h2 class="sechead__title">자주 묻는 질문</h2>
-            </header>
-
-            <details open>
-                <summary>14K 골드와 도금 제품은 무엇이 다른가요?</summary>
-                <p class="faq__a">14K는 금 함량 58.5%의 통금으로, 표면 도금과 달리 벗겨지거나 변색되지 않습니다. 본 스킨의 상품은 모두 14K · 925 실버 · 천연 진주로 구성되어 있습니다.</p>
-            </details>
-            <details>
-                <summary>반지 사이즈는 어떻게 선택하나요?</summary>
-                <p class="faq__a">5호부터 17호까지 준비되어 있습니다. 손가락 둘레를 실로 한 바퀴 감아 mm로 재신 뒤, 상품 상세의 사이즈표와 비교해 주세요. 교환은 1회 무료입니다.</p>
-            </details>
-            <details>
-                <summary>각인은 정말 무료인가요?</summary>
-                <p class="faq__a">네. 주문서 작성 시 요청사항에 각인 문구(최대 8자)를 적어 주시면 무료로 새겨 드립니다. 각인 상품은 교환·반품이 제한됩니다.</p>
-            </details>
-            <details>
-                <summary>배송과 교환·반품 규정</summary>
-                <p class="faq__a">평일 오후 2시 이전 결제 건은 당일 발송되며, 5만원 이상 구매 시 무료배송입니다. 수령 후 30일 이내 교환·반품이 가능합니다(각인 상품 제외).</p>
-            </details>
-        </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════════════════
-         ▣ 인스타그램 (이미지 5장 — SkinImg 폴더 파일명만 바꿔도 됩니다)
-         ══════════════════════════════════════════════════════════════════════ -->
-    <section class="insta" id="instagram">
-        <div class="wrap">
-            <div class="insta__head">
-                <p class="label"><span>12</span> @eclat.atelier</p>
-                <a class="link-underline" href="#">팔로우</a>
-            </div>
-            <div class="insta__grid">
-                <a href="#" aria-label="인스타그램 게시물"><img src="assets/skinimg/eclat-col-rings.jpg" alt="" loading="lazy" /></a>
-                <a href="#" aria-label="인스타그램 게시물"><img src="assets/skinimg/eclat-p04.jpg" alt="" loading="lazy" /></a>
-                <a href="#" aria-label="인스타그램 게시물"><img src="assets/skinimg/eclat-look-01.jpg" alt="" loading="lazy" /></a>
-                <a href="#" aria-label="인스타그램 게시물"><img src="assets/skinimg/eclat-p06.jpg" alt="" loading="lazy" /></a>
-                <a href="#" aria-label="인스타그램 게시물"><img src="assets/skinimg/eclat-atelier.jpg" alt="" loading="lazy" /></a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════════════════════════════════
-         ▣ 회원가입 안내
-         ══════════════════════════════════════════════════════════════════════ -->
-    <section class="letter">
-        <div class="wrap">
-            <div class="letter__box">
-                <div>
-                    <p class="label"><span>13</span> ÉCLAT Letter</p>
-                    <h2 class="letter__title">새 시즌과 <span class="gold">재입고</span> 소식을<br>가장 먼저 받아보세요</h2>
-                    <p class="letter__msg">회원가입 시 신규 10% 쿠폰과 무료 각인 쿠폰을 드립니다.</p>
-                </div>
-                <div class="letter__actions">
-                    <a class="btn btn--ink" href="#">회원가입</a>
-                    <a class="btn btn--line" href="#">로그인</a>
-                </div>
+            <div class="sec__foot">
+                <a class="btn btn--line" href="list.html">SHOP ALL ITEMS</a>
             </div>
         </div>
     </section>
@@ -814,9 +479,10 @@
             <div class="ft__col">
                 <h3>Menu</h3>
                 <ul>
-                    <li><a href="#">브랜드 소개</a></li>
+                    <li><a href="company.html">브랜드 소개</a></li>
                     <li><a href="list.html">전체 상품</a></li>
-                    <li><a href="index.html#lookbook">룩북</a></li>
+                    <li><a href="lookbook.html">룩북</a></li>
+                    <li><a href="basket.html">장바구니</a></li>
                     <li><a href="#">저널</a></li>
                     <li><a href="#">이용안내</a></li>
                     <li><a href="#">이용약관</a></li>
@@ -850,10 +516,10 @@
             <ul style="display:flex;gap:30px;align-items:center;flex-wrap:wrap"><li><a href="list.html">RINGS</a></li><li><a href="list.html">NECKLACES</a></li><li><a href="list.html">EARRINGS</a></li><li><a href="list.html">BRACELETS</a></li><li><a href="list.html">GIFT</a></li></ul>
             <a href="list.html">SHOP ALL</a>
             <a href="index.html#collections">COLLECTIONS</a>
-            <a href="index.html#lookbook">LOOKBOOK</a>
-            <a href="index.html#atelier">ATELIER</a>
+            <a href="lookbook.html">LOOKBOOK</a>
+            <a href="company.html">ATELIER</a>
             <a href="#">JOURNAL</a>
-            <a href="#">CART</a>
+            <a href="basket.html">CART</a>
             <a href="#">MY PAGE</a>
         </nav>
         <div class="menu__foot">
@@ -873,7 +539,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
             </button>
         </div>
-        <form class="search__form" action="list.html" method="get">
+        <form class="search__form" action="#" method="get">
             <label class="sr-only" for="search-input">검색어</label>
             <input id="search-input" type="search" name="keyword" placeholder="찾으시는 주얼리를 입력하세요" autocomplete="off" />
             <button type="submit" aria-label="검색 실행">
