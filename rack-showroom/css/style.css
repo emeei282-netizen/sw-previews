@@ -408,9 +408,10 @@ a{color:inherit;text-decoration:none}
   position:fixed;left:50%;bottom:28px;z-index:95;transform:translate(-50%,20px);opacity:0;pointer-events:none;
   padding:12px 20px;background:rgba(14,13,12,.94);border:1px solid var(--line);
   font-size:11px;letter-spacing:.14em;transition:opacity .4s,transform .5s var(--ease);
-  backdrop-filter:blur(8px);white-space:nowrap;
+  backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100vw - 32px);
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.drawer.open ~ .toast{bottom:112px}
 
 /* reveal */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease2),transform 1.1s var(--ease)}
@@ -456,6 +457,7 @@ a{color:inherit;text-decoration:none}
   .p-scroll{margin-top:10px;padding:9px 0;font-size:10px}
   .p-back{margin-top:10px;font-size:10px}
   .stage.focus .stage-foot{opacity:0}
+  .toast{white-space:normal;text-align:center;line-height:1.6;padding:11px 16px}
 
   .d-cols{grid-template-columns:1fr;gap:26px}
   .d-main-in{aspect-ratio:4/4.6}
