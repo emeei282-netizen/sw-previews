@@ -120,7 +120,7 @@ ul,ol{list-style:none}
 .hero.is-focus .room.on img{transform:scale(1.42);transform-origin:var(--fx) var(--fy)}
 
 .hero__dim{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .8s var(--ease2);
-  background:radial-gradient(46% 52% at var(--fx) var(--fy),rgba(20,18,15,0) 0%,rgba(20,18,15,.10) 46%,rgba(20,18,15,.58) 100%)}
+  background:radial-gradient(46% 52% at var(--fx) var(--fy),rgba(20,18,15,0) 0%,rgba(20,18,15,.08) 46%,rgba(20,18,15,.47) 100%)}
 .hero.is-focus .hero__dim{opacity:1;pointer-events:auto;cursor:zoom-out}
 /* 위아래 그라데이션 : 글자가 사진 위에서도 읽히도록 */
 .hero__veil{position:absolute;inset:0;z-index:2;pointer-events:none;
