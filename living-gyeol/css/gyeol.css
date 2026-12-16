@@ -148,8 +148,7 @@ ul,ol{list-style:none}
 }
 .spot__tip em{font-style:normal;opacity:.6;margin-left:6px;font-size:10px}
 .spot:hover .spot__tip,.spot:focus-visible .spot__tip{opacity:1;transform:translate(-50%,0)}
-.hero.is-focus .spot{opacity:.28}
-.hero.is-focus .spot.is-on{opacity:0}
+.hero.is-focus .spot{opacity:0;pointer-events:none}
 
 /* 히어로 글 */
 /* 현재 방 이름 (사진 위 왼쪽 위) */
