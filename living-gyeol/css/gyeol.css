@@ -125,8 +125,15 @@ ul,ol{list-style:none}
 /* 위아래 그라데이션 : 글자가 사진 위에서도 읽히도록 */
 .hero__veil{position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(180deg,rgba(237,231,219,.78) 0%,rgba(237,231,219,0) 24%,rgba(237,231,219,0) 46%,rgba(237,231,219,.92) 100%)}
-.spots{position:absolute;inset:0;z-index:4}
+.spots{position:absolute;inset:0;z-index:4;transform-origin:var(--fx) var(--fy);
+  transition:transform 1.25s var(--ease)}
 .spots[hidden]{display:none}
+/* 확대할 때 점도 사진과 같이 움직여 오브제 위에 그대로 붙어 있게 합니다 */
+.hero.is-focus .spots{transform:scale(1.42)}
+.hero.is-focus .spot{transform:scale(.705)}
+.hero.is-focus .spot:hover,.hero.is-focus .spot:focus-visible{transform:scale(.78)}
+.hero.is-focus .spot__tip{font-size:15.5px;padding:8px 13px}
+.hero.is-focus .spot__tip em{font-size:14px}
 
 /* 오브제 핫스팟 */
 .spot{
@@ -148,7 +155,8 @@ ul,ol{list-style:none}
 }
 .spot__tip em{font-style:normal;opacity:.6;margin-left:6px;font-size:10px}
 .spot:hover .spot__tip,.spot:focus-visible .spot__tip{opacity:1;transform:translate(-50%,0)}
-.hero.is-focus .spot{opacity:0;pointer-events:none}
+.hero.is-focus .spot{opacity:.92}
+.hero.is-focus .spot.is-on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
 
 /* 히어로 글 */
 /* 현재 방 이름 (사진 위 왼쪽 위) */
