@@ -193,6 +193,11 @@
   }
 
   function clearFocus() {
+    if (state.active) {
+      const t = Math.min(1, progress / 0.55);
+      const drift = isMobile() ? maxOffset() * 0.78 * t : 0;
+      state.userX = clampX(state.rowX) - drift;
+    }
     state.active = null;
     stage.classList.remove('focus');
     panel.setAttribute('aria-hidden', 'true');
