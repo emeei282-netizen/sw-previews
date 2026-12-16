@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <!-- PG크로스브라우징필수내용 -->
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <!-- // PG크로스브라우징필수내용 -->
+
+    <title>온화 ONHWA — 쇼룸</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 제목용 명조체 (바꾸려면 아래 font-family 와 onhwa.css 의 --serif 를 함께 고치세요) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <!-- 온화 스킨 스타일 — 색을 바꾸려면 /onhwa.css 맨 위 :root 세 줄만 고치세요 -->
+    <link rel="stylesheet" href="css/onhwa.css">
+
+    
+    
+    
+    <script src="js/onhwa.js"></script>
+</head>
+<body id="main">
+<div id="skipNavigation">
+    <p><a href="#contents">본문 바로가기</a></p>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ══════════ 상단 메뉴 ══════════ -->
+<header class="hdr" id="hdr">
+    <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" data-open="menu">
+        <span></span><span></span>
+    </button>
+
+    <a class="brand" href="index.html" aria-label="온화 홈">
+        <span class="brand-en">ONHWA</span>
+        <span class="brand-ko">온화</span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+        <a href="index.html#stage">쇼룸</a>
+        <a href="index.html#detail">제형</a>
+        <a href="index.html#ritual">리추얼</a>
+        <a href="index.html#collection">스토어</a>
+        <a href="company.html">브랜드</a>
+    </nav>
+
+    <div class="hdr-right">
+        <div class="util">
+            <div module="Layout_statelogoff">
+                <a href="#none" data-member="login.html">로그인</a>
+                <a href="#none" data-member="join.html">회원가입</a>
+                <a href="#none" data-myshop="order/list.html">주문조회</a>
+            </div>
+            </div>
+
+        <button class="cart-btn" type="button" aria-label="검색" data-open="search">
+            <span>SEARCH</span>
+        </button>
+
+        <div module="Layout_orderBasketcount">
+            <a class="cart-btn" href="basket.html" aria-label="장바구니">
+                <span>BAG</span>
+                <span class="cart-n">0</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- ══════════ 본문 ══════════ -->
+<div id="wrap">
+    <div id="container">
+        <div id="contents">
+            <!-- ══════════════════════════════════════════════════════════════════════════
+     ▣ 메인 — 온화 쇼룸 (선반)
+       · 선반에 세운 병 6개 : 아래 <li class="item"> 의 data- 속성으로 관리합니다.
+         data-pno   = 실제 상품번호 (장바구니·상세로 연결)
+         data-name  = 상품명 / data-en = 영문명 / data-vol = 용량
+         data-price = 판매가(숫자만) / data-sizes = 용량 선택지(쉼표)
+         data-out   = 품절된 선택지
+         data-form  = 제형 / data-keying = 주요 성분 / data-how = 바르는 법
+         data-img   = 선반에 세울 병 사진 (/SkinImg/…)
+         data-zoom  = 아래 '제형 확대' 사진
+       · 맨 아래 스토어 그리드는 카페24 상품 진열 모듈(product_listmain_1)입니다.
+         진열 상품은 관리자 > 상품 > 진열관리 에서 바꿉니다.
+     ══════════════════════════════════════════════════════════════════════════ -->
+<main>
+
+  <!-- ─────────────── 01. 쇼룸 (선반) ─────────────── -->
+  <section class="stage" id="stage">
+    <div class="stage-wall"><img src="SkinImg/on-wall.webp" alt="" aria-hidden="true" fetchpriority="high" data-edit-img="wall"></div>
+    <div class="stage-veil" aria-hidden="true"></div>
+
+    <div class="ledge" aria-hidden="true">
+      <div class="ledge__top"></div>
+      <div class="ledge__face"></div>
+    </div>
+
+    <ul class="shelf-row" id="shelfRow">
+      <li class="item" data-id="1" data-pno="11" style="--k:1"
+          data-no="01" data-name="클라우디 토너" data-en="CLOUDY TONER" data-vol="200ml"
+          data-price="28000" data-sizes="200ml,200ml × 2" data-out=""
+          data-form="워터리 · 흐르는 제형"
+          data-keying="쌀 발효수 72% · 판테놀"
+          data-how="세안 후 마르기 전에, 손바닥으로 두 번 눌러 바릅니다"
+          data-note="흔들면 우유처럼 흐려집니다"
+          data-img="SkinImg/on-p2.webp" data-zoom="SkinImg/on-texture.webp"
+          data-desc="쌀뜨물처럼 얇게 흐르는 토너. 두 번 눌러 바르면 다음 단계가 필요 없을 만큼만 남습니다. 흔들면 우유처럼 흐려지고, 가라앉으면 다시 맑아집니다.">
+        <button class="item-btn" type="button" aria-label="클라우디 토너 보기">
+          <img src="SkinImg/on-p2.webp" alt="클라우디 토너" width="235" height="762">
+          <span class="item-tag"><em>01</em>토너</span>
+        </button>
+      </li>
+
+      <li class="item" data-id="2" data-pno="12" style="--k:.66"
+          data-no="02" data-name="클렌징 밤" data-en="CLEANSING BALM" data-vol="100ml"
+          data-price="32000" data-sizes="100ml,100ml × 2" data-out=""
+          data-form="밤 · 손에서 녹는 제형"
+          data-keying="동백 오일 · 올리브 유도체"
+          data-how="마른 손에 덜어 얼굴을 마사지한 뒤 미온수로 헹굽니다"
+          data-note="스패출러 1개가 함께 옵니다"
+          data-img="SkinImg/on-p1.webp" data-zoom="SkinImg/on-texture.webp"
+          data-desc="손의 온도로 녹아 기름을 먼저 데려갑니다. 화장과 자외선 차단제는 물이 아니라 기름에 풀리기 때문입니다. 헹군 뒤 당김이 남지 않도록 유화를 넉넉히 잡았습니다.">
+        <button class="item-btn" type="button" aria-label="클렌징 밤 보기">
+          <img src="SkinImg/on-p1.webp" alt="클렌징 밤" width="468" height="501">
+          <span class="item-tag"><em>02</em>클렌징 밤</span>
+        </button>
+      </li>
+
+      <li class="item" data-id="3" data-pno="13" style="--k:1"
+          data-no="03" data-name="세라마이드 세럼" data-en="CERAMIDE SERUM" data-vol="30ml"
+          data-price="38000" data-sizes="30ml,30ml × 2" data-out=""
+          data-form="에센스 · 미끄러지는 제형"
+          data-keying="세라마이드 NP 3% · 스쿠알란"
+          data-how="토너 다음 단계에서 두 방울, 얼굴 안쪽부터 바깥으로"
+          data-note="노란빛은 원료 색입니다"
+          data-img="SkinImg/on-p3.webp" data-zoom="SkinImg/on-texture.webp"
+          data-desc="각질 사이를 메우는 지질을 3%로 맞췄습니다. 미끄러지듯 퍼지고 남는 것은 얇은 막 하나. 노란빛은 원료 색이고 시간이 지나면 조금 짙어집니다.">
+        <button class="item-btn" type="button" aria-label="세라마이드 세럼 보기">
+          <img src="SkinImg/on-p3.webp" alt="세라마이드 세럼" width="279" height="766">
+          <span class="item-tag"><em>03</em>세럼</span>
+        </button>
+      </li>
+
+      <li class="item" data-id="4" data-pno="14" style="--k:.98"
+          data-no="04" data-name="선 세럼" data-en="SUN SERUM SPF50+" data-vol="50ml"
+          data-price="26000" data-sizes="50ml,50ml × 2" data-out=""
+          data-form="로션 · 남지 않는 제형"
+          data-keying="징크옥사이드 · 병풀추출물"
+          data-how="아침 마지막 단계에서 두 번에 나눠 얇게 폅니다"
+          data-note="흰 빛이 남지 않습니다"
+          data-img="SkinImg/on-p6.webp" data-zoom="SkinImg/on-texture.webp"
+          data-desc="흰 빛이 남지 않는 자외선 차단제. 두 번에 나눠 바르면 한 번에 두껍게 바른 것과 같은 차단이 됩니다. 손등과 목에는 남은 것을 그대로 펴 바르세요.">
+        <button class="item-btn" type="button" aria-label="선 세럼 보기">
+          <img src="SkinImg/on-p6.webp" alt="선 세럼" width="261" height="771">
+          <span class="item-tag"><em>04</em>선 세럼</span>
+        </button>
+      </li>
+
+      <li class="item" data-id="5" data-pno="15" style="--k:.64"
+          data-no="05" data-name="배리어 크림" data-en="BARRIER CREAM" data-vol="50ml"
+          data-price="42000" data-sizes="50ml,50ml × 2" data-out=""
+          data-form="크림 · 되직한 제형"
+          data-keying="판테놀 5% · 시어버터"
+          data-how="손바닥에 데운 뒤 얼굴 전체를 덮듯이 바릅니다"
+          data-note="뚜껑은 돌려서 열고, 끝까지 닫아 주세요"
+          data-img="SkinImg/on-p4.webp" data-zoom="SkinImg/on-texture.webp"
+          data-desc="되직해서 손에 덜어야 하는 크림. 손바닥에 데운 뒤 얼굴 전체를 덮듯이 바릅니다. 판테놀 5%가 붉어진 자리의 열을 내리는 데 쓰입니다.">
+        <button class="item-btn" type="button" aria-label="배리어 크림 보기">
+          <img src="SkinImg/on-p4.webp" alt="배리어 크림" width="469" height="470">
+          <span class="item-tag"><em>05</em>크림</span>
+        </button>
+      </li>
+
+      <li class="item" data-id="6" data-pno="16" style="--k:.8"
+          data-no="06" data-name="카멜리아 페이스 오일" data-en="CAMELLIA FACE OIL" data-vol="30ml"
+          data-price="36000" data-sizes="30ml,30ml × 2" data-out=""
+          data-form="오일 · 느리게 흡수"
+          data-keying="동백씨 오일 100%"
+          data-how="크림에 한 방울 섞거나, 마지막 단계에 눌러 바릅니다"
+          data-note="건조한 날에만 쓰셔도 됩니다"
+          data-img="SkinImg/on-p5.webp" data-zoom="SkinImg/on-texture.webp"
+          data-desc="동백에서 짜낸 기름 하나. 흡수가 느린 대신 밤새 남아 아침의 결을 정리합니다. 건조한 날은 크림에 한 방울 섞어도 됩니다.">
+        <button class="item-btn" type="button" aria-label="카멜리아 페이스 오일 보기">
+          <img src="SkinImg/on-p5.webp" alt="카멜리아 페이스 오일" width="213" height="635">
+          <span class="item-tag"><em>06</em>오일</span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="stage-copy">
+      <p class="eyebrow" data-edit-t="stage-eyebrow">SHOWROOM — WINTER 2026</p>
+      <h1><span data-edit-t="stage-h1a">선반 위의 여섯 병,</span><br><em data-edit-t="stage-h1b">매일의 두 겹</em></h1>
+      <p class="stage-sub" data-edit-t="stage-sub">병을 눌러 들어 올리면 제형과 성분이 함께 펼쳐집니다. 오늘 피부에 필요한 한 병을 골라 보세요.</p>
+    </div>
+
+    <div class="stage-meta">
+      <b>Collection 01 — 06</b>
+      <span>겨울 컬렉션 · 쇼룸 한정</span><br>
+      <span>2026. 12. 17 — 2027. 02. 28</span>
+    </div>
+
+    <p class="stage-hint"><span class="dot" aria-hidden="true"></span>병을 눌러 보세요</p>
+
+    <div class="stage-foot" aria-hidden="true">
+      <span>6 bottles</span>
+      <span class="foot-line"></span>
+      <span>scroll ↓</span>
+    </div>
+
+    <aside class="panel" id="panel" aria-live="polite" aria-hidden="true">
+      <div class="panel-in">
+        <p class="p-no"><span id="pNo">01</span><i>/</i><span>06</span></p>
+        <h2 class="p-name"><a id="pName" href="list.html">클라우디 토너</a></h2>
+        <p class="p-en" id="pEn">CLOUDY TONER</p>
+        <p class="p-price"><span id="pPrice">28,000</span><i>원</i></p>
+        <p class="p-vol" id="pVol">200ml</p>
+        <p class="p-note" id="pNote">흔들면 우유처럼 흐려집니다</p>
+
+        <div class="p-sizes" id="pSizes" role="group" aria-label="용량 선택"></div>
+
+        <form id="pForm" action="#none" method="post">
+          <input type="hidden" name="product_no" id="pProductNo" value="11" />
+          <input type="hidden" name="quantity" value="1" />
+          <button class="p-add" id="pAdd" type="submit">장바구니 담기</button>
+        </form>
+
+        <button class="p-scroll" id="pScroll" type="button">
+          <span>스크롤해서 제형 보기</span>
+          <svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M1.5 9.5 6 14l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+        </button>
+
+        <button class="p-back" id="pBack" type="button">← 쇼룸으로 돌아가기</button>
+      </div>
+    </aside>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee">
+      <span>ONHWA &nbsp;·&nbsp; TEMPERATURE OF SKIN &nbsp;·&nbsp; MADE IN KOREA &nbsp;·&nbsp; 매일의 두 겹 &nbsp;·&nbsp;</span>
+      <span>ONHWA &nbsp;·&nbsp; TEMPERATURE OF SKIN &nbsp;·&nbsp; MADE IN KOREA &nbsp;·&nbsp; 매일의 두 겹 &nbsp;·&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ─────────────── 02. 제형과 성분 ─────────────── -->
+  <section class="detail" id="detail">
+    <div class="d-inner">
+      <header class="d-head reveal">
+        <div>
+          <p class="eyebrow">SELECTED&nbsp;&nbsp;<span id="dNo">01</span></p>
+          <h2 id="dName" data-edit-t="d-name">클라우디 토너</h2>
+        </div>
+        <p class="d-head__note" data-edit-t="d-note">제형 사진은 실물과 가장 비슷하게 보이는 각도로 찍었습니다.<br>선반에서 고른 병의 사진이 여기에 이어집니다.</p>
+      </header>
+
+      <div class="d-cols">
+        <figure class="d-main reveal" data-par="0.05">
+          <div class="d-main-in"><img id="dImg" src="SkinImg/on-texture.webp" alt="제형" data-edit-img="d-main"></div>
+          <figcaption><span id="dEn">CLOUDY TONER</span><span class="cap-no" id="dNo2">01</span></figcaption>
+        </figure>
+
+        <div class="d-side">
+          <p class="d-desc reveal" id="dDesc" data-edit-t="d-desc">쌀뜨물처럼 얇게 흐르는 토너. 두 번 눌러 바르면 다음 단계가 필요 없을 만큼만 남습니다. 흔들면 우유처럼 흐려지고, 가라앉으면 다시 맑아집니다.</p>
+
+          <dl class="spec reveal">
+            <div><dt>제형</dt><dd id="dForm">워터리 · 흐르는 제형</dd></div>
+            <div><dt>용량</dt><dd id="dVol">200ml</dd></div>
+            <div><dt>주요 성분</dt><dd id="dKey">쌀 발효수 72% · 판테놀</dd></div>
+            <div><dt>바르는 법</dt><dd id="dHow">세안 후 마르기 전에, 손바닥으로 두 번 눌러 바릅니다</dd></div>
+            <div><dt>보관</dt><dd>직사광선을 피해 서늘한 곳 · 개봉 후 12개월</dd></div>
+          </dl>
+
+          <div class="d-thumbs">
+            <figure class="thumb reveal" data-par="-0.04">
+              <div class="thumb-in"><img id="dZoom" src="SkinImg/on-texture.webp" alt="제형 확대"></div>
+              <figcaption>제형<span>확대</span></figcaption>
+            </figure>
+            <figure class="thumb reveal" data-par="0.03">
+              <div class="thumb-in"><img src="SkinImg/on-look.webp" alt="겨울 컬렉션" data-edit-img="look"></div>
+              <figcaption>겨울 컬렉션<span>쇼룸</span></figcaption>
+            </figure>
+          </div>
+
+          <a class="d-cta" href="#collection">스토어에서 보기 <span>↓</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── 03. 리추얼 ─────────────── -->
+  <section class="ritual" id="ritual">
+    <div class="r-inner">
+      <header class="r-head reveal">
+        <p class="eyebrow">RITUAL — 매일의 세 단계</p>
+        <h2 data-edit-t="r-h2">씻고, 두 번 바르고, 덮습니다</h2>
+        <p data-edit-t="r-sub">여섯 병을 모두 쓰지 않아도 됩니다. 건조한 날은 세 단계를, 기름진 날은 두 단계만 씁니다. 순서가 바뀌어도 크게 달라지지 않습니다.</p>
+      </header>
+
+      <div class="r-grid">
+        <div class="r-step reveal">
+          <span class="n">01 / WASH</span>
+          <h3>기름으로 먼저 씻기</h3>
+          <p>클렌징 밤을 마른 손에 덜어 얼굴을 마사지합니다. 화장과 자외선 차단제는 물보다 기름에 잘 풀립니다. 미온수로 헹구면 우유빛으로 변하며 씻겨 나갑니다.</p>
+          <em>마른 손 · 미온수</em>
+        </div>
+        <div class="r-step reveal">
+          <span class="n">02 / LAYER</span>
+          <h3>마르기 전에 두 겹</h3>
+          <p>토너를 손바닥으로 눌러 넣고, 물기가 남아 있을 때 세럼을 얹습니다. 두 번에 나눠 바르면 한 번에 많이 바른 것보다 오래 남습니다.</p>
+          <em>손바닥으로 누르듯</em>
+        </div>
+        <div class="r-step reveal">
+          <span class="n">03 / COVER</span>
+          <h3>얇게 덮어 두기</h3>
+          <p>크림을 손에 데워 얼굴 전체를 덮습니다. 건조한 날에는 오일 한 방울을 섞습니다. 아침에는 이 단계 끝에 선 세럼을 더합니다.</p>
+          <em>밤에는 오일 한 방울</em>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── 04. 스토어 ─────────────── -->
+  <section class="collection" id="collection">
+    <div class="c-inner">
+      <header class="c-head reveal">
+        <div>
+          <p class="eyebrow">STORE</p>
+          <h2 data-edit-t="c-h2">모든 병</h2>
+        </div>
+        <!-- 분류 링크 : 관리자 > 상품 > 분류관리 에서 만든 분류 번호(cate_no)를 넣으세요 -->
+        <div class="filters" id="filters" role="group" aria-label="분류"><button class="f on" type="button" data-cat="all">전체 <i>9</i></button><button class="f" type="button" data-cat="클렌징">클렌징 <i>2</i></button><button class="f" type="button" data-cat="토너 · 세럼">토너 · 세럼 <i>2</i></button><button class="f" type="button" data-cat="크림">크림 <i>3</i></button><button class="f" type="button" data-cat="선케어">선케어 <i>2</i></button></div>
+      </header>
+
+      <div module="product_listmain_1" class="ec-base-product">
+        <!--
+            $count = 9
+            $basket_result = /product/add_basket.html
+            $basket_option = /product/basket_option.html
+        -->
+        <ul class="on-grid"><li class="card" data-cat="토너 · 세럼">
+              <a class="card-btn" href="detail.html">
+                <div class="card-fig">
+                  <img src="SkinImg/on-p2.webp" alt="클라우디 토너" loading="lazy" />
+                  <span class="card-add" aria-hidden="true">+</span>
+                </div>
+                <div class="card-meta">
+                  <span><span class="card-name">클라우디 토너</span><span class="card-cat">CLOUDY TONER</span></span>
+                  <span><span class="card-price">28,000원</span></span>
+                </div>
+              </a>
+            </li>
+<li class="card" data-cat="클렌징">
+              <a class="card-btn" href="detail.html">
+                <div class="card-fig">
+                  <img src="SkinImg/on-p1.webp" alt="클렌징 밤" loading="lazy" />
+                  <span class="card-add" aria-hidden="true">+</span>
+                </div>
+                <div class="card-meta">
+                  <span><span class="card-name">클렌징 밤</span><span class="card-cat">CLEANSING BALM</span></span>
+                  <span><span class="card-price">32,000원</span></span>
+                </div>
+              </a>
+            </li>
+<li class="card" data-cat="토너 · 세럼">
+              <a class="card-btn" href="detail.html">
+                <div class="card-fig">
+                  <img src="SkinImg/on-p3.webp" alt="세라마이드 세럼" loading="lazy" />
+                  <span class="card-add" aria-hidden="true">+</span>
+                </div>
+                <div class="card-meta">
+                  <span><span class="card-name">세라마이드 세럼</span><span class="card-cat">CERAMIDE SERUM</span></span>
+                  <span><span class="card-price">38,000원</span></span>
+                </div>
+              </a>
+            </li>
+<li class="card" data-cat="선케어">
+              <a class="card-btn" href="detail.html">
+                <div class="card-fig">
+                  <img src="SkinImg/on-p6.webp" alt="선 세럼" loading="lazy" />
+                  <span class="card-add" aria-hidden="true">+</span>
+                </div>
+                <div class="card-meta">
+                  <span><span class="card-name">선 세럼</span><span class="card-cat">SUN SERUM SPF50+</span></span>
+                  <span><span class="card-price">26,000원</span></span>
+                </div>
+              </a>
+            </li>
+<li class="card" data-cat="크림">
+              <a class="card-btn" href="detail.html">
+                <div class="card-fig">
+                  <img src="SkinImg/on-p4.webp" alt="배리어 크림" loading="lazy" />
+                  <span class="card-add" aria-hidden="true">+</span>
+                </div>
+                <div class="card-meta">
+                  <span><span class="card-name">배리어 크림</span><span class="card-cat">BARRIER CREAM</span></span>
+                  <span><span class="card-price">42,000원</span></span>
+                </div>
+              </a>
+            </li>
+<li class="card" data-cat="크림">
+              <a class="card-btn" href="detail.html">
+                <div class="card-fig">
+                  <img src="SkinImg/on-p5.webp" alt="카멜리아 페이스 오일" loading="lazy" />
+                  <span class="card-add" aria-hidden="true">+</span>
+                </div>
+                <div class="card-meta">
+                  <span><span class="card-name">카멜리아 페이스 오일</span><span class="card-cat">CAMELLIA FACE OIL</span></span>
+                  <span><span class="card-price">36,000원</span></span>
+                </div>
+              </a>
+            </li>
+<li class="card" data-cat="선케어">
+              <a class="card-btn" href="detail.html">
+                <div class="card-fig">
+                  <img src="SkinImg/on-p7.webp" alt="립 밤" loading="lazy" />
+                  <span class="card-add" aria-hidden="true">+</span>
+                </div>
+                <div class="card-meta">
+                  <span><span class="card-name">립 밤</span><span class="card-cat">LIP BALM SPF15</span></span>
+                  <span><span class="card-price">18,000원</span></span>
+                </div>
+              </a>
+            </li>
+<li class="card" data-cat="클렌징">
+              <a class="card-btn" href="detail.html">
+                <div class="card-fig">
+                  <img src="SkinImg/on-p8.webp" alt="클레이 마스크" loading="lazy" />
+                  <span class="card-add" aria-hidden="true">+</span>
+                </div>
+                <div class="card-meta">
+                  <span><span class="card-name">클레이 마스크</span><span class="card-cat">CLAY MASK</span></span>
+                  <span><span class="card-price">29,000원</span></span>
+                </div>
+              </a>
+            </li>
+<li class="card" data-cat="크림">
+              <a class="card-btn" href="detail.html">
+                <div class="card-fig">
+                  <img src="SkinImg/on-p9.webp" alt="핸드 크림" loading="lazy" />
+                  <span class="card-add" aria-hidden="true">+</span>
+                </div>
+                <div class="card-meta">
+                  <span><span class="card-name">핸드 크림</span><span class="card-cat">HAND CREAM</span></span>
+                  <span><span class="card-price">16,000원</span></span>
+                </div>
+              </a>
+            </li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ 하단 (문구는 아래 Showroom / Contact / Info) ══════════ -->
+<footer class="ftr">
+    <div module="Layout_footer">
+        <div class="ftr-in">
+            <p class="ftr-brand">ONHWA</p>
+            <div class="ftr-cols">
+                <div>
+                    <h4>Showroom</h4>
+                    <p data-edit-t="ftr-addr1">[06035] 서울 강남구 도산대로45길 18<br>샘플 아틀리에 1층<br>11:00 – 19:00 (예약제)</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p data-edit-t="ftr-contact">jkl3790@naver.com<br>010-7557-2830<br><a href="#none" data-board="index.html">1:1 문의</a> · <a href="#none" data-board="faq/list.html">자주 묻는 질문</a></p>
+                </div>
+                <div>
+                    <h4>Info</h4>
+                    <p><a href="#none" data-shopinfo="guide.html">배송 · 교환 · 반품</a><br><a href="company.html">브랜드 소개</a><br><a href="index.html#collection">전체 상품</a></p>
+                </div>
+            </div>
+            <p class="ftr-legal">
+                상호 온화 · 대표 최상욱 · 사업자등록번호 123-45-67890<br>
+                통신판매업신고 제2026-서울강남-0001호 · 개인정보보호책임자 최상욱<br>
+                [06035] 서울 강남구 도산대로45길 18 샘플 아틀리에 1층 · 010-7557-2830 · jkl3790@naver.com
+            </p>
+            <p class="ftr-note">© 2026 ONHWA — <span>SW STUDIO</span></p>
+        </div>
+    </div>
+</footer>
+
+<!-- ══════════ 모바일 메뉴 ══════════ -->
+<div class="layer layer--left" id="layer-menu" aria-hidden="true">
+    <div class="layer__dim" data-close></div>
+    <div class="layer__panel">
+        <div class="layer__head">
+            <span class="brand-en">ONHWA</span>
+            <button class="layer__close" type="button" aria-label="메뉴 닫기" data-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <nav class="menu__nav" aria-label="모바일 메뉴">
+            <div module="Layout_category" class="menu__cat">
+                <ul>
+                    <li><a href=""></a></li>
+                </ul>
+            </div>
+            <a href="index.html#stage">쇼룸</a>
+            <a href="index.html#detail">제형</a>
+            <a href="index.html#ritual">리추얼</a>
+            <a href="index.html#collection">스토어 전체</a>
+            <a href="company.html">브랜드 소개</a>
+            <a href="basket.html">장바구니</a>
+            <a href="#none" data-myshop="index.html">마이쇼핑</a>
+            <a href="#none" data-board="index.html">문의</a>
+        </nav>
+        <div class="menu__foot">
+            <div module="Layout_Info"><p>고객센터 010-7557-2830</p></div>
+            <p><a href="#none" data-shopinfo="guide.html">이용안내</a> · <a href="#none" data-member="agreement.html">이용약관</a> · <a href="#none" data-member="privacy.html">개인정보처리방침</a></p>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ 검색 ══════════ -->
+<div class="layer layer--search" id="layer-search" aria-hidden="true">
+    <div class="layer__dim" data-close></div>
+    <div class="layer__panel">
+        <form class="search__form" action="#none" method="get" role="search">
+            <input type="text" name="keyword" placeholder="SEARCH" aria-label="검색어" />
+            <button type="submit" class="layer__close" aria-label="검색 실행">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.4"/><path d="M15.5 15.5 21 21"/></svg>
+            </button>
+            <button type="button" class="layer__close" aria-label="검색 닫기" data-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </form>
+        <p class="search__hint">
+            <span>추천 검색어</span>
+            <a href="list.html">토너</a>
+            <a href="list.html">세럼</a>
+            <a href="list.html">크림</a>
+            <a href="list.html">선케어</a>
+        </p>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<iframe name="ifrmProcess" src="about:blank" style="display:none" title="처리 프레임"></iframe>
+</body>
+</html>

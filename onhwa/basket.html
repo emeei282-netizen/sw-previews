@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <!-- PG크로스브라우징필수내용 -->
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <!-- // PG크로스브라우징필수내용 -->
+
+    <title>온화 ONHWA — 쇼룸</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 제목용 명조체 (바꾸려면 아래 font-family 와 onhwa.css 의 --serif 를 함께 고치세요) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <!-- 온화 스킨 스타일 — 색을 바꾸려면 /onhwa.css 맨 위 :root 세 줄만 고치세요 -->
+    <link rel="stylesheet" href="css/onhwa.css">
+
+    
+    
+    
+    <script src="js/onhwa.js"></script>
+</head>
+<body id="main">
+<div id="skipNavigation">
+    <p><a href="#contents">본문 바로가기</a></p>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ══════════ 상단 메뉴 ══════════ -->
+<header class="hdr" id="hdr">
+    <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" data-open="menu">
+        <span></span><span></span>
+    </button>
+
+    <a class="brand" href="index.html" aria-label="온화 홈">
+        <span class="brand-en">ONHWA</span>
+        <span class="brand-ko">온화</span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+        <a href="index.html#stage">쇼룸</a>
+        <a href="index.html#detail">제형</a>
+        <a href="index.html#ritual">리추얼</a>
+        <a href="index.html#collection">스토어</a>
+        <a href="company.html">브랜드</a>
+    </nav>
+
+    <div class="hdr-right">
+        <div class="util">
+            <div module="Layout_statelogoff">
+                <a href="#none" data-member="login.html">로그인</a>
+                <a href="#none" data-member="join.html">회원가입</a>
+                <a href="#none" data-myshop="order/list.html">주문조회</a>
+            </div>
+            </div>
+
+        <button class="cart-btn" type="button" aria-label="검색" data-open="search">
+            <span>SEARCH</span>
+        </button>
+
+        <div module="Layout_orderBasketcount">
+            <a class="cart-btn" href="basket.html" aria-label="장바구니">
+                <span>BAG</span>
+                <span class="cart-n">0</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- ══════════ 본문 ══════════ -->
+<div id="wrap">
+    <div id="container">
+        <div id="contents">
+            <!-- ══════════════════════════════════════════════════════════════════════════
+     ▣ 장바구니 (/order/basket.html)
+       · 아래 li 한 줄이 카페24 Order_basketlist 모듈의 한 행입니다.
+     ══════════════════════════════════════════════════════════════════════════ -->
+<div class="bag">
+    <div class="wrap">
+
+        <header class="bag__head">
+            <p class="label"><span>Order</span> Basket</p>
+            <h1 class="bag__title">장바구니</h1>
+            <p class="bag__lead">담아 둔 병을 확인하고 수량을 조정할 수 있습니다.</p>
+        </header>
+
+        <div class="bag__layout" module="Order_basketpackage">
+
+            <div class="bag__main">
+                <div class="bag__toolbar">
+                    <label class="bag__check">
+                        <input type="checkbox" checked data-check-all />
+                        <span>전체 선택</span>
+                    </label>
+                    <div class="bag__toolbar-right">
+                        <span class="bag__count">담긴 상품 <b data-count>9</b> 종</span>
+                        <button type="button" class="bag__link">선택 삭제</button>
+                    </div>
+                </div>
+
+                <ul class="bag__list" module="Order_basketlist">
+                    <li class="bag__item">
+                        <label class="bag__check bag__check--item">
+                            <input type="checkbox" checked data-check />
+                            <span class="blind">상품 선택</span>
+                        </label>
+                        <a class="bag__thumb" href="detail.html">
+                            <img src="SkinImg/on-p2.webp" alt="클라우디 토너" />
+                        </a>
+                        <div class="bag__info">
+                            <p class="bag__k">Onhwa</p>
+                            <p class="bag__name"><a href="detail.html">클라우디 토너</a></p>
+                            <p class="bag__opt">200ml</p>
+                            <div class="bag__row">
+                                <div class="qty" data-qty>
+                                    <button type="button" class="qty__btn" data-qty-step="-1" aria-label="수량 줄이기">−</button>
+                                    <input type="text" name="quantity" value="1" inputmode="numeric" aria-label="수량" data-qty-input />
+                                    <button type="button" class="qty__btn" data-qty-step="1" aria-label="수량 늘리기">+</button>
+                                </div>
+                                <span class="bag__price" data-price="28,000원">28,000원</span>
+                                <button type="button" class="bag__del" data-del>삭제</button>
+                            </div>
+                        </div>
+                    </li><li class="bag__item">
+                        <label class="bag__check bag__check--item">
+                            <input type="checkbox" checked data-check />
+                            <span class="blind">상품 선택</span>
+                        </label>
+                        <a class="bag__thumb" href="detail.html">
+                            <img src="SkinImg/on-p2.webp" alt="클라우디 토너" />
+                        </a>
+                        <div class="bag__info">
+                            <p class="bag__k">Onhwa</p>
+                            <p class="bag__name"><a href="detail.html">클라우디 토너</a></p>
+                            <p class="bag__opt">200ml</p>
+                            <div class="bag__row">
+                                <div class="qty" data-qty>
+                                    <button type="button" class="qty__btn" data-qty-step="-1" aria-label="수량 줄이기">−</button>
+                                    <input type="text" name="quantity" value="1" inputmode="numeric" aria-label="수량" data-qty-input />
+                                    <button type="button" class="qty__btn" data-qty-step="1" aria-label="수량 늘리기">+</button>
+                                </div>
+                                <span class="bag__price" data-price="28,000원">28,000원</span>
+                                <button type="button" class="bag__del" data-del>삭제</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <aside class="bag__side">
+                <h2>Order summary</h2>
+                <div class="bag__sum">
+                    <div><span>상품 금액</span><span data-sum-price>—</span></div>
+                    <div><span>배송비</span><span>3만 원 이상 무료</span></div>
+                    <div><span>할인</span><span>0 원</span></div>
+                </div>
+                <div class="bag__total">
+                    <span>결제 예정 금액</span>
+                    <strong data-sum-total>—</strong>
+                </div>
+                <a class="btn btn--ink" href="#none">주문하기</a>
+                <p class="bag__note">실제 결제 금액은 주문서에서 쿠폰·적립금을 반영한 뒤 확정됩니다.</p>
+            </aside>
+
+        </div>
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ 하단 (문구는 아래 Showroom / Contact / Info) ══════════ -->
+<footer class="ftr">
+    <div module="Layout_footer">
+        <div class="ftr-in">
+            <p class="ftr-brand">ONHWA</p>
+            <div class="ftr-cols">
+                <div>
+                    <h4>Showroom</h4>
+                    <p data-edit-t="ftr-addr1">[06035] 서울 강남구 도산대로45길 18<br>샘플 아틀리에 1층<br>11:00 – 19:00 (예약제)</p>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <p data-edit-t="ftr-contact">jkl3790@naver.com<br>010-7557-2830<br><a href="#none" data-board="index.html">1:1 문의</a> · <a href="#none" data-board="faq/list.html">자주 묻는 질문</a></p>
+                </div>
+                <div>
+                    <h4>Info</h4>
+                    <p><a href="#none" data-shopinfo="guide.html">배송 · 교환 · 반품</a><br><a href="company.html">브랜드 소개</a><br><a href="index.html#collection">전체 상품</a></p>
+                </div>
+            </div>
+            <p class="ftr-legal">
+                상호 온화 · 대표 최상욱 · 사업자등록번호 123-45-67890<br>
+                통신판매업신고 제2026-서울강남-0001호 · 개인정보보호책임자 최상욱<br>
+                [06035] 서울 강남구 도산대로45길 18 샘플 아틀리에 1층 · 010-7557-2830 · jkl3790@naver.com
+            </p>
+            <p class="ftr-note">© 2026 ONHWA — <span>SW STUDIO</span></p>
+        </div>
+    </div>
+</footer>
+
+<!-- ══════════ 모바일 메뉴 ══════════ -->
+<div class="layer layer--left" id="layer-menu" aria-hidden="true">
+    <div class="layer__dim" data-close></div>
+    <div class="layer__panel">
+        <div class="layer__head">
+            <span class="brand-en">ONHWA</span>
+            <button class="layer__close" type="button" aria-label="메뉴 닫기" data-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <nav class="menu__nav" aria-label="모바일 메뉴">
+            <div module="Layout_category" class="menu__cat">
+                <ul>
+                    <li><a href=""></a></li>
+                </ul>
+            </div>
+            <a href="index.html#stage">쇼룸</a>
+            <a href="index.html#detail">제형</a>
+            <a href="index.html#ritual">리추얼</a>
+            <a href="index.html#collection">스토어 전체</a>
+            <a href="company.html">브랜드 소개</a>
+            <a href="basket.html">장바구니</a>
+            <a href="#none" data-myshop="index.html">마이쇼핑</a>
+            <a href="#none" data-board="index.html">문의</a>
+        </nav>
+        <div class="menu__foot">
+            <div module="Layout_Info"><p>고객센터 010-7557-2830</p></div>
+            <p><a href="#none" data-shopinfo="guide.html">이용안내</a> · <a href="#none" data-member="agreement.html">이용약관</a> · <a href="#none" data-member="privacy.html">개인정보처리방침</a></p>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════ 검색 ══════════ -->
+<div class="layer layer--search" id="layer-search" aria-hidden="true">
+    <div class="layer__dim" data-close></div>
+    <div class="layer__panel">
+        <form class="search__form" action="#none" method="get" role="search">
+            <input type="text" name="keyword" placeholder="SEARCH" aria-label="검색어" />
+            <button type="submit" class="layer__close" aria-label="검색 실행">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.4"/><path d="M15.5 15.5 21 21"/></svg>
+            </button>
+            <button type="button" class="layer__close" aria-label="검색 닫기" data-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </form>
+        <p class="search__hint">
+            <span>추천 검색어</span>
+            <a href="list.html">토너</a>
+            <a href="list.html">세럼</a>
+            <a href="list.html">크림</a>
+            <a href="list.html">선케어</a>
+        </p>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<iframe name="ifrmProcess" src="about:blank" style="display:none" title="처리 프레임"></iframe>
+</body>
+</html>
