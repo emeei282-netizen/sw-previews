@@ -147,8 +147,14 @@
       row.style.transform = 'translate3d(' + state.rowX.toFixed(1) + 'px,' + state.rowY.toFixed(1) + 'px,0)';
     }
 
+    /* 방금 열린 병이 그대로 두 번 눌린 경우(더블탭) : 켜졌다 꺼지는 깜빡임을 막습니다 */
+    var lastPick = { id: null, t: 0 };
+    var REPEAT_GUARD = 360;
+
     function selectItem(li) {
       state.active = Number(li.dataset.id);
+      lastPick.id = state.active;
+      lastPick.t = Date.now();
       stage.classList.add('focus');
       panel.setAttribute('aria-hidden', 'false');
       items.forEach(function (x) { x.classList.toggle('is-active', x === li); });
@@ -158,11 +164,11 @@
 
     /* 돌아가기 : 누른 병이 있던 자리에서 다시 시작 */
     function clearFocus() {
-      if (state.active) {
-        var t = Math.min(1, progress / 0.6);
-        var drift = isMobile() ? maxOffset() * 0.72 * t : 0;
-        state.userX = clampX(state.rowX) - drift;
-      }
+      if (!state.active) return;
+      lastPick.id = null;
+      var t = Math.min(1, progress / 0.6);
+      var drift = isMobile() ? maxOffset() * 0.72 * t : 0;
+      state.userX = clampX(state.rowX) - drift;
       state.active = null;
       stage.classList.remove('focus');
       panel.setAttribute('aria-hidden', 'true');
@@ -172,8 +178,11 @@
 
     items.forEach(function (li) {
       $('.item-btn', li).addEventListener('click', function () {
-        if (state.active === Number(li.dataset.id)) clearFocus();
-        else selectItem(li);
+        var id = Number(li.dataset.id);
+        if (state.active !== id) { selectItem(li); return; }
+        /* 이미 열린 병을 다시 누름 → 쇼룸으로 복귀. 단 열리자마자 눌린 두 번째 탭은 무시 */
+        if (lastPick.id === id && Date.now() - lastPick.t < REPEAT_GUARD) return;
+        clearFocus();
       });
     });
 
