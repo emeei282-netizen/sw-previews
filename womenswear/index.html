@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <!-- PG크로스브라우징필수내용 -->
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <!-- // PG크로스브라우징필수내용 -->
+
+    <title>모어드 MORED — 여성 데일리·미니멀 의류</title>
+
+    <link rel="preload" href="img/mo-pretendard-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="img/mo-pretendard-600.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- 카페24 기본 스타일 (지우지 마세요) -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <!-- 모어드 MORED 스킨 스타일 — 색상 변경은 /css/mored.css 상단 :root 참고 -->
+    <link rel="stylesheet" href="css/mored.css">
+
+    
+    
+    
+    <script>window.MORED_PREVIEW = true; window.MORED_IMG_BASE = "img/";</script>
+    <script src="js/mored-data.js"></script>
+    <script src="js/mored.js"></script>
+</head>
+<body id="main" class="p-home">
+
+<div id="skipNavigation"><p><a href="#contents">본문 바로가기</a></p></div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     상단 안내 띠 — 문구는 아래 <b> 와 텍스트를 고치면 됩니다.
+     ══════════════════════════════════════════════════════════════════════════ -->
+<div class="announce">
+    <span><b>2026 겨울 신상 8종 공개</b><i></i>5만원 이상 무료배송<i></i><span class="only-desk">평일 오후 2시 이전 당일 출고</span></span>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     헤더
+       · 로고 글자 : .hdr__brand 안의 <b>모어드</b> / <i>MORED</i>
+       · 메뉴 이름·주소 : .hdr__nav 의 <a> (4개)
+     ══════════════════════════════════════════════════════════════════════════ -->
+<header class="hdr" id="hdr">
+    <div class="hdr__in">
+        <div class="hdr__left">
+            <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" data-open="menu">
+                <span></span><span></span>
+            </button>
+            <nav class="hdr__nav" aria-label="주요 메뉴">
+                <a href="list.html?filter=new" data-nav="new">NEW</a>
+                <a href="list.html" data-nav="shop">SHOP</a>
+                <a href="lookbook.html" data-nav="lookbook">LOOKBOOK</a>
+                <a href="company.html" data-nav="brand">BRAND</a>
+            </nav>
+        </div>
+
+        <a class="hdr__brand" href="index.html" aria-label="모어드 MORED 홈">
+            <b data-edit="brand-ko">모어드</b>
+            <i data-edit="brand-en">MORED</i>
+        </a>
+
+        <div class="hdr__right">
+            <div class="hdr__util" module="Layout_statelogoff">
+                <a href="/member/login.html">로그인</a>
+                <a href="/member/join.html">회원가입</a>
+                <a href="/myshop/order/list.html">주문조회</a>
+            </div>
+            <button class="icobtn" type="button" aria-label="검색" data-open="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.2"/><path d="M15.4 15.4 21 21"/></svg>
+            </button>
+
+            <div module="Layout_orderBasketcount">
+                <a class="icobtn" href="basket.html" data-open-bag aria-label="장바구니">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg>
+                    <span class="cart-n" data-count="0">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ══════════════ 본문 ══════════════ -->
+<div id="wrap">
+    <div id="container">
+        <div id="contents">
+            <!-- ══════════════════════════════════════════════════════════════════════════
+     ▣ 메인 — 모어드 MORED (여성 데일리 · 미니멀 의류)
+       구매자 수정 안내
+       · 첫 화면 큰 사진 : section.hero 의 <img src="img/mo-hero-main.webp">
+         같은 파일명으로 덮으면 그대로 반영됩니다. (1080×1350, 4:5)
+       · 첫 화면 문구 : data-edit="hero-..." 가 붙은 요소를 직접 고치거나
+         카페24 관리자 > 디자인 편집에서 수정합니다.
+       · 이번 주 신상 : data-grid="new" 카드 목록은 예시 상품입니다.
+         링크의 product_no 와 사진·이름·가격만 바꾸면 실제 상품으로 연결됩니다.
+       · 오늘의 룩(스티키) : /js/mored-data.js 의 LOOKS 배열에서 사진·문구·구성 상품을 고칩니다.
+       · 겨울 아이템 : 카페24 상품 진열 모듈(product_listmain_1)입니다.
+         진열 상품은 관리자 > 상품 > 진열관리 에서 바꿉니다.
+     ══════════════════════════════════════════════════════════════════════════ -->
+<main>
+
+  <!-- ─────────────── 01. 히어로 (비대칭 분할) ─────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero__grid">
+      <div class="hero__left">
+        <figure class="hero__figure">
+          <img src="img/mo-hero-main.webp" alt="아이보리 셔츠와 와이드 팬츠를 입고 흰 벽에 기댄 모델" width="1080" height="1350" fetchpriority="high">
+          <span class="hero__mark">WINTER 26 — EDIT 01</span>
+          <figcaption class="hero__cap">
+            <b data-edit="hero-cap">아이보리 셔츠와 와이드 슬랙스</b>
+            <span>Look 04</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="hero__right">
+        <p class="eyebrow" data-edit="hero-eyebrow">2026 WINTER COLLECTION</p>
+        <h1 class="hero__title">
+          <span class="it">Mored,</span>
+          <em data-edit="hero-title">매일 아침,<br>가장 먼저<br>손이 가는 옷</em>
+        </h1>
+        <p class="hero__lead" data-edit="hero-lead">유행을 좇기보다 몸에 맞게 떨어지는 선을 고집합니다. 캐시미어와 울, 데님과 실크. 겨울의 온도를 겹겹이 쌓아 올린 열일곱 벌을 소개합니다.</p>
+        <div class="hero__cta">
+          <a class="btn btn--ink" href="list.html?filter=new">겨울 신상 보기</a>
+          <a class="u-link" href="lookbook.html">룩북 보기 →</a>
+        </div>
+
+        <a class="hero__sub" href="lookbook.html#look-02">
+          <span class="hero__subfig"><img src="img/mo-hero-sub.webp" alt="베이지 셔츠와 선글라스를 착용한 모델" width="960" height="640" loading="lazy"></span>
+          <span class="hero__subcap"><b>LOOK 02 — 오후 세 시의 산책</b><i>View look →</i></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__meta" aria-label="컬렉션 요약">
+      <div><b>17</b><span>ITEMS · 겨울 신상</span></div>
+      <div><b>05</b><span>LOOKS · 룩북</span></div>
+      <div><b>26</b><span>WINTER · VOL. 03</span></div>
+    </div>
+  </section>
+
+  <!-- ─────────────── 02. 이번 주 신상 ─────────────── -->
+  <section class="new pad" id="new">
+    <div class="new__bar">
+      <div>
+        <p class="eyebrow">NEW THIS WEEK</p>
+        <h2 data-edit="new-title">이번 주 신상</h2>
+        <p class="new__sub" data-edit="new-sub">매주 월요일 오전 10시, 겨울 컬렉션 신상이 올라옵니다. 이번 주는 8종입니다.</p>
+      </div>
+      <div class="new__tools">
+        <span class="newtime"><i></i>다음 신상 공개까지 <b id="newTimer">00:00:00</b></span>
+        <a class="u-link" href="list.html?filter=new">신상 8종 전체 보기 →</a>
+      </div>
+    </div>
+
+    <div class="store__grid">
+      <!-- ↓ build_preview.py 가 data-grid="new" 안의 카드를 다시 그립니다 (미리보기 전용) -->
+      <ul class="pgrid" data-grid="new">
+<li class="card" data-no="1001" data-cat="outer" data-price="389000" data-idx="0" data-new="1" data-best="1">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1001" aria-label="캐멀 핸드메이드 코트"><img class="card__img" src="img/mo-p01-a.webp" alt="캐멀 핸드메이드 코트" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span><span class="bg bg--best">BEST</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1001" data-ci="0" style="--c:#B5885A" aria-label="카멜" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1001" data-ci="1" style="--c:#8C7764" aria-label="토프" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1001" data-ci="0" aria-label="캐멀 핸드메이드 코트 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">아우터</span>
+    <a class="card__name" href="detail.html?product_no=1001">캐멀 핸드메이드 코트</a>
+    <p class="card__price"><b>389,000</b>원</p>
+    <p class="card__col">카멜</p>
+  </div>
+</li>
+<li class="card" data-no="1003" data-cat="outer" data-price="258000" data-idx="2" data-new="1" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1003" aria-label="오버핏 울 자켓"><img class="card__img" src="img/mo-p03-a.webp" alt="오버핏 울 자켓" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1003" data-ci="0" style="--c:#EAE3D6" aria-label="아이보리" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1003" data-ci="1" style="--c:#3B3A38" aria-label="차콜" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1003" data-ci="0" aria-label="오버핏 울 자켓 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">아우터</span>
+    <a class="card__name" href="detail.html?product_no=1003">오버핏 울 자켓</a>
+    <p class="card__price"><b>258,000</b>원</p>
+    <p class="card__col">아이보리</p>
+  </div>
+</li>
+<li class="card" data-no="1006" data-cat="knit" data-price="138000" data-idx="5" data-new="1" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1006" aria-label="브러시드 램스울 니트"><img class="card__img" src="img/mo-p06-a.webp" alt="브러시드 램스울 니트" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1006" data-ci="0" style="--c:#C39A4E" aria-label="머스터드" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1006" data-ci="1" style="--c:#DCD2C0" aria-label="오트밀" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1006" data-ci="0" aria-label="브러시드 램스울 니트 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">니트</span>
+    <a class="card__name" href="detail.html?product_no=1006">브러시드 램스울 니트</a>
+    <p class="card__price"><b>138,000</b>원</p>
+    <p class="card__col">머스터드</p>
+  </div>
+</li>
+<li class="card" data-no="1016" data-cat="acc" data-price="198000" data-idx="15" data-new="1" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1016" aria-label="소프트 레더 토트백"><img class="card__img" src="img/mo-p16-a.webp" alt="소프트 레더 토트백" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1016" data-ci="0" style="--c:#7A4A2E" aria-label="브라운" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1016" data-ci="1" style="--c:#B6A999" aria-label="토프" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1016" data-ci="0" aria-label="소프트 레더 토트백 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">액세서리</span>
+    <a class="card__name" href="detail.html?product_no=1016">소프트 레더 토트백</a>
+    <p class="card__price"><b>198,000</b>원</p>
+    <p class="card__col">브라운</p>
+  </div>
+</li>
+</ul>
+    </div>
+  </section>
+
+  <!-- ─────────────── 03. 오늘의 룩 (좌측 사진 고정 + 우측 착장 매칭) ─────────────── -->
+  <section class="look pad" id="look">
+    <div class="sechead">
+      <div>
+        <p class="eyebrow">LOOKBOOK — WINTER 26</p>
+        <h2 data-edit="look-title">오늘의 룩</h2>
+      </div>
+      <p class="sechead__note" data-edit="look-note">왼쪽 사진은 아래로 내려도 제자리에 머뭅니다. 번호를 눌러 다섯 가지 겨울 룩을 바꿔 보고, 마음에 드는 구성은 통째로 담아 보세요.</p>
+    </div>
+
+    <div class="look__in" id="lookSticky">
+      <div class="look__media">
+        <figure class="look__fig" id="lookFig">
+          <img id="lookPhoto" src="img/mo-look-01.webp" alt="LOOK 01 — 조용한 겨울 아침 착장" width="1000" height="1250">
+          <span class="look__num" id="lookNum">01</span>
+          <span class="look__tag" id="lookTag">LOOK 01 — WINTER 26</span>
+        </figure>
+      </div>
+
+      <div class="look__panel">
+        <div class="looktabs" role="tablist" aria-label="룩 선택">
+          <button type="button" class="looktab is-on" data-look="0" role="tab" aria-label="룩 01">01</button>
+          <button type="button" class="looktab" data-look="1" role="tab" aria-label="룩 02">02</button>
+          <button type="button" class="looktab" data-look="2" role="tab" aria-label="룩 03">03</button>
+          <button type="button" class="looktab" data-look="3" role="tab" aria-label="룩 04">04</button>
+          <button type="button" class="looktab" data-look="4" role="tab" aria-label="룩 05">05</button>
+        </div>
+        <h3 class="look__title" id="lookTitle">조용한 겨울 아침</h3>
+        <p class="look__en" id="lookEn">Quiet Morning</p>
+        <p class="look__desc" id="lookDesc">카멜 코트 안에 오트 터틀넥을 넣고 같은 톤의 슬랙스를 맞췄습니다. 색을 세 가지 안에서만 돌려 써서 어디에 서 있어도 튀지 않습니다.</p>
+
+        <ul class="look__items" id="lookItems">
+          <li class="lookitem">
+            <a class="lookitem__fig" href="detail.html?product_no=1001"><img src="img/mo-p01-a.webp" alt="캐멀 핸드메이드 코트" width="60" height="75" loading="lazy"></a>
+            <div><a class="lookitem__name" href="detail.html?product_no=1001">캐멀 핸드메이드 코트</a><p class="lookitem__meta">카멜 · M</p><p class="lookitem__price"><b>389,000</b>원</p></div>
+            <button type="button" class="lookitem__add" data-add="1001" data-ci="0" data-size="M">담기</button>
+          </li>
+        </ul>
+
+        <div class="look__foot">
+          <button type="button" class="btn btn--ink btn--sm" id="lookAll" data-add-look="0">룩 전체 담기</button>
+          <a class="btn btn--line btn--sm" href="lookbook.html">룩북에서 더 보기</a>
+        </div>
+        <p class="look__note" id="lookNote">모델 173cm · 55kg / M 착용</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── 04. 겨울 아이템 (카페24 진열 모듈) ─────────────── -->
+  <section class="shopsec pad" id="shop">
+    <div class="sechead">
+      <div>
+        <p class="eyebrow">SHOP — WINTER 26</p>
+        <h2 data-edit="shop-title">겨울 아이템</h2>
+      </div>
+      <a class="u-link" href="list.html">상품 전체 보기 →</a>
+    </div>
+
+    <div class="shopbar">
+      <div class="tabs" role="group" aria-label="카테고리" data-tabs="index-shop">
+        <button type="button" class="tab is-on" data-cat="all" aria-pressed="true">전체 <span>17</span></button>
+        <button type="button" class="tab" data-cat="outer" aria-pressed="false">아우터 <span>3</span></button>
+        <button type="button" class="tab" data-cat="knit" aria-pressed="false">니트 <span>4</span></button>
+        <button type="button" class="tab" data-cat="top" aria-pressed="false">상의 <span>3</span></button>
+        <button type="button" class="tab" data-cat="bottom" aria-pressed="false">하의 <span>3</span></button>
+        <button type="button" class="tab" data-cat="dress" aria-pressed="false">원피스 <span>2</span></button>
+        <button type="button" class="tab" data-cat="acc" aria-pressed="false">액세서리 <span>2</span></button>
+      </div>
+      <p class="shopsec__count">총 <b id="shopCount">17</b>개</p>
+    </div>
+
+    <div class="store__grid">
+      <ul class="pgrid" data-grid="index-shop">
+<li class="card" data-no="1001" data-cat="outer" data-price="389000" data-idx="0" data-new="1" data-best="1">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1001" aria-label="캐멀 핸드메이드 코트"><img class="card__img" src="img/mo-p01-a.webp" alt="캐멀 핸드메이드 코트" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span><span class="bg bg--best">BEST</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1001" data-ci="0" style="--c:#B5885A" aria-label="카멜" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1001" data-ci="1" style="--c:#8C7764" aria-label="토프" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1001" data-ci="0" aria-label="캐멀 핸드메이드 코트 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">아우터</span>
+    <a class="card__name" href="detail.html?product_no=1001">캐멀 핸드메이드 코트</a>
+    <p class="card__price"><b>389,000</b>원</p>
+    <p class="card__col">카멜</p>
+  </div>
+</li>
+<li class="card" data-no="1002" data-cat="outer" data-price="298000" data-idx="1" data-new="0" data-best="2">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1002" aria-label="벨티드 트렌치 코트"><img class="card__img" src="img/mo-p02-a.webp" alt="벨티드 트렌치 코트" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--best">BEST</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1002" data-ci="0" style="--c:#B5885A" aria-label="카멜" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1002" data-ci="1" style="--c:#D2BFA4" aria-label="샌드" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1002" data-ci="0" aria-label="벨티드 트렌치 코트 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">아우터</span>
+    <a class="card__name" href="detail.html?product_no=1002">벨티드 트렌치 코트</a>
+    <p class="card__price"><b>298,000</b>원</p>
+    <p class="card__col">카멜</p>
+  </div>
+</li>
+<li class="card" data-no="1003" data-cat="outer" data-price="258000" data-idx="2" data-new="1" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1003" aria-label="오버핏 울 자켓"><img class="card__img" src="img/mo-p03-a.webp" alt="오버핏 울 자켓" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1003" data-ci="0" style="--c:#EAE3D6" aria-label="아이보리" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1003" data-ci="1" style="--c:#3B3A38" aria-label="차콜" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1003" data-ci="0" aria-label="오버핏 울 자켓 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">아우터</span>
+    <a class="card__name" href="detail.html?product_no=1003">오버핏 울 자켓</a>
+    <p class="card__price"><b>258,000</b>원</p>
+    <p class="card__col">아이보리</p>
+  </div>
+</li>
+<li class="card" data-no="1004" data-cat="knit" data-price="128000" data-idx="3" data-new="0" data-best="3">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1004" aria-label="메리노 터틀넥 니트"><img class="card__img" src="img/mo-p04-a.webp" alt="메리노 터틀넥 니트" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--best">BEST</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1004" data-ci="0" style="--c:#D9C7AE" aria-label="오트" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1004" data-ci="1" style="--c:#454545" aria-label="차콜" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1004" data-ci="0" aria-label="메리노 터틀넥 니트 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">니트</span>
+    <a class="card__name" href="detail.html?product_no=1004">메리노 터틀넥 니트</a>
+    <p class="card__price"><b>128,000</b>원</p>
+    <p class="card__col">오트</p>
+  </div>
+</li>
+<li class="card" data-no="1005" data-cat="knit" data-price="148000" data-idx="4" data-new="1" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1005" aria-label="케이블 카디건"><img class="card__img" src="img/mo-p05-a.webp" alt="케이블 카디건" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1005" data-ci="0" style="--c:#EDE6D9" aria-label="크림" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1005" data-ci="1" style="--c:#B7A7A0" aria-label="모브" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1005" data-ci="0" aria-label="케이블 카디건 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">니트</span>
+    <a class="card__name" href="detail.html?product_no=1005">케이블 카디건</a>
+    <p class="card__price"><b>148,000</b>원</p>
+    <p class="card__col">크림</p>
+  </div>
+</li>
+<li class="card" data-no="1006" data-cat="knit" data-price="138000" data-idx="5" data-new="1" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1006" aria-label="브러시드 램스울 니트"><img class="card__img" src="img/mo-p06-a.webp" alt="브러시드 램스울 니트" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1006" data-ci="0" style="--c:#C39A4E" aria-label="머스터드" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1006" data-ci="1" style="--c:#DCD2C0" aria-label="오트밀" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1006" data-ci="0" aria-label="브러시드 램스울 니트 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">니트</span>
+    <a class="card__name" href="detail.html?product_no=1006">브러시드 램스울 니트</a>
+    <p class="card__price"><b>138,000</b>원</p>
+    <p class="card__col">머스터드</p>
+  </div>
+</li>
+<li class="card" data-no="1007" data-cat="knit" data-price="118000" data-idx="6" data-new="0" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1007" aria-label="하프 집업 모헤어 니트"><img class="card__img" src="img/mo-p07-a.webp" alt="하프 집업 모헤어 니트" width="800" height="1000" loading="lazy"></a>
+    
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1007" data-ci="0" style="--c:#9A9793" aria-label="그레이" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1007" data-ci="1" style="--c:#E9E1D2" aria-label="크림" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1007" data-ci="0" aria-label="하프 집업 모헤어 니트 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">니트</span>
+    <a class="card__name" href="detail.html?product_no=1007">하프 집업 모헤어 니트</a>
+    <p class="card__price"><b>118,000</b>원</p>
+    <p class="card__col">그레이</p>
+  </div>
+</li>
+<li class="card" data-no="1008" data-cat="top" data-price="98000" data-idx="7" data-new="1" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1008" aria-label="코튼 포켓 셔츠"><img class="card__img" src="img/mo-p08-a.webp" alt="코튼 포켓 셔츠" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1008" data-ci="0" style="--c:#C9B79F" aria-label="베이지" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1008" data-ci="1" style="--c:#B39B7F" aria-label="진베이지" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1008" data-ci="0" aria-label="코튼 포켓 셔츠 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">상의</span>
+    <a class="card__name" href="detail.html?product_no=1008">코튼 포켓 셔츠</a>
+    <p class="card__price"><b>98,000</b>원</p>
+    <p class="card__col">베이지</p>
+  </div>
+</li>
+<li class="card" data-no="1009" data-cat="top" data-price="118000" data-idx="8" data-new="0" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1009" aria-label="실크 새틴 블라우스"><img class="card__img" src="img/mo-p09-a.webp" alt="실크 새틴 블라우스" width="800" height="1000" loading="lazy"></a>
+    
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1009" data-ci="0" style="--c:#D8C7A8" aria-label="샴페인" aria-pressed="true"></button></div>
+    <button type="button" class="card__quick" data-add="1009" data-ci="0" aria-label="실크 새틴 블라우스 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">상의</span>
+    <a class="card__name" href="detail.html?product_no=1009">실크 새틴 블라우스</a>
+    <p class="card__price"><b>118,000</b>원</p>
+    <p class="card__col">샴페인</p>
+  </div>
+</li>
+<li class="card" data-no="1010" data-cat="top" data-price="108000" data-idx="9" data-new="0" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1010" aria-label="오버핏 옥스퍼드 셔츠"><img class="card__img" src="img/mo-p10-a.webp" alt="오버핏 옥스퍼드 셔츠" width="800" height="1000" loading="lazy"></a>
+    
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1010" data-ci="0" style="--c:#F2EFE8" aria-label="화이트" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1010" data-ci="1" style="--c:#D6D2C8" aria-label="스트라이프" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1010" data-ci="0" aria-label="오버핏 옥스퍼드 셔츠 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">상의</span>
+    <a class="card__name" href="detail.html?product_no=1010">오버핏 옥스퍼드 셔츠</a>
+    <p class="card__price"><b>108,000</b>원</p>
+    <p class="card__col">화이트</p>
+  </div>
+</li>
+<li class="card" data-no="1011" data-cat="bottom" data-price="148000" data-idx="10" data-new="0" data-best="4">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1011" aria-label="와이드 슬랙스"><img class="card__img" src="img/mo-p11-a.webp" alt="와이드 슬랙스" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--best">BEST</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1011" data-ci="0" style="--c:#D9CDB9" aria-label="오트" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1011" data-ci="1" style="--c:#EDE7DA" aria-label="크림" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1011" data-ci="0" aria-label="와이드 슬랙스 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">하의</span>
+    <a class="card__name" href="detail.html?product_no=1011">와이드 슬랙스</a>
+    <p class="card__price"><b>148,000</b>원</p>
+    <p class="card__col">오트</p>
+  </div>
+</li>
+<li class="card" data-no="1012" data-cat="bottom" data-price="128000" data-idx="11" data-new="1" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1012" aria-label="플리츠 미디 스커트"><img class="card__img" src="img/mo-p12-a.webp" alt="플리츠 미디 스커트" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1012" data-ci="0" style="--c:#1E1E1E" aria-label="블랙" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1012" data-ci="1" style="--c:#2E3A53" aria-label="네이비" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1012" data-ci="0" aria-label="플리츠 미디 스커트 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">하의</span>
+    <a class="card__name" href="detail.html?product_no=1012">플리츠 미디 스커트</a>
+    <p class="card__price"><b>128,000</b>원</p>
+    <p class="card__col">블랙</p>
+  </div>
+</li>
+<li class="card" data-no="1013" data-cat="bottom" data-price="98000" data-idx="12" data-new="0" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1013" aria-label="데님 미디 스커트"><img class="card__img" src="img/mo-p13-a.webp" alt="데님 미디 스커트" width="800" height="1000" loading="lazy"></a>
+    
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1013" data-ci="0" style="--c:#4A6382" aria-label="인디고" aria-pressed="true"></button></div>
+    <button type="button" class="card__quick" data-add="1013" data-ci="0" aria-label="데님 미디 스커트 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">하의</span>
+    <a class="card__name" href="detail.html?product_no=1013">데님 미디 스커트</a>
+    <p class="card__price"><b>98,000</b>원</p>
+    <p class="card__col">인디고</p>
+  </div>
+</li>
+<li class="card" data-no="1014" data-cat="dress" data-price="178000" data-idx="13" data-new="0" data-best="5">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1014" aria-label="블랙 롱 원피스"><img class="card__img" src="img/mo-p14-a.webp" alt="블랙 롱 원피스" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--best">BEST</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1014" data-ci="0" style="--c:#1B1B1B" aria-label="블랙" aria-pressed="true"></button></div>
+    <button type="button" class="card__quick" data-add="1014" data-ci="0" aria-label="블랙 롱 원피스 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">원피스</span>
+    <a class="card__name" href="detail.html?product_no=1014">블랙 롱 원피스</a>
+    <p class="card__price"><b>178,000</b>원</p>
+    <p class="card__col">블랙</p>
+  </div>
+</li>
+<li class="card" data-no="1015" data-cat="dress" data-price="158000" data-idx="14" data-new="1" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1015" aria-label="코튼 셔츠 원피스"><img class="card__img" src="img/mo-p15-a.webp" alt="코튼 셔츠 원피스" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1015" data-ci="0" style="--c:#EFEAE0" aria-label="아이보리" aria-pressed="true"></button></div>
+    <button type="button" class="card__quick" data-add="1015" data-ci="0" aria-label="코튼 셔츠 원피스 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">원피스</span>
+    <a class="card__name" href="detail.html?product_no=1015">코튼 셔츠 원피스</a>
+    <p class="card__price"><b>158,000</b>원</p>
+    <p class="card__col">아이보리</p>
+  </div>
+</li>
+<li class="card" data-no="1016" data-cat="acc" data-price="198000" data-idx="15" data-new="1" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1016" aria-label="소프트 레더 토트백"><img class="card__img" src="img/mo-p16-a.webp" alt="소프트 레더 토트백" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1016" data-ci="0" style="--c:#7A4A2E" aria-label="브라운" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1016" data-ci="1" style="--c:#B6A999" aria-label="토프" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1016" data-ci="0" aria-label="소프트 레더 토트백 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">액세서리</span>
+    <a class="card__name" href="detail.html?product_no=1016">소프트 레더 토트백</a>
+    <p class="card__price"><b>198,000</b>원</p>
+    <p class="card__col">브라운</p>
+  </div>
+</li>
+<li class="card" data-no="1017" data-cat="acc" data-price="128000" data-idx="16" data-new="0" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1017" aria-label="미니 크로스백"><img class="card__img" src="img/mo-p17-a.webp" alt="미니 크로스백" width="800" height="1000" loading="lazy"></a>
+    
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1017" data-ci="0" style="--c:#C9B79C" aria-label="샌드" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1017" data-ci="1" style="--c:#8D7B67" aria-label="토프" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1017" data-ci="0" aria-label="미니 크로스백 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">액세서리</span>
+    <a class="card__name" href="detail.html?product_no=1017">미니 크로스백</a>
+    <p class="card__price"><b>128,000</b>원</p>
+    <p class="card__col">샌드</p>
+  </div>
+</li>
+</ul>
+    </div>
+
+    <div class="shopsec__more">
+      <a class="btn btn--line" href="list.html">전체 17종 보기</a>
+    </div>
+  </section>
+
+  <!-- ─────────────── 05. 소재 이야기 (짙은 올리브 섹션) ─────────────── -->
+  <section class="season pad" id="fabric">
+    <div class="season__in">
+      <figure class="season__fig">
+        <img src="img/mo-tex-1.webp" alt="베이지 울 원단의 결을 가까이에서 본 사진" width="900" height="1125" loading="lazy">
+        <figcaption class="season__figcap">WOOL 90 — CASHMERE 10</figcaption>
+      </figure>
+
+      <div class="season__copy">
+        <p class="eyebrow">FABRIC NOTE</p>
+        <h2 data-edit="fabric-title">겨울의 세 가지 온도,<br><span class="it">Wool, Silk, Denim</span></h2>
+        <p class="season__lead" data-edit="fabric-lead">옷은 원단에서부터 시작합니다. 모어드는 한 시즌에 세 가지 소재만 깊게 다룹니다. 같은 원단을 두께와 꼬임만 달리해 겹쳐 입을 수 있게 만들었습니다.</p>
+        <div class="snotes">
+          <div class="snote">
+            <span class="snote__no">01</span>
+            <div><h3>캐시미어 블렌드 울</h3><p>캐시미어를 10% 섞어 무게는 가볍게, 보온은 촘촘하게. 핸드메이드 코트의 두 겹 원단에 씁니다.</p></div>
+          </div>
+          <div class="snote">
+            <span class="snote__no">02</span>
+            <div><h3>메리노 · 램스울</h3><p>잔 털이 적은 메리노로 목이 답답하지 않은 터틀넥을, 보송한 램스울로 라운드 니트를 짭니다.</p></div>
+          </div>
+          <div class="snote">
+            <span class="snote__no">03</span>
+            <div><h3>실크 새틴 · 데님</h3><p>은은한 광택의 실크 새틴은 니트 안에, 한 번만 워싱한 데님은 겨울에도 무겁지 않게 어울립니다.</p></div>
+          </div>
+        </div>
+        <div class="season__strip">
+          <img src="img/mo-tex-2.webp" alt="크림과 베이지 니트 원단을 겹쳐 놓은 결" width="110" height="82" loading="lazy">
+          <p>원단 본을 보관하고 있으니, 소재가 궁금하시면 1:1 문의나 쇼룸에서 직접 만져 보실 수 있습니다.<br><a href="company.html">브랜드 이야기 보기 →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── 06. 아틀리에 (브랜드 티저) ─────────────── -->
+  <section class="atelier pad" id="atelier">
+    <div class="atelier__in">
+      <div class="atelier__copy">
+        <p class="eyebrow">ATELIER — 서울</p>
+        <h2 data-edit="atelier-title">서울,<br>작은 작업실에서</h2>
+        <p class="atelier__lead" data-edit="atelier-lead">모어드는 서울 합정의 작업실 한 켜에서 시작했습니다. 디자인부터 패턴, 봉제까지 한 팀이 손에 잡고 끝냅니다.</p>
+        <p class="atelier__lead" data-edit="atelier-lead2">한 시즌에 스무 벌이 안 되는 옷을 만들고, 그중 열일곱 벌만 꺼내 놓습니다. 남은 원단은 다음 시즌의 안감이나 포켓천으로 씁니다.</p>
+        <a class="u-link" href="company.html">브랜드 스토리 더 보기 →</a>
+      </div>
+
+      <div class="atelier__art">
+        <figure class="atelier__a"><img src="img/mo-story-3.webp" alt="작업실 창가에 선 재봉 마네킹" width="900" height="1125" loading="lazy"></figure>
+        <figure class="atelier__b"><img src="img/mo-story-1.webp" alt="줄자를 두른 마네킹" width="900" height="1125" loading="lazy"></figure>
+        <figure class="atelier__c"><img src="img/mo-story-4.webp" alt="천에 핀을 꽂으며 재봉하는 손" width="1100" height="688" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── 07. 이용 안내 ─────────────── -->
+  <section class="care" aria-label="이용 안내">
+    <div class="care__in">
+      <div class="care__col"><b>무료배송</b><p>5만원 이상 구매 시 무료. 5만원 미만은 배송비 3,000원입니다.</p></div>
+      <div class="care__col"><b>당일 출고</b><p>평일 오후 2시 이전 결제 건은 그날 출고됩니다.</p></div>
+      <div class="care__col"><b>7일 교환 · 반품</b><p>수령 후 7일 이내. 단순 변심은 왕복 배송비가 발생합니다.</p></div>
+      <div class="care__col"><b>사이즈 상담</b><p>1:1 문의로 키와 평소 사이즈를 알려 주시면 추천해 드립니다.</p></div>
+    </div>
+  </section>
+
+</main>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     푸터 — 상호·주소·전화·이메일은 카페24 [쇼핑몰 정보] 값을 그대로 불러옵니다.
+       · 샘플몰에는 실제 집 주소가 아니라 가상의 작업실 주소가 들어 있습니다.
+     ══════════════════════════════════════════════════════════════════════════ -->
+<footer class="ftr">
+    <div module="Layout_footer">
+        <div class="ftr__in">
+            <div class="ftr__top">
+                <div class="ftr__brand">
+                    <b>모어드</b>
+                    <i>MORED</i>
+                    <p data-edit="footer-desc">서울 합정의 작은 작업실에서 시작한 여성복 브랜드입니다. 유행보다 오래 입을 수 있는 옷, 몸의 선을 따라 떨어지는 옷을 만듭니다.</p>
+                </div>
+                <div class="ftr__col">
+                    <h4>SHOP</h4>
+                    <ul>
+                        <li><a href="list.html?filter=new">이번 주 신상</a></li>
+                        <li><a href="list.html?cate_no=101">아우터</a></li>
+                        <li><a href="list.html?cate_no=102">니트</a></li>
+                        <li><a href="list.html?cate_no=103">상의</a></li>
+                        <li><a href="list.html?cate_no=104">하의</a></li>
+                        <li><a href="list.html?cate_no=105">원피스 · 액세서리</a></li>
+                    </ul>
+                </div>
+                <div class="ftr__col">
+                    <h4>HELP</h4>
+                    <ul>
+                        <li><a href="/shopinfo/guide.html">배송 · 교환 · 반품</a></li>
+                        <li><a href="/board/faq/list.html">자주 묻는 질문</a></li>
+                        <li><a href="/board/index.html">1:1 문의</a></li>
+                        <li><a href="lookbook.html">룩북</a></li>
+                        <li><a href="company.html">브랜드 스토리</a></li>
+                    </ul>
+                </div>
+                <div class="ftr__col">
+                    <h4>CONTACT</h4>
+                    <p>010-7557-2830<br>jkl3790@naver.com<br>월–토 10:00–17:00<br>점심 12:30–13:30 · 일·공휴일 휴무</p>
+                </div>
+            </div>
+
+            <p class="ftr__legal">
+                상호 모어드 · 대표 최상욱 · 사업자등록번호 123-45-67890<br>
+                통신판매업신고 제2026-경기 고양-0001호 · 개인정보보호책임자 최상욱<br>
+                [10353] 경기 고양시 일산서구 고양대로 666 어반스카이 6층 · 010-7557-2830 · jkl3790@naver.com
+            </p>
+            <div class="ftr__bottom">
+                <span>© 2026 MORED — Everyday Edit</span>
+                <span>Skin by SW STUDIO</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ══════════════ 모바일 하단 퀵바 ══════════════ -->
+<nav class="mbar" aria-label="빠른 메뉴">
+    <a href="index.html" data-mbar="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9h11v-9"/></svg>
+        홈
+    </a>
+    <a href="lookbook.html" data-mbar="lookbook">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v15H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M8.5 4v15"/></svg>
+        룩북
+    </a>
+    <a href="list.html" data-mbar="shop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a2 2 0 1 1 2-2"/><path d="M12 8.5 3.5 15.5a1 1 0 0 0 .6 1.8h15.8a1 1 0 0 0 .6-1.8z"/></svg>
+        샵
+    </a>
+    <button type="button" data-mbar="bag" data-open-bag>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg>
+        <span class="mbar__n" data-count="0">0</span>
+        장바구니
+    </button>
+</nav>
+
+<!-- ══════════════ 모바일 메뉴 ══════════════ -->
+<div class="layer layer--left" id="layer-menu" aria-hidden="true">
+    <div class="layer__dim" data-close></div>
+    <div class="layer__panel">
+        <div class="layer__head">
+            <b>모어드 MORED</b>
+            <button class="layer__close" type="button" aria-label="메뉴 닫기" data-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <nav class="menu__nav" aria-label="모바일 메뉴">
+            <a href="list.html?filter=new">이번 주 신상 <span>NEW</span></a>
+            <a href="list.html">전체 아이템 <span>SHOP</span></a>
+            <a href="lookbook.html">룩북 <span>LOOKBOOK</span></a>
+            <a href="company.html">브랜드 <span>BRAND</span></a>
+            <a href="basket.html">장바구니 <em>0</em><span>BAG</span></a>
+            <a href="/myshop/order/list.html">주문조회 <span>MY</span></a>
+        </nav>
+        <div class="menu__sub" aria-label="카테고리">
+            <a href="list.html?cate_no=101">아우터</a>
+            <a href="list.html?cate_no=102">니트</a>
+            <a href="list.html?cate_no=103">상의</a>
+            <a href="list.html?cate_no=104">하의</a>
+            <a href="list.html?cate_no=105">원피스</a>
+            <a href="list.html?cate_no=106">액세서리</a>
+        </div>
+        <div class="menu__foot">
+            고객센터 010-7557-2830 (월–토 10:00–17:00)<br>
+            <a href="/member/login.html">로그인</a> · <a href="/member/join.html">회원가입</a> · <a href="/board/index.html">1:1 문의</a>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════ 검색 ══════════════ -->
+<div class="layer layer--top" id="layer-search" aria-hidden="true">
+    <div class="layer__dim" data-close></div>
+    <div class="layer__panel">
+        <div class="layer__head">
+            <b>무엇을 찾으시나요?</b>
+            <button class="layer__close" type="button" aria-label="검색 닫기" data-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <form class="search__form" id="searchForm" action="#" method="get" role="search">
+            <input type="text" name="keyword" placeholder="코트, 니트, 슬랙스…" aria-label="검색어" autocomplete="off" />
+            <button type="submit" aria-label="검색 실행">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.2"/><path d="M15.4 15.4 21 21"/></svg>
+            </button>
+        </form>
+        <div class="search__hint">
+            <span>추천</span>
+            <a href="list.html?filter=new">이번 주 신상</a>
+            <a href="list.html?cate_no=101">코트</a>
+            <a href="list.html?cate_no=102">니트</a>
+            <a href="list.html?cate_no=104">스커트 · 팬츠</a>
+            <a href="lookbook.html">룩북</a>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════ 장바구니 드로어 ══════════════ -->
+<div class="drawer" id="drawerBag" aria-hidden="true" data-empty="1">
+    <div class="drawer__dim" data-close-bag></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="장바구니">
+        <div class="drawer__head">
+            <b>장바구니 <em id="bagCountTxt">0</em></b>
+            <button class="drawer__close" type="button" aria-label="장바구니 닫기" data-close-bag>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <div class="drawer__ship" id="bagShip">5만원 이상 구매 시 <b>배송비 무료</b></div>
+        <ul class="baglist" id="bagList"></ul>
+        <div class="drawer__empty" id="bagEmpty">
+            장바구니가 비어 있습니다.<br>마음에 드는 옷을 담아 보세요.<br>
+            <a class="btn btn--line btn--sm" href="list.html">전체 아이템 보기</a>
+        </div>
+        <div class="drawer__foot">
+            <div class="dsum"><span>상품 합계</span><span id="bagSub">0원</span></div>
+            <div class="dsum"><span>배송비</span><span id="bagShipCost">무료</span></div>
+            <div class="dsum total"><span>결제 예정 금액</span><b id="bagTotal">0원</b></div>
+            <div class="drawer__btns">
+                <a class="btn btn--line btn--sm" href="basket.html">장바구니 보기</a>
+                <button class="btn btn--ink btn--sm" type="button" data-go-order>주문하기</button>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ?edit=1 미리보기 편집 모드 안내 (실제 카페24 운영 화면에서는 뜨지 않습니다) -->
+<div class="editbar" id="editbar">
+    <b>미리보기 편집</b>
+    <span>점선이 있는 글자를 눌러 고쳐 보세요</span>
+    <button type="button" data-edit-reset>원래대로</button>
+    <button type="button" data-edit-close>끝내기</button>
+</div>
+<div class="editnote" id="editnote">
+    <div class="editnote__in">
+        <h4>미리보기에서 글자를 직접 고쳐 보세요</h4>
+        <p>주소 끝에 <b>?edit=1</b> 을 붙이면 이 화면이 열립니다. 점선 표시가 된 제목·소개 글을 눌러 바로 고칠 수 있고, 고친 내용은 이 브라우저에만 저장됩니다.</p>
+        <ul>
+            <li>실제 쇼핑몰에서는 카페24 관리자 &gt; 디자인 편집에서 같은 문구를 고칩니다.</li>
+            <li>사진은 관리자 &gt; 디자인 &gt; 이미지 관리에서 교체합니다.</li>
+            <li>색상은 /css/mored.css 상단 :root 값으로 바꿉니다.</li>
+        </ul>
+        <button class="btn btn--ink" type="button" data-edit-start>편집 시작</button>
+    </div>
+</div>
+
+<iframe name="ifrmProcess" src="about:blank" style="display:none" title="처리 프레임"></iframe>
+</body>
+</html>
