@@ -623,10 +623,28 @@
       }
 
       var szType = 'harness';
+      var hasOwnTab = false;
+      (function () {
+        var tabsHost = $('#sizeTabs');
+        if (tabsHost && (p.customTable || ['bag', 'leash', 'toy'].indexOf(p.sizeType) >= 0)) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'sztab';
+          b.setAttribute('data-sztype', 'custom');
+          b.textContent = '이 상품';
+          tabsHost.insertBefore(b, tabsHost.firstChild);
+          hasOwnTab = true;
+        }
+      })();
       function paintSizeTabs() {
         var tabs = $$('#sizeTabs .sztab');
         tabs.forEach(function (t) {
           var ty = t.getAttribute('data-sztype');
+          if (ty === 'custom') {
+            t.hidden = !hasOwnTab;
+            t.classList.toggle('is-on', szType === 'custom');
+            return;
+          }
           t.classList.toggle('is-on', ty === szType);
           t.hidden = !SIZE_BASE[ty] && ty !== 'treat';
         });
@@ -635,6 +653,8 @@
           if (szType === 'treat') {
             host.innerHTML = calcHTML() + '<div class="sz__block" style="margin-top:16px">' + feedingTablesHTML() + '</div>';
             calcUpdateAll(host);
+          } else if (szType === 'custom') {
+            host.innerHTML = sizeTableHTML(p, p.sizeType);
           } else {
             host.innerHTML = sizeTableHTML(p, szType);
           }
@@ -643,7 +663,9 @@
       function openSizeModal(type) {
         var modal = $('#sizeModal'); if (!modal) return;
         if (type) szType = type;
-        else szType = (p.sizeType === 'treat') ? 'treat' : (SIZE_BASE[p.sizeType] ? p.sizeType : 'harness');
+        else if (p.sizeType === 'treat') szType = 'treat';
+        else if (hasOwnTab) szType = 'custom';
+        else szType = SIZE_BASE[p.sizeType] ? p.sizeType : 'harness';
         paintSizeTabs();
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
