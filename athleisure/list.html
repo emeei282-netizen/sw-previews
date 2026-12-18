@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <!-- PG크로스브라우징필수내용 -->
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <!-- // PG크로스브라우징필수내용 -->
+
+    <title>FLOW — 요가 · 필라테스 · 러닝</title>
+
+    <link rel="preload" href="img/fl-pretendard-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="img/fl-pretendard-700.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- 카페24 기본 스타일 (지우지 마세요) -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <!-- FLOW 스킨 스타일 — 색상 변경은 /css/flow.css 상단 :root 참고 -->
+    <link rel="stylesheet" href="css/flow.css">
+
+    
+    
+    
+    <script>window.FLOW_PREVIEW = true; window.FLOW_IMG_BASE = "img/";</script>
+    <script src="js/flow-data.js"></script>
+    <script src="js/flow.js"></script>
+</head>
+<body id="main" class="p-home p-list">
+
+<div id="skipNavigation"><p><a href="#contents">본문 바로가기</a></p></div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     상단 안내 띠 — 문구는 아래 <b> 와 span 글자를 고치면 됩니다.
+     ══════════════════════════════════════════════════════════════════════════ -->
+<div class="announce">
+    <div class="announce__in">
+        <b>신규 가입 10% 쿠폰</b><i></i>
+        <span>5만원 이상 무료배송</span><i class="only-desk"></i>
+        <span class="only-desk">평일 14시 이전 당일 출고</span>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     헤더
+       · 로고 글자 : 아래 .hdr__brand 의 <b>FLOW</b> / <span>SEOUL</span>
+       · 메뉴 이름·주소 : .hdr__nav 의 <a> (7개)
+     ══════════════════════════════════════════════════════════════════════════ -->
+<header class="hdr" id="hdr">
+    <div class="hdr__in">
+        <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" data-open="menu">
+            <span></span><span></span>
+        </button>
+
+        <a class="hdr__brand" href="index.html" aria-label="FLOW 홈">
+            <b data-edit="brand-en">FLOW</b>
+            <span data-edit="brand-sub">SEOUL</span>
+        </a>
+
+        <nav class="hdr__nav" aria-label="주요 메뉴">
+            <a href="list.html?filter=new" data-nav="new">신상품</a>
+            <a href="list.html?sort=best" data-nav="best">베스트</a>
+            <a href="list.html?cate_no=31" data-nav="leggings">레깅스</a>
+            <a href="list.html?cate_no=32" data-nav="bra">브라탑</a>
+            <a href="list.html?cate_no=33" data-nav="outer">아우터</a>
+            <a href="list.html?cate_no=34" data-nav="goods">용품</a>
+            <a href="index.html#promo" data-nav="promo">기획전</a>
+        </nav>
+
+        <div class="hdr__right">
+            <div class="hdr__util" module="Layout_statelogoff">
+                <a href="/member/login.html">로그인</a>
+                <a href="/member/join.html">회원가입</a>
+                <a href="/myshop/order/list.html">주문조회</a>
+            </div>
+            <button class="icobtn" type="button" aria-label="검색" data-open="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" /><path d="M15.7 15.7 21 21" /></svg>
+            </button>
+
+            <div module="Layout_orderBasketcount">
+                <a class="icobtn" href="basket.html" data-bag-open aria-label="장바구니">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 8.4h12.8l-1 11.2H6.6z" /><path d="M9 8.4a3 3 0 0 1 6 0" /></svg>
+                    <span class="cart-n" data-count="0">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ══════════════ 본문 ══════════════ -->
+<div id="wrap">
+    <div id="container">
+        <div id="contents">
+            <!-- ══════════════════════════════════════════════════════════════════════════
+     ▣ 상품 목록 (/product/list.html)
+       구매자 수정 안내
+       · 상품 카드는 카페24 진열 모듈(product_listnormal)이 자동으로 그립니다.
+       · 카테고리 탭 이름·순서 : 아래 .tabs 의 버튼 (data-cat, 링크의 cate_no 는 분류관리 번호)
+       · 서포트 필터 : .shop__filters 의 chip (라이트 / 미디엄 / 하이)
+       · 정렬 이름 : .shop__sort 의 버튼
+       · 안내 문구 : data-edit="list-..." 가 붙은 요소
+     ══════════════════════════════════════════════════════════════════════════ -->
+<main class="shop">
+
+  <div class="pagehd">
+    <div class="pagehd__in">
+      <div>
+        <p class="eyebrow">SHOP</p>
+        <h1 id="listTitle" data-edit="list-title">전체 상품</h1>
+        <p class="pagehd__sub" id="listSub" data-default="레깅스, 브라탑, 아우터, 용품까지. 요가와 필라테스, 러닝에 쓰는 16종.">레깅스, 브라탑, 아우터, 용품까지. 요가와 필라테스, 러닝에 쓰는 16종.</p>
+      </div>
+      <p class="crumb"><a href="index.html">홈</a><i>/</i><b id="listCrumb">전체 상품</b></p>
+    </div>
+  </div>
+
+  <div class="shop__bar">
+    <div class="tabs tabs--scroll" role="group" aria-label="카테고리" data-tabs="list">
+      <button type="button" class="tab is-on" data-cat="all" aria-pressed="true">전체 <span>16</span></button>
+      <button type="button" class="tab" data-cat="leggings" aria-pressed="false">레깅스 <span>5</span></button>
+      <button type="button" class="tab" data-cat="bra" aria-pressed="false">브라탑 <span>4</span></button>
+      <button type="button" class="tab" data-cat="outer" aria-pressed="false">아우터 <span>3</span></button>
+      <button type="button" class="tab" data-cat="goods" aria-pressed="false">용품 <span>4</span></button>
+    </div>
+
+    <div class="shop__sort" role="group" aria-label="정렬">
+      <button type="button" data-sort="new" class="is-on">신상순</button>
+      <button type="button" data-sort="best">인기순</button>
+      <button type="button" data-sort="low">낮은 가격</button>
+      <button type="button" data-sort="high">높은 가격</button>
+    </div>
+  </div>
+
+  <div class="shop__filters" id="supportChips" role="group" aria-label="서포트 레벨 필터">
+    <span>서포트 레벨</span>
+    <button type="button" class="chip is-on" data-support-filter="all" aria-pressed="true">전체</button>
+    <button type="button" class="chip" data-support-filter="light" aria-pressed="false"><i aria-hidden="true"><b class="on"></b><b></b><b></b></i>라이트</button>
+    <button type="button" class="chip" data-support-filter="medium" aria-pressed="false"><i aria-hidden="true"><b class="on"></b><b class="on"></b><b></b></i>미디엄</button>
+    <button type="button" class="chip" data-support-filter="high" aria-pressed="false"><i aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b></i>하이</button>
+  </div>
+
+  <p class="shop__count">
+    <span>전체 <b id="listCount">16</b>개</span>
+    <span id="listFilterNote"></span>
+  </p>
+
+  <div class="store__grid">
+    <ul class="pgrid" id="listGrid" role="list" data-grid="list">
+<li class="card" data-no="1001" data-idx="0" data-cat="leggings" data-support="high" data-price="59000" data-name="에어리 기모 레깅스" data-badges="BEST 1+1" data-new="100" data-isnew="0" data-best="1">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1001" aria-label="에어리 기모 레깅스"><img class="card__img" src="img/fl-p01-a.webp" alt="에어리 기모 레깅스" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--best">BEST</span><span class="bg bg--oneplus">1+1</span></div>
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1001" data-ci="0" style="--c:#181A1D" aria-label="블랙" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1001" data-ci="1" style="--c:#D9C8B2" aria-label="샌드 베이지" aria-pressed="false"></button><span class="card__col">블랙</span></div>
+    <button type="button" class="card__quick" aria-label="에어리 기모 레깅스 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">레깅스</span><span class="lv" aria-label="서포트 레벨 하이"><i class="on"></i><i class="on"></i><i class="on"></i><em>HIGH</em></span></div>
+    <a class="card__name" href="detail.html?product_no=1001">에어리 기모 레깅스</a>
+    <p class="card__price"><span class="pct">14%</span><b>59,000</b>원<s>69,000</s></p>
+    <p class="card__rv"><b class="star">★</b><b>4.9</b> <span>(2,418)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1002" data-idx="1" data-cat="leggings" data-support="high" data-price="69000" data-name="하이서포트 압박 레깅스" data-badges="BEST NEW 1+1" data-new="1" data-isnew="1" data-best="3">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1002" aria-label="하이서포트 압박 레깅스"><img class="card__img" src="img/fl-p02-a.webp" alt="하이서포트 압박 레깅스" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--best">BEST</span><span class="bg bg--new">NEW</span><span class="bg bg--oneplus">1+1</span></div>
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1002" data-ci="0" style="--c:#4A6BD6" aria-label="코발트" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1002" data-ci="1" style="--c:#181A1D" aria-label="블랙" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1002" data-ci="2" style="--c:#D9C8B2" aria-label="샌드 베이지" aria-pressed="false"></button><span class="card__col">코발트</span></div>
+    <button type="button" class="card__quick" aria-label="하이서포트 압박 레깅스 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">레깅스</span><span class="lv" aria-label="서포트 레벨 하이"><i class="on"></i><i class="on"></i><i class="on"></i><em>HIGH</em></span></div>
+    <a class="card__name" href="detail.html?product_no=1002">하이서포트 압박 레깅스</a>
+    <p class="card__price"><span class="pct">13%</span><b>69,000</b>원<s>79,000</s></p>
+    <p class="card__rv"><b class="star">★</b><b>4.9</b> <span>(1,829)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1003" data-idx="2" data-cat="leggings" data-support="light" data-price="49000" data-name="에어로 소프트 레깅스" data-badges="NEW" data-new="2" data-isnew="1" data-best="7">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1003" aria-label="에어로 소프트 레깅스"><img class="card__img" src="img/fl-p03-a.webp" alt="에어로 소프트 레깅스" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1003" data-ci="0" style="--c:#181A1D" aria-label="블랙" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1003" data-ci="1" style="--c:#7C8C74" aria-label="세이지" aria-pressed="false"></button><span class="card__col">블랙</span></div>
+    <button type="button" class="card__quick" aria-label="에어로 소프트 레깅스 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">레깅스</span><span class="lv" aria-label="서포트 레벨 라이트"><i class="on"></i><i class=""></i><i class=""></i><em>LIGHT</em></span></div>
+    <a class="card__name" href="detail.html?product_no=1003">에어로 소프트 레깅스</a>
+    <p class="card__price"><b>49,000</b>원</p>
+    <p class="card__rv"><b class="star">★</b><b>4.8</b> <span>(412)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1004" data-idx="3" data-cat="leggings" data-support="medium" data-price="62000" data-name="플레어 레깅스" data-badges="" data-new="103" data-isnew="0" data-best="51">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1004" aria-label="플레어 레깅스"><img class="card__img" src="img/fl-p04-a.webp" alt="플레어 레깅스" width="800" height="1000" loading="lazy"></a>
+    
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1004" data-ci="0" style="--c:#B02A6E" aria-label="플럼" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1004" data-ci="1" style="--c:#B9BDC2" aria-label="그레이" aria-pressed="false"></button><span class="card__col">플럼</span></div>
+    <button type="button" class="card__quick" aria-label="플레어 레깅스 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">레깅스</span><span class="lv" aria-label="서포트 레벨 미디엄"><i class="on"></i><i class="on"></i><i class=""></i><em>MEDIUM</em></span></div>
+    <a class="card__name" href="detail.html?product_no=1004">플레어 레깅스</a>
+    <p class="card__price"><b>62,000</b>원</p>
+    <p class="card__rv"><b class="star">★</b><b>4.8</b> <span>(655)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1005" data-idx="4" data-cat="leggings" data-support="medium" data-price="45000" data-name="포켓 크롭 레깅스" data-badges="" data-new="104" data-isnew="0" data-best="52">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1005" aria-label="포켓 크롭 레깅스"><img class="card__img" src="img/fl-p05-a.webp" alt="포켓 크롭 레깅스" width="800" height="1000" loading="lazy"></a>
+    
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1005" data-ci="0" style="--c:#181A1D" aria-label="블랙" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1005" data-ci="1" style="--c:#5B86C9" aria-label="블루" aria-pressed="false"></button><span class="card__col">블랙</span></div>
+    <button type="button" class="card__quick" aria-label="포켓 크롭 레깅스 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">레깅스</span><span class="lv" aria-label="서포트 레벨 미디엄"><i class="on"></i><i class="on"></i><i class=""></i><em>MEDIUM</em></span></div>
+    <a class="card__name" href="detail.html?product_no=1005">포켓 크롭 레깅스</a>
+    <p class="card__price"><span class="pct">18%</span><b>45,000</b>원<s>55,000</s></p>
+    <p class="card__rv"><b class="star">★</b><b>4.8</b> <span>(903)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1006" data-idx="5" data-cat="bra" data-support="high" data-price="49000" data-name="하이서포트 브라탑" data-badges="BEST" data-new="105" data-isnew="0" data-best="2">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1006" aria-label="하이서포트 브라탑"><img class="card__img" src="img/fl-p06-a.webp" alt="하이서포트 브라탑" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--best">BEST</span></div>
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1006" data-ci="0" style="--c:#181A1D" aria-label="블랙" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1006" data-ci="1" style="--c:#F1F1EF" aria-label="화이트" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1006" data-ci="2" style="--c:#C7AE9B" aria-label="누드" aria-pressed="false"></button><span class="card__col">블랙</span></div>
+    <button type="button" class="card__quick" aria-label="하이서포트 브라탑 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">브라탑</span><span class="lv" aria-label="서포트 레벨 하이"><i class="on"></i><i class="on"></i><i class="on"></i><em>HIGH</em></span></div>
+    <a class="card__name" href="detail.html?product_no=1006">하이서포트 브라탑</a>
+    <p class="card__price"><span class="pct">11%</span><b>49,000</b>원<s>55,000</s></p>
+    <p class="card__rv"><b class="star">★</b><b>4.9</b> <span>(1,547)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1007" data-idx="6" data-cat="bra" data-support="medium" data-price="39000" data-name="미디엄 서포트 브라탑" data-badges="" data-new="106" data-isnew="0" data-best="6">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1007" aria-label="미디엄 서포트 브라탑"><img class="card__img" src="img/fl-p07-a.webp" alt="미디엄 서포트 브라탑" width="800" height="1000" loading="lazy"></a>
+    
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1007" data-ci="0" style="--c:#181A1D" aria-label="블랙" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1007" data-ci="1" style="--c:#D9C8B2" aria-label="베이지" aria-pressed="false"></button><span class="card__col">블랙</span></div>
+    <button type="button" class="card__quick" aria-label="미디엄 서포트 브라탑 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">브라탑</span><span class="lv" aria-label="서포트 레벨 미디엄"><i class="on"></i><i class="on"></i><i class=""></i><em>MEDIUM</em></span></div>
+    <a class="card__name" href="detail.html?product_no=1007">미디엄 서포트 브라탑</a>
+    <p class="card__price"><b>39,000</b>원</p>
+    <p class="card__rv"><b class="star">★</b><b>4.8</b> <span>(1,102)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1008" data-idx="7" data-cat="bra" data-support="medium" data-price="45000" data-name="롱라인 브라탑" data-badges="NEW" data-new="3" data-isnew="1" data-best="53">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1008" aria-label="롱라인 브라탑"><img class="card__img" src="img/fl-p08-a.webp" alt="롱라인 브라탑" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1008" data-ci="0" style="--c:#D9C8B2" aria-label="베이지" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1008" data-ci="1" style="--c:#181A1D" aria-label="블랙" aria-pressed="false"></button><span class="card__col">베이지</span></div>
+    <button type="button" class="card__quick" aria-label="롱라인 브라탑 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">브라탑</span><span class="lv" aria-label="서포트 레벨 미디엄"><i class="on"></i><i class="on"></i><i class=""></i><em>MEDIUM</em></span></div>
+    <a class="card__name" href="detail.html?product_no=1008">롱라인 브라탑</a>
+    <p class="card__price"><b>45,000</b>원</p>
+    <p class="card__rv"><b class="star">★</b><b>4.8</b> <span>(287)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1009" data-idx="8" data-cat="bra" data-support="light" data-price="35000" data-name="스트랩 브라탑" data-badges="" data-new="108" data-isnew="0" data-best="54">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1009" aria-label="스트랩 브라탑"><img class="card__img" src="img/fl-p09-a.webp" alt="스트랩 브라탑" width="800" height="1000" loading="lazy"></a>
+    
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1009" data-ci="0" style="--c:#D9C8B2" aria-label="베이지" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1009" data-ci="1" style="--c:#E9569B" aria-label="핑크" aria-pressed="false"></button><span class="card__col">베이지</span></div>
+    <button type="button" class="card__quick" aria-label="스트랩 브라탑 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">브라탑</span><span class="lv" aria-label="서포트 레벨 라이트"><i class="on"></i><i class=""></i><i class=""></i><em>LIGHT</em></span></div>
+    <a class="card__name" href="detail.html?product_no=1009">스트랩 브라탑</a>
+    <p class="card__price"><b>35,000</b>원</p>
+    <p class="card__rv"><b class="star">★</b><b>4.7</b> <span>(356)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1010" data-idx="9" data-cat="outer" data-support="" data-price="79000" data-name="플리스 크롭 집업" data-badges="NEW BEST" data-new="4" data-isnew="1" data-best="5">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1010" aria-label="플리스 크롭 집업"><img class="card__img" src="img/fl-p10-a.webp" alt="플리스 크롭 집업" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span><span class="bg bg--best">BEST</span></div>
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1010" data-ci="0" style="--c:#3B3D42" aria-label="차콜" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1010" data-ci="1" style="--c:#EFEFEC" aria-label="화이트" aria-pressed="false"></button><span class="card__col">차콜</span></div>
+    <button type="button" class="card__quick" aria-label="플리스 크롭 집업 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">아우터</span></div>
+    <a class="card__name" href="detail.html?product_no=1010">플리스 크롭 집업</a>
+    <p class="card__price"><span class="pct">11%</span><b>79,000</b>원<s>89,000</s></p>
+    <p class="card__rv"><b class="star">★</b><b>4.9</b> <span>(762)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1011" data-idx="10" data-cat="outer" data-support="" data-price="69000" data-name="데일리 후드 집업" data-badges="" data-new="110" data-isnew="0" data-best="55">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1011" aria-label="데일리 후드 집업"><img class="card__img" src="img/fl-p11-a.webp" alt="데일리 후드 집업" width="800" height="1000" loading="lazy"></a>
+    
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1011" data-ci="0" style="--c:#B4B7BC" aria-label="그레이" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1011" data-ci="1" style="--c:#2A3B55" aria-label="네이비" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1011" data-ci="2" style="--c:#D6C7B0" aria-label="베이지" aria-pressed="false"></button><span class="card__col">그레이</span></div>
+    <button type="button" class="card__quick" aria-label="데일리 후드 집업 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">아우터</span></div>
+    <a class="card__name" href="detail.html?product_no=1011">데일리 후드 집업</a>
+    <p class="card__price"><b>69,000</b>원</p>
+    <p class="card__rv"><b class="star">★</b><b>4.8</b> <span>(534)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1012" data-idx="11" data-cat="outer" data-support="" data-price="119000" data-name="윈터 패딩 베스트" data-badges="" data-new="111" data-isnew="0" data-best="56">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1012" aria-label="윈터 패딩 베스트"><img class="card__img" src="img/fl-p12-a.webp" alt="윈터 패딩 베스트" width="800" height="1000" loading="lazy"></a>
+    
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    
+    <button type="button" class="card__quick" aria-label="윈터 패딩 베스트 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">아우터</span></div>
+    <a class="card__name" href="detail.html?product_no=1012">윈터 패딩 베스트</a>
+    <p class="card__price"><span class="pct">14%</span><b>119,000</b>원<s>139,000</s></p>
+    <p class="card__rv"><b class="star">★</b><b>4.8</b> <span>(194)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1013" data-idx="12" data-cat="goods" data-support="" data-price="39000" data-name="TPE 요가매트 6mm" data-badges="BEST" data-new="112" data-isnew="0" data-best="4">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1013" aria-label="TPE 요가매트 6mm"><img class="card__img" src="img/fl-p13-a.webp" alt="TPE 요가매트 6mm" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--best">BEST</span></div>
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1013" data-ci="0" style="--c:#2A2C2F" aria-label="차콜" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1013" data-ci="1" style="--c:#C9CC8B" aria-label="올리브" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1013" data-ci="2" style="--c:#3C76C4" aria-label="블루" aria-pressed="false"></button><span class="card__col">차콜</span></div>
+    <button type="button" class="card__quick" aria-label="TPE 요가매트 6mm 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">용품</span></div>
+    <a class="card__name" href="detail.html?product_no=1013">TPE 요가매트 6mm</a>
+    <p class="card__price"><span class="pct">13%</span><b>39,000</b>원<s>45,000</s></p>
+    <p class="card__rv"><b class="star">★</b><b>4.9</b> <span>(1,288)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1014" data-idx="13" data-cat="goods" data-support="" data-price="35000" data-name="스포츠 더플백 30L" data-badges="" data-new="113" data-isnew="0" data-best="8">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1014" aria-label="스포츠 더플백 30L"><img class="card__img" src="img/fl-p14-a.webp" alt="스포츠 더플백 30L" width="800" height="1000" loading="lazy"></a>
+    
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1014" data-ci="0" style="--c:#A9ACB2" aria-label="그레이" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1014" data-ci="1" style="--c:#1E2023" aria-label="블랙" aria-pressed="false"></button><span class="card__col">그레이</span></div>
+    <button type="button" class="card__quick" aria-label="스포츠 더플백 30L 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">용품</span></div>
+    <a class="card__name" href="detail.html?product_no=1014">스포츠 더플백 30L</a>
+    <p class="card__price"><b>35,000</b>원</p>
+    <p class="card__rv"><b class="star">★</b><b>4.8</b> <span>(421)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1015" data-idx="14" data-cat="goods" data-support="" data-price="25000" data-name="스테인리스 보틀 600ml" data-badges="" data-new="114" data-isnew="0" data-best="58">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1015" aria-label="스테인리스 보틀 600ml"><img class="card__img" src="img/fl-p15-a.webp" alt="스테인리스 보틀 600ml" width="800" height="1000" loading="lazy"></a>
+    
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1015" data-ci="0" style="--c:#EDEDEA" aria-label="화이트" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1015" data-ci="1" style="--c:#2E6FC8" aria-label="블루" aria-pressed="false"></button><span class="card__col">화이트</span></div>
+    <button type="button" class="card__quick" aria-label="스테인리스 보틀 600ml 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">용품</span></div>
+    <a class="card__name" href="detail.html?product_no=1015">스테인리스 보틀 600ml</a>
+    <p class="card__price"><b>25,000</b>원</p>
+    <p class="card__rv"><b class="star">★</b><b>4.8</b> <span>(389)</span></p>
+  </div>
+</li>
+<li class="card" data-no="1016" data-idx="15" data-cat="goods" data-support="" data-price="19000" data-name="루프 밴드 세트" data-badges="SET" data-new="115" data-isnew="0" data-best="59">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1016" aria-label="루프 밴드 세트"><img class="card__img" src="img/fl-p16-a.webp" alt="루프 밴드 세트" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--set">SET</span></div>
+    <button type="button" class="card__wish" aria-label="찜하기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A3.9 3.9 0 0 1 12 8.3 3.9 3.9 0 0 1 19 10.6c0 5-7 9.4-7 9.4z"/></svg></button>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1016" data-ci="0" style="--c:#9C8FD6" aria-label="퍼플" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1016" data-ci="1" style="--c:#F0A6AE" aria-label="핑크" aria-pressed="false"></button><span class="card__col">퍼플</span></div>
+    <button type="button" class="card__quick" aria-label="루프 밴드 세트 장바구니 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5h12l-1 11H7z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg></button>
+  </div>
+  <div class="card__info">
+    <div class="card__top"><span class="card__cat">용품</span></div>
+    <a class="card__name" href="detail.html?product_no=1016">루프 밴드 세트</a>
+    <p class="card__price"><span class="pct">24%</span><b>19,000</b>원<s>25,000</s></p>
+    <p class="card__rv"><b class="star">★</b><b>4.8</b> <span>(597)</span></p>
+  </div>
+</li>
+</ul>
+  </div>
+
+  <div class="shop__empty" id="listEmpty" hidden>
+    선택한 조건에 맞는 상품이 없습니다.<br>다른 카테고리나 서포트 레벨로 찾아보세요.
+    <div><a class="btn btn--line btn--sm" href="list.html">전체 상품 보기</a></div>
+  </div>
+
+  <div class="listbn">
+    <div class="listbn__in">
+      <div>
+        <b data-edit="listbn-title">사이즈가 고민된다면</b>
+        <p data-edit="listbn-desc">레깅스 · 브라탑 · 아우터 실측표를 확인해 보세요. 카드 안내와 비교하면 사이즈를 고르기 쉽습니다.</p>
+      </div>
+      <button type="button" class="btn btn--line btn--sm" data-size-open="leggings">사이즈 가이드 보기</button>
+    </div>
+  </div>
+
+</main>
+
+<!-- 사이즈 가이드 모달 -->
+<div class="modal" id="sizeModal" aria-hidden="true">
+  <div class="modal__dim" data-sz-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-label="사이즈 가이드">
+    <div class="modal__head">
+      <b>사이즈 가이드</b>
+      <button type="button" aria-label="닫기" data-sz-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+      </button>
+    </div>
+    <div class="sztabs" id="sizeTabs" role="tablist" aria-label="종류 선택">
+      <button type="button" class="sztab is-on" data-sztype="leggings">레깅스</button>
+      <button type="button" class="sztab" data-sztype="bra">브라탑</button>
+      <button type="button" class="sztab" data-sztype="outer">아우터</button>
+    </div>
+    <div class="sztablewrap" id="sizeTableWrap"></div>
+    <p class="sznote" id="sizeNote"></p>
+  </div>
+</div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     푸터 — 상호·주소·전화·이메일은 카페24 [쇼핑몰 정보] 값을 그대로 불러옵니다.
+       · 샘플몰에는 실제 매장이 없는 주소가 들어 있습니다.
+     ══════════════════════════════════════════════════════════════════════════ -->
+<footer class="ftr">
+    <div module="Layout_footer">
+        <div class="ftr__in">
+            <div class="ftr__top">
+                <div class="ftr__brandcol">
+                    <div class="ftr__brand">
+                        <b>FLOW</b>
+                        <span>SEOUL</span>
+                    </div>
+                    <p class="ftr__desc" data-edit="footer-desc">요가, 필라테스, 러닝을 위한 여성 애슬레저. 서울에서 디자인하고 만듭니다.</p>
+                </div>
+                <div class="ftr__col">
+                    <h4>SHOP</h4>
+                    <ul>
+                        <li><a href="list.html?filter=new">신상품</a></li>
+                        <li><a href="list.html?cate_no=31">레깅스</a></li>
+                        <li><a href="list.html?cate_no=32">브라탑</a></li>
+                        <li><a href="list.html?cate_no=33">아우터</a></li>
+                        <li><a href="list.html?cate_no=34">용품</a></li>
+                    </ul>
+                </div>
+                <div class="ftr__col">
+                    <h4>HELP</h4>
+                    <ul>
+                        <li><a href="/shopinfo/guide.html">배송 · 교환 · 반품</a></li>
+                        <li><a href="/board/faq/list.html">자주 묻는 질문</a></li>
+                        <li><a href="/board/index.html">1:1 문의</a></li>
+                        <li><a href="/myshop/order/list.html">주문조회</a></li>
+                    </ul>
+                </div>
+                <div class="ftr__col">
+                    <h4>CONTACT</h4>
+                    <p>010-7557-2830<br>jkl3790@naver.com<br>평일 10:00–18:00<br>점심 12:30–13:30 · 주말·공휴일 휴무</p>
+                </div>
+            </div>
+
+            <p class="ftr__legal">
+                상호 플로우랩 · 대표 최상욱 · 사업자등록번호 123-45-67890<br>
+                통신판매업신고 제2026-경기고양-0001호 · 개인정보보호책임자 최상욱<br>
+                [10353] 경기 고양시 일산서구 고양대로 666 어반스카이 6층 · 010-7557-2830 · jkl3790@naver.com
+            </p>
+            <div class="ftr__bottom">
+                <span>© 2026 FLOW — YOGA · PILATES · RUNNING</span>
+                <span>SKIN BY SW STUDIO</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ══════════════ 모바일 하단 퀵바 ══════════════ -->
+<nav class="mbar" aria-label="빠른 메뉴">
+    <div class="mbar__in">
+        <a href="index.html" data-mbar="home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7" /><path d="M6.6 10v9.4h10.8V10" /></svg>
+            홈
+        </a>
+        <button type="button" data-open="menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15" /></svg>
+            카테고리
+        </button>
+        <button type="button" data-open="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" /><path d="M15.7 15.7 21 21" /></svg>
+            검색
+        </button>
+        <a href="basket.html" data-bag-open>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 8.4h12.8l-1 11.2H6.6z" /><path d="M9 8.4a3 3 0 0 1 6 0" /></svg>
+            <span class="mbar__n" data-count="0">0</span>
+            장바구니
+        </a>
+    </div>
+</nav>
+
+<!-- ══════════════ 모바일 메뉴 ══════════════ -->
+<div class="layer layer--left" id="layer-menu" aria-hidden="true">
+    <div class="layer__dim" data-close></div>
+    <div class="layer__panel">
+        <div class="layer__head">
+            <b>FLOW SEOUL</b>
+            <button class="layer__close" type="button" aria-label="메뉴 닫기" data-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+            </button>
+        </div>
+        <nav class="menu__nav" aria-label="모바일 메뉴">
+            <a href="list.html?filter=new">신상품 <span>NEW</span></a>
+            <a href="list.html?sort=best">베스트셀러 <span>BEST</span></a>
+            <a href="index.html#promo">레깅스 1+1 <span>EVENT</span></a>
+            <a href="basket.html" data-bag-open>장바구니 <em data-count="0">0</em></a>
+            <a href="/myshop/order/list.html">주문조회 <span>MY</span></a>
+        </nav>
+        <div class="menu__sub" aria-label="카테고리">
+            <a href="list.html?cate_no=31">레깅스</a>
+            <a href="list.html?cate_no=32">브라탑</a>
+            <a href="list.html?cate_no=33">아우터</a>
+            <a href="list.html?cate_no=34">용품</a>
+        </div>
+        <div class="menu__foot">
+            고객센터 010-7557-2830<br>평일 10:00–18:00 · 점심 12:30–13:30<br>
+            <a href="/member/login.html">로그인</a> · <a href="/member/join.html">회원가입</a> · <a href="/board/index.html">1:1 문의</a>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════ 검색 ══════════════ -->
+<div class="layer layer--top" id="layer-search" aria-hidden="true">
+    <div class="layer__dim" data-close></div>
+    <div class="layer__panel">
+        <div class="layer__head">
+            <b>무엇을 찾으세요?</b>
+            <button class="layer__close" type="button" aria-label="검색 닫기" data-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+            </button>
+        </div>
+        <form class="search__form" id="searchForm" action="#" method="get" role="search">
+            <input type="text" name="keyword" placeholder="기모 레깅스, 하이서포트 브라탑, 요가매트…" aria-label="검색어" autocomplete="off" />
+            <button type="submit" aria-label="검색 실행">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" /><path d="M15.7 15.7 21 21" /></svg>
+            </button>
+        </form>
+        <div class="search__hint">
+            <span>추천</span>
+            <a href="list.html?filter=new">신상품</a>
+            <a href="list.html?cate_no=31">레깅스</a>
+            <a href="list.html?cate_no=32">브라탑</a>
+            <a href="list.html?cate_no=34">요가매트</a>
+            <a href="index.html#promo">1+1 기획전</a>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════ 장바구니 드로어 ══════════════ -->
+<div class="drawer" id="drawerBag" aria-hidden="true" data-empty="1">
+    <div class="drawer__dim" data-close-bag></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="장바구니">
+        <div class="drawer__head">
+            <b>장바구니 <em id="bagCountTxt">0</em></b>
+            <button class="drawer__close" type="button" aria-label="장바구니 닫기" data-close-bag>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+            </button>
+        </div>
+        <div class="drawer__ship">
+            <span id="bagShipTxt">5만원 이상 구매 시 <b>배송비 무료</b></span>
+            <div class="shipline"><i id="bagShipFill"></i></div>
+        </div>
+        <ul class="baglist" id="bagList"></ul>
+        <div class="drawer__empty">
+            장바구니가 비어 있습니다.<br>마음에 드는 제품을 담아 보세요.
+            <div><a class="btn btn--line btn--sm" href="index.html#best">베스트셀러 보기</a></div>
+        </div>
+        <div class="drawer__foot">
+            <div class="dsum"><span>상품 합계</span><span id="bagSub">0원</span></div>
+            <div class="dsum"><span>배송비</span><span id="bagShipCost">무료</span></div>
+            <div class="dsum total"><span>결제 예정 금액</span><b id="bagTotal">0원</b></div>
+            <div class="drawer__btns">
+                <a class="btn btn--line btn--sm" href="basket.html">장바구니 보기</a>
+                <a class="btn btn--ink btn--sm" href="/order/orderform.html">주문하기</a>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ?edit=1 미리보기 편집 모드 안내 (실제 카페24 운영 화면에서는 뜨지 않습니다) -->
+<div class="editbar" id="editbar">
+    <b>미리보기 편집</b>
+    <span>점선이 있는 글자를 눌러 고쳐 보세요</span>
+    <button type="button" data-edit-reset>원래대로</button>
+    <button type="button" data-edit-close>끝내기</button>
+</div>
+<div class="editnote" id="editnote">
+    <div class="editnote__in">
+        <h4>미리보기에서 글자를 직접 고쳐 보세요</h4>
+        <p>주소 끝에 <b>?edit=1</b> 을 붙이면 이 안내가 열립니다. 편집을 시작하면 점선 표시가 된 제목·소개 글을 눌러 바로 고칠 수 있고, 고친 내용은 이 브라우저에만 저장됩니다.</p>
+        <ul>
+            <li>실제 쇼핑몰에서는 카페24 관리자 &gt; 디자인 편집에서 같은 문구를 고칩니다.</li>
+            <li>사진은 관리자 &gt; 디자인 &gt; 이미지 관리에서 교체합니다.</li>
+            <li>색상은 /css/flow.css 상단 :root 값으로 바꿉니다.</li>
+        </ul>
+        <button class="btn btn--ink" type="button" data-edit-start>편집 시작</button>
+    </div>
+</div>
+
+<iframe name="ifrmProcess" src="about:blank" style="display:none" title="처리 프레임"></iframe>
+</body>
+</html>

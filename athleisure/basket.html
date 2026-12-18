@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <!-- PG크로스브라우징필수내용 -->
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <!-- // PG크로스브라우징필수내용 -->
+
+    <title>FLOW — 요가 · 필라테스 · 러닝</title>
+
+    <link rel="preload" href="img/fl-pretendard-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="img/fl-pretendard-700.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- 카페24 기본 스타일 (지우지 마세요) -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <!-- FLOW 스킨 스타일 — 색상 변경은 /css/flow.css 상단 :root 참고 -->
+    <link rel="stylesheet" href="css/flow.css">
+
+    
+    
+    
+    <script>window.FLOW_PREVIEW = true; window.FLOW_IMG_BASE = "img/";</script>
+    <script src="js/flow-data.js"></script>
+    <script src="js/flow.js"></script>
+</head>
+<body id="main" class="p-home p-basket">
+
+<div id="skipNavigation"><p><a href="#contents">본문 바로가기</a></p></div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     상단 안내 띠 — 문구는 아래 <b> 와 span 글자를 고치면 됩니다.
+     ══════════════════════════════════════════════════════════════════════════ -->
+<div class="announce">
+    <div class="announce__in">
+        <b>신규 가입 10% 쿠폰</b><i></i>
+        <span>5만원 이상 무료배송</span><i class="only-desk"></i>
+        <span class="only-desk">평일 14시 이전 당일 출고</span>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     헤더
+       · 로고 글자 : 아래 .hdr__brand 의 <b>FLOW</b> / <span>SEOUL</span>
+       · 메뉴 이름·주소 : .hdr__nav 의 <a> (7개)
+     ══════════════════════════════════════════════════════════════════════════ -->
+<header class="hdr" id="hdr">
+    <div class="hdr__in">
+        <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" data-open="menu">
+            <span></span><span></span>
+        </button>
+
+        <a class="hdr__brand" href="index.html" aria-label="FLOW 홈">
+            <b data-edit="brand-en">FLOW</b>
+            <span data-edit="brand-sub">SEOUL</span>
+        </a>
+
+        <nav class="hdr__nav" aria-label="주요 메뉴">
+            <a href="list.html?filter=new" data-nav="new">신상품</a>
+            <a href="list.html?sort=best" data-nav="best">베스트</a>
+            <a href="list.html?cate_no=31" data-nav="leggings">레깅스</a>
+            <a href="list.html?cate_no=32" data-nav="bra">브라탑</a>
+            <a href="list.html?cate_no=33" data-nav="outer">아우터</a>
+            <a href="list.html?cate_no=34" data-nav="goods">용품</a>
+            <a href="index.html#promo" data-nav="promo">기획전</a>
+        </nav>
+
+        <div class="hdr__right">
+            <div class="hdr__util" module="Layout_statelogoff">
+                <a href="/member/login.html">로그인</a>
+                <a href="/member/join.html">회원가입</a>
+                <a href="/myshop/order/list.html">주문조회</a>
+            </div>
+            <button class="icobtn" type="button" aria-label="검색" data-open="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" /><path d="M15.7 15.7 21 21" /></svg>
+            </button>
+
+            <div module="Layout_orderBasketcount">
+                <a class="icobtn" href="basket.html" data-bag-open aria-label="장바구니">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 8.4h12.8l-1 11.2H6.6z" /><path d="M9 8.4a3 3 0 0 1 6 0" /></svg>
+                    <span class="cart-n" data-count="0">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ══════════════ 본문 ══════════════ -->
+<div id="wrap">
+    <div id="container">
+        <div id="contents">
+            <!-- ══════════════════════════════════════════════════════════════════════════
+     ▣ 장바구니 (/order/basket.html)
+       구매자 수정 안내
+       · 카페24 장바구니 모듈 대신 이 스킨의 모양으로 그린 페이지입니다.
+         미리보기에서는 브라우저에 담긴 장바구니(localStorage)를 그대로 보여 주고,
+         실제 쇼핑몰에서는 /order/basket.html 로 연결됩니다.
+       · 배송비 기준(5만원)은 .summary__note 와 /js/flow-data.js 의 ship 값을 함께 고치세요.
+     ══════════════════════════════════════════════════════════════════════════ -->
+<main class="bag" id="pageBag">
+
+  <div class="pagehd">
+    <div class="pagehd__in">
+      <div>
+        <p class="eyebrow">BASKET</p>
+        <h1>장바구니</h1>
+        <p class="pagehd__sub">담아 둔 상품을 확인하고 수량을 바꿀 수 있습니다.</p>
+      </div>
+      <p class="crumb"><a href="index.html">홈</a><i>/</i><b>장바구니</b></p>
+    </div>
+  </div>
+
+  <div class="bag__in">
+    <div>
+      <div class="bag__head">
+        <span>장바구니 상품 <b id="bagHeadCount">0개</b></span>
+        <span>수량 변경 · 삭제 가능</span>
+      </div>
+
+      <ul class="bag__list" id="pageBagList">
+        <li class="bag__item" data-bag-i="0">
+          <a class="bag__fig" href="detail.html?product_no=1001"><img src="img/fl-p01-a.webp" alt="에어리 기모 레깅스" width="96" height="120"></a>
+          <div>
+            <a class="bag__name" href="detail.html?product_no=1001">에어리 기모 레깅스</a>
+            <p class="bag__opt">블랙 · M</p>
+            <div class="bag__mid">
+              <span class="stepper stepper--sm">
+                <button type="button" data-bag-step="-1" aria-label="수량 줄이기">−</button>
+                <input type="text" value="1" inputmode="numeric" aria-label="수량" readonly>
+                <button type="button" data-bag-step="1" aria-label="수량 늘리기">+</button>
+              </span>
+            </div>
+          </div>
+          <div class="bag__price">
+            <b>59,000<small>원</small></b>
+            <em class="remove" data-bag-remove>삭제</em>
+          </div>
+        </li>
+        <li class="bag__item" data-bag-i="1">
+          <a class="bag__fig" href="detail.html?product_no=1006"><img src="img/fl-p06-a.webp" alt="하이서포트 브라탑" width="96" height="120"></a>
+          <div>
+            <a class="bag__name" href="detail.html?product_no=1006">하이서포트 브라탑</a>
+            <p class="bag__opt">블랙 · M</p>
+            <div class="bag__mid">
+              <span class="stepper stepper--sm">
+                <button type="button" data-bag-step="-1" aria-label="수량 줄이기">−</button>
+                <input type="text" value="1" inputmode="numeric" aria-label="수량" readonly>
+                <button type="button" data-bag-step="1" aria-label="수량 늘리기">+</button>
+              </span>
+            </div>
+          </div>
+          <div class="bag__price">
+            <b>49,000<small>원</small></b>
+            <em class="remove" data-bag-remove>삭제</em>
+          </div>
+        </li>
+        <li class="bag__item" data-bag-i="2">
+          <a class="bag__fig" href="detail.html?product_no=1013"><img src="img/fl-p13-a.webp" alt="TPE 요가매트 6mm" width="96" height="120"></a>
+          <div>
+            <a class="bag__name" href="detail.html?product_no=1013">TPE 요가매트 6mm</a>
+            <p class="bag__opt">차콜 · ONE SIZE</p>
+            <div class="bag__mid">
+              <span class="stepper stepper--sm">
+                <button type="button" data-bag-step="-1" aria-label="수량 줄이기">−</button>
+                <input type="text" value="1" inputmode="numeric" aria-label="수량" readonly>
+                <button type="button" data-bag-step="1" aria-label="수량 늘리기">+</button>
+              </span>
+            </div>
+          </div>
+          <div class="bag__price">
+            <b>39,000<small>원</small></b>
+            <em class="remove" data-bag-remove>삭제</em>
+          </div>
+        </li>
+      </ul>
+
+      <div class="bag__empty" id="bagEmpty" hidden>
+        장바구니가 비어 있습니다.<br>마음에 드는 제품을 담아 보세요.
+        <div><a class="btn btn--line btn--sm" href="list.html">전체 상품 보기</a></div>
+      </div>
+
+      <p style="margin-top:18px"><a class="u-link" href="list.html">계속 쇼핑하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg></a></p>
+    </div>
+
+    <aside class="summary" id="bagSummary">
+      <h3>결제 예정 금액</h3>
+      <div class="summary__row"><span>상품 합계</span><span id="bagGoods">147,000원</span></div>
+      <div class="summary__row"><span>배송비</span><span id="bagShip">무료</span></div>
+      <div class="summary__row total"><span>결제 예정 금액</span><b id="bagTotalPage">147,000원</b></div>
+      <a class="btn btn--ink" href="/order/orderform.html" id="bagOrder">주문하기</a>
+      <p class="summary__note" id="bagShipNote">무료배송 기준(50,000원)을 충족했습니다.</p>
+      <div class="summary__ben">
+        <span>5만원 이상 무료배송 · 미만 3,000원</span>
+        <span>평일 14시 이전 결제 시 당일 출고</span>
+        <span>수령 후 30일 이내 교환·반품</span>
+      </div>
+    </aside>
+  </div>
+
+</main>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     푸터 — 상호·주소·전화·이메일은 카페24 [쇼핑몰 정보] 값을 그대로 불러옵니다.
+       · 샘플몰에는 실제 매장이 없는 주소가 들어 있습니다.
+     ══════════════════════════════════════════════════════════════════════════ -->
+<footer class="ftr">
+    <div module="Layout_footer">
+        <div class="ftr__in">
+            <div class="ftr__top">
+                <div class="ftr__brandcol">
+                    <div class="ftr__brand">
+                        <b>FLOW</b>
+                        <span>SEOUL</span>
+                    </div>
+                    <p class="ftr__desc" data-edit="footer-desc">요가, 필라테스, 러닝을 위한 여성 애슬레저. 서울에서 디자인하고 만듭니다.</p>
+                </div>
+                <div class="ftr__col">
+                    <h4>SHOP</h4>
+                    <ul>
+                        <li><a href="list.html?filter=new">신상품</a></li>
+                        <li><a href="list.html?cate_no=31">레깅스</a></li>
+                        <li><a href="list.html?cate_no=32">브라탑</a></li>
+                        <li><a href="list.html?cate_no=33">아우터</a></li>
+                        <li><a href="list.html?cate_no=34">용품</a></li>
+                    </ul>
+                </div>
+                <div class="ftr__col">
+                    <h4>HELP</h4>
+                    <ul>
+                        <li><a href="/shopinfo/guide.html">배송 · 교환 · 반품</a></li>
+                        <li><a href="/board/faq/list.html">자주 묻는 질문</a></li>
+                        <li><a href="/board/index.html">1:1 문의</a></li>
+                        <li><a href="/myshop/order/list.html">주문조회</a></li>
+                    </ul>
+                </div>
+                <div class="ftr__col">
+                    <h4>CONTACT</h4>
+                    <p>010-7557-2830<br>jkl3790@naver.com<br>평일 10:00–18:00<br>점심 12:30–13:30 · 주말·공휴일 휴무</p>
+                </div>
+            </div>
+
+            <p class="ftr__legal">
+                상호 플로우랩 · 대표 최상욱 · 사업자등록번호 123-45-67890<br>
+                통신판매업신고 제2026-경기고양-0001호 · 개인정보보호책임자 최상욱<br>
+                [10353] 경기 고양시 일산서구 고양대로 666 어반스카이 6층 · 010-7557-2830 · jkl3790@naver.com
+            </p>
+            <div class="ftr__bottom">
+                <span>© 2026 FLOW — YOGA · PILATES · RUNNING</span>
+                <span>SKIN BY SW STUDIO</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ══════════════ 모바일 하단 퀵바 ══════════════ -->
+<nav class="mbar" aria-label="빠른 메뉴">
+    <div class="mbar__in">
+        <a href="index.html" data-mbar="home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7" /><path d="M6.6 10v9.4h10.8V10" /></svg>
+            홈
+        </a>
+        <button type="button" data-open="menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15" /></svg>
+            카테고리
+        </button>
+        <button type="button" data-open="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" /><path d="M15.7 15.7 21 21" /></svg>
+            검색
+        </button>
+        <a href="basket.html" data-bag-open>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 8.4h12.8l-1 11.2H6.6z" /><path d="M9 8.4a3 3 0 0 1 6 0" /></svg>
+            <span class="mbar__n" data-count="0">0</span>
+            장바구니
+        </a>
+    </div>
+</nav>
+
+<!-- ══════════════ 모바일 메뉴 ══════════════ -->
+<div class="layer layer--left" id="layer-menu" aria-hidden="true">
+    <div class="layer__dim" data-close></div>
+    <div class="layer__panel">
+        <div class="layer__head">
+            <b>FLOW SEOUL</b>
+            <button class="layer__close" type="button" aria-label="메뉴 닫기" data-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+            </button>
+        </div>
+        <nav class="menu__nav" aria-label="모바일 메뉴">
+            <a href="list.html?filter=new">신상품 <span>NEW</span></a>
+            <a href="list.html?sort=best">베스트셀러 <span>BEST</span></a>
+            <a href="index.html#promo">레깅스 1+1 <span>EVENT</span></a>
+            <a href="basket.html" data-bag-open>장바구니 <em data-count="0">0</em></a>
+            <a href="/myshop/order/list.html">주문조회 <span>MY</span></a>
+        </nav>
+        <div class="menu__sub" aria-label="카테고리">
+            <a href="list.html?cate_no=31">레깅스</a>
+            <a href="list.html?cate_no=32">브라탑</a>
+            <a href="list.html?cate_no=33">아우터</a>
+            <a href="list.html?cate_no=34">용품</a>
+        </div>
+        <div class="menu__foot">
+            고객센터 010-7557-2830<br>평일 10:00–18:00 · 점심 12:30–13:30<br>
+            <a href="/member/login.html">로그인</a> · <a href="/member/join.html">회원가입</a> · <a href="/board/index.html">1:1 문의</a>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════ 검색 ══════════════ -->
+<div class="layer layer--top" id="layer-search" aria-hidden="true">
+    <div class="layer__dim" data-close></div>
+    <div class="layer__panel">
+        <div class="layer__head">
+            <b>무엇을 찾으세요?</b>
+            <button class="layer__close" type="button" aria-label="검색 닫기" data-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+            </button>
+        </div>
+        <form class="search__form" id="searchForm" action="#" method="get" role="search">
+            <input type="text" name="keyword" placeholder="기모 레깅스, 하이서포트 브라탑, 요가매트…" aria-label="검색어" autocomplete="off" />
+            <button type="submit" aria-label="검색 실행">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4" /><path d="M15.7 15.7 21 21" /></svg>
+            </button>
+        </form>
+        <div class="search__hint">
+            <span>추천</span>
+            <a href="list.html?filter=new">신상품</a>
+            <a href="list.html?cate_no=31">레깅스</a>
+            <a href="list.html?cate_no=32">브라탑</a>
+            <a href="list.html?cate_no=34">요가매트</a>
+            <a href="index.html#promo">1+1 기획전</a>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════ 장바구니 드로어 ══════════════ -->
+<div class="drawer" id="drawerBag" aria-hidden="true" data-empty="1">
+    <div class="drawer__dim" data-close-bag></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="장바구니">
+        <div class="drawer__head">
+            <b>장바구니 <em id="bagCountTxt">0</em></b>
+            <button class="drawer__close" type="button" aria-label="장바구니 닫기" data-close-bag>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+            </button>
+        </div>
+        <div class="drawer__ship">
+            <span id="bagShipTxt">5만원 이상 구매 시 <b>배송비 무료</b></span>
+            <div class="shipline"><i id="bagShipFill"></i></div>
+        </div>
+        <ul class="baglist" id="bagList"></ul>
+        <div class="drawer__empty">
+            장바구니가 비어 있습니다.<br>마음에 드는 제품을 담아 보세요.
+            <div><a class="btn btn--line btn--sm" href="index.html#best">베스트셀러 보기</a></div>
+        </div>
+        <div class="drawer__foot">
+            <div class="dsum"><span>상품 합계</span><span id="bagSub">0원</span></div>
+            <div class="dsum"><span>배송비</span><span id="bagShipCost">무료</span></div>
+            <div class="dsum total"><span>결제 예정 금액</span><b id="bagTotal">0원</b></div>
+            <div class="drawer__btns">
+                <a class="btn btn--line btn--sm" href="basket.html">장바구니 보기</a>
+                <a class="btn btn--ink btn--sm" href="/order/orderform.html">주문하기</a>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ?edit=1 미리보기 편집 모드 안내 (실제 카페24 운영 화면에서는 뜨지 않습니다) -->
+<div class="editbar" id="editbar">
+    <b>미리보기 편집</b>
+    <span>점선이 있는 글자를 눌러 고쳐 보세요</span>
+    <button type="button" data-edit-reset>원래대로</button>
+    <button type="button" data-edit-close>끝내기</button>
+</div>
+<div class="editnote" id="editnote">
+    <div class="editnote__in">
+        <h4>미리보기에서 글자를 직접 고쳐 보세요</h4>
+        <p>주소 끝에 <b>?edit=1</b> 을 붙이면 이 안내가 열립니다. 편집을 시작하면 점선 표시가 된 제목·소개 글을 눌러 바로 고칠 수 있고, 고친 내용은 이 브라우저에만 저장됩니다.</p>
+        <ul>
+            <li>실제 쇼핑몰에서는 카페24 관리자 &gt; 디자인 편집에서 같은 문구를 고칩니다.</li>
+            <li>사진은 관리자 &gt; 디자인 &gt; 이미지 관리에서 교체합니다.</li>
+            <li>색상은 /css/flow.css 상단 :root 값으로 바꿉니다.</li>
+        </ul>
+        <button class="btn btn--ink" type="button" data-edit-start>편집 시작</button>
+    </div>
+</div>
+
+<iframe name="ifrmProcess" src="about:blank" style="display:none" title="처리 프레임"></iframe>
+</body>
+</html>
