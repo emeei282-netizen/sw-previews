@@ -480,7 +480,7 @@
         return '<article class="lookblock' + rev + '" id="' + l.id + '">' +
           '<div class="lookblock__in">' +
           '<div class="lookblock__media"><figure class="lookblock__fig">' +
-          '<img src="' + imgSrc(l.photo) + '" alt="LOOK ' + l.no + ' — ' + esc(l.title) + ' 착장" width="1000" height="1250" loading="lazy">' +
+          '<img src="' + imgSrc(l.photo) + '" data-edit-img="' + l.id + '" alt="LOOK ' + l.no + ' — ' + esc(l.title) + ' 착장" width="1000" height="1250" loading="lazy">' +
           '<span class="look__num">' + l.no + '</span><span class="look__tag">LOOK ' + l.no + ' — WINTER 26</span>' +
           '</figure></div>' +
           '<div class="lookblock__body">' +
@@ -800,6 +800,46 @@
       var store = {};
       try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (err) { store = {}; }
 
+      function applyImgs() {
+        $$('img[data-edit-img]').forEach(function (img) {
+          var k = 'img:' + img.getAttribute('data-edit-img');
+          if (store[k]) img.src = store[k];
+        });
+      }
+      function enableImgs() {
+        $$('img[data-edit-img]').forEach(function (img) {
+          if (img.getAttribute('data-edit-btn') === '1') return;
+          img.setAttribute('data-edit-btn', '1');
+          var btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'imgbtn'; btn.textContent = '사진 바꾸기';
+          var input = document.createElement('input');
+          input.type = 'file'; input.accept = 'image/*'; input.style.display = 'none';
+          img.parentNode.appendChild(btn);
+          img.parentNode.appendChild(input);
+          on(btn, 'click', function (e) { e.preventDefault(); input.click(); });
+          on(input, 'change', function () {
+            var f = input.files && input.files[0]; if (!f) return;
+            var fr = new FileReader();
+            fr.onload = function () {
+              var im = new Image();
+              im.onload = function () {
+                var max = 1200, sc = Math.min(1, max / Math.max(im.width, im.height));
+                var cv = document.createElement('canvas');
+                cv.width = Math.round(im.width * sc); cv.height = Math.round(im.height * sc);
+                cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+                var data = cv.toDataURL('image/jpeg', 0.82);
+                img.src = data;
+                store['img:' + img.getAttribute('data-edit-img')] = data;
+                try { localStorage.setItem(KEY, JSON.stringify(store)); toast('사진이 바뀌었습니다 (이 브라우저에만 저장)'); }
+                catch (err) { toast('용량이 커서 이번 화면에만 적용됩니다'); }
+              };
+              im.src = fr.result;
+            };
+            fr.readAsDataURL(f);
+            input.value = '';
+          });
+        });
+      }
       function apply() {
         $$('[data-edit]').forEach(function (el) {
           var k = el.getAttribute('data-edit');
@@ -808,6 +848,7 @@
             else el.textContent = store[k];
           }
         });
+        applyImgs();
       }
       function enable() {
         document.documentElement.classList.add('is-edit');
@@ -820,6 +861,7 @@
             try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (err) { }
           });
         });
+        enableImgs();
       }
       var note = $('#editnote');
       if (note) {
