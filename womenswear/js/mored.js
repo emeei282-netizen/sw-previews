@@ -439,7 +439,7 @@
     (function () {
       var root = $('#lookSticky');
       if (!root) return;
-      var fig = $('#lookFig'), photo = $('#lookPhoto'), num = $('#lookNum'), tag = $('#lookTag');
+      var fig = $('#lookFig'), photo = $('#lookPhoto'), num = $('#lookNum');
       var title = $('#lookTitle'), en = $('#lookEn'), desc = $('#lookDesc'), note = $('#lookNote');
       var items = $('#lookItems'), allBtn = $('#lookAll');
       var tabs = $$('.looktab', root);
@@ -452,8 +452,7 @@
         var apply = function () {
           photo.src = imgSrc(l.photo);
           photo.alt = 'LOOK ' + l.no + ' — ' + l.title + ' 착장';
-          if (num) num.textContent = l.no;
-          if (tag) tag.textContent = 'LOOK ' + l.no + ' — WINTER 26';
+          if (num) num.textContent = 'LOOK ' + l.no;
           if (title) title.textContent = l.title;
           if (en) en.textContent = l.en;
           if (desc) desc.textContent = l.desc;
@@ -481,10 +480,10 @@
           '<div class="lookblock__in">' +
           '<div class="lookblock__media"><figure class="lookblock__fig">' +
           '<img src="' + imgSrc(l.photo) + '" data-edit-img="' + l.id + '" alt="LOOK ' + l.no + ' — ' + esc(l.title) + ' 착장" width="1000" height="1250" loading="lazy">' +
-          '<span class="look__num">' + l.no + '</span><span class="look__tag">LOOK ' + l.no + ' — WINTER 26</span>' +
+          '<span class="look__num">LOOK ' + l.no + '</span>' +
           '</figure></div>' +
           '<div class="lookblock__body">' +
-          '<p class="lookblock__no">' + l.no + '</p>' +
+          '<p class="lookblock__no">LOOK ' + l.no + '</p>' +
           '<h2 class="lookblock__title">' + esc(l.title) + '</h2>' +
           '<p class="lookblock__en">' + esc(l.en) + '</p>' +
           '<p class="lookblock__desc">' + esc(l.desc) + '</p>' +
@@ -492,7 +491,7 @@
           '<ul class="lookblock__items">' + l.items.map(function (it, k) { return lookItemHTML(it, l, k); }).join('') + '</ul>' +
           '<div class="lookblock__foot">' +
           '<button type="button" class="btn btn--ink btn--sm" data-add-look="' + i + '">룩 전체 담기</button>' +
-          '<a class="btn btn--line btn--sm" href="' + detailHref(l.items[0].no) + '">첫 번째 아이템 보기</a>' +
+          '<a class="btn btn--line btn--sm" href="' + detailHref(l.items[0].no) + '">대표 상품 보기</a>' +
           '</div></div></div></article>';
       }).join('');
     })();
