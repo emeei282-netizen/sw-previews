@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <!-- PG크로스브라우징필수내용 -->
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <!-- // PG크로스브라우징필수내용 -->
+
+    <title>포우즈 PAWS — 반려동물 용품·간식·리빙</title>
+
+    <link rel="preload" href="img/pa-pretendard-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="img/pa-pretendard-600.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- 카페24 기본 스타일 (지우지 마세요) -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    <!-- 포우즈 PAWS 스킨 스타일 — 색상 변경은 /css/paws.css 상단 :root 참고 -->
+    <link rel="stylesheet" href="css/paws.css">
+
+    
+    
+    
+    <script>window.PAWS_PREVIEW = true; window.PAWS_IMG_BASE = "img/";</script>
+    <script src="js/paws-data.js"></script>
+    <script src="js/paws.js"></script>
+</head>
+<body id="main" class="p-home p-list">
+
+<div id="skipNavigation"><p><a href="#contents">본문 바로가기</a></p></div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     상단 안내 띠 — 문구는 아래 <b> 와 텍스트를 고치면 됩니다.
+     ══════════════════════════════════════════════════════════════════════════ -->
+<div class="announce">
+    <span><b>이번 주 신상 공개</b><i></i>3만원 이상 무료배송<i></i><span class="only-desk">평일 오후 2시 이전 당일 출고</span></span>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     헤더
+       · 로고 글자 : .hdr__brand 안의 <b>포우즈</b> / <i>PAWS</i>
+       · 메뉴 이름·주소 : .hdr__nav 의 <a> (4개)
+     ══════════════════════════════════════════════════════════════════════════ -->
+<header class="hdr" id="hdr">
+    <div class="hdr__in">
+        <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" data-open="menu">
+            <span></span><span></span>
+        </button>
+
+        <a class="hdr__brand" href="index.html" aria-label="포우즈 PAWS 홈">
+            <b>
+                <svg class="logo-paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6.8" cy="8.2" rx="2" ry="2.7" transform="rotate(-20 6.8 8.2)"/><ellipse cx="12" cy="5.8" rx="2" ry="2.8"/><ellipse cx="17.2" cy="8.2" rx="2" ry="2.7" transform="rotate(20 17.2 8.2)"/><path d="M12 11.4c-3.1 0-6 2.5-6 5.2 0 1.7 1.3 2.6 2.8 2.6 1.2 0 2.1-.6 3.2-.6s2 .6 3.2.6c1.5 0 2.8-.9 2.8-2.6 0-2.7-2.9-5.2-6-5.2z"/></svg>
+                <span data-edit="brand-ko">포우즈</span>
+            </b>
+            <i data-edit="brand-en">PAWS</i>
+        </a>
+
+        <nav class="hdr__nav" aria-label="주요 메뉴">
+            <a href="list.html" data-nav="shop">SHOP</a>
+            <a href="index.html#walk" data-nav="walk">WALK</a>
+            <a href="guide.html" data-nav="guide">GUIDE</a>
+            <a href="company.html" data-nav="brand">BRAND</a>
+        </nav>
+
+        <div class="hdr__right">
+            <div class="hdr__util" module="Layout_statelogoff">
+                <a href="/member/login.html">로그인</a>
+                <a href="/member/join.html">회원가입</a>
+                <a href="/myshop/order/list.html">주문조회</a>
+            </div>
+            <button class="icobtn" type="button" aria-label="검색" data-open="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.2"/><path d="M15.4 15.4 21 21"/></svg>
+            </button>
+
+            <div module="Layout_orderBasketcount">
+                <a class="icobtn" href="basket.html" data-open-bag aria-label="장바구니">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg>
+                    <span class="cart-n" data-count="0">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ══════════════ 본문 ══════════════ -->
+<div id="wrap">
+    <div id="container">
+        <div id="contents">
+            <!-- ══════════════════════════════════════════════════════════════════════════
+     ▣ 상품 목록 (/product/list.html)
+       구매자 수정 안내
+       · 상품 카드는 카페24 진열 모듈(product_listnormal)이 자동으로 그립니다.
+       · 카테고리 탭 이름·순서 : 아래 .tabs 의 버튼 (data-cat, 링크의 cate_no 는 분류관리 번호)
+         강아지 201 / 고양이 202 / 산책 203 / 리빙 204 / 간식 205
+       · 정렬 이름 : .shop__sort 의 버튼
+       · 페이지 안내 문구 : data-edit="list-..." 가 붙은 요소
+     ══════════════════════════════════════════════════════════════════════════ -->
+<main class="shop">
+
+  <div class="pagehd">
+    <div class="pagehd__in">
+      <div>
+        <p class="eyebrow">SHOP — ALL ITEMS</p>
+        <h1 id="listTitle" data-edit="list-title">전체 상품</h1>
+        <p class="pagehd__lead" data-edit="list-lead">산책 용품부터 수제 간식, 집 안 리빙까지 열여섯 가지. 카테고리를 고르고 컬러와 사이즈를 확인해 보세요.</p>
+      </div>
+      <p class="crumb"><a href="index.html">홈</a><i>/</i><span>전체 상품</span></p>
+    </div>
+  </div>
+
+  <div class="shop__bar">
+    <div class="tabs tabs--scroll" role="group" aria-label="카테고리" data-tabs="list">
+      <button type="button" class="tab is-on" data-cat="all" aria-pressed="true">전체 <span>16</span></button>
+      <button type="button" class="tab" data-cat="dog" aria-pressed="false">강아지 <span>11</span></button>
+      <button type="button" class="tab" data-cat="cat" aria-pressed="false">고양이 <span>9</span></button>
+      <button type="button" class="tab" data-cat="walk" aria-pressed="false">산책 <span>5</span></button>
+      <button type="button" class="tab" data-cat="living" aria-pressed="false">리빙 <span>6</span></button>
+      <button type="button" class="tab" data-cat="treat" aria-pressed="false">간식 <span>3</span></button>
+    </div>
+
+    <div class="shop__sort" role="group" aria-label="정렬">
+      <button type="button" data-sort="new" class="is-on">신상순</button>
+      <button type="button" data-sort="best">인기순</button>
+      <button type="button" data-sort="low">낮은 가격</button>
+      <button type="button" data-sort="high">높은 가격</button>
+    </div>
+  </div>
+
+  <div class="shop__count">
+    <span id="listCount">전체 <b>16</b>개</span>
+    <span id="listChip"></span>
+  </div>
+
+  <div class="store__grid">
+    <ul class="pgrid" data-grid="list">
+<li class="card" data-no="1001" data-cat="walk" data-cats="walk dog" data-price="34000" data-idx="0" data-new="1" data-best="1">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1001" aria-label="데일리 노즈워크 하네스"><img class="card__img" src="img/pa-p01-a.webp" alt="데일리 노즈워크 하네스" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span><span class="bg bg--best">BEST</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1001" data-ci="0" style="--c:#3B5346" aria-label="포레스트" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1001" data-ci="1" style="--c:#B79A76" aria-label="샌드" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1001" data-ci="2" style="--c:#2C3A4C" aria-label="네이비" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1001" data-ci="0" aria-label="데일리 노즈워크 하네스 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">산책</span>
+    <a class="card__name" href="detail.html?product_no=1001">데일리 노즈워크 하네스</a>
+    <p class="card__price"><b>34,000</b>원</p>
+    <p class="card__col">포레스트</p>
+  </div>
+</li>
+<li class="card" data-no="1002" data-cat="walk" data-cats="walk dog" data-price="24000" data-idx="1" data-new="0" data-best="2">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1002" aria-label="프리 러닝 리드줄 3m"><img class="card__img" src="img/pa-p02-a.webp" alt="프리 러닝 리드줄 3m" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--best">BEST</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1002" data-ci="0" style="--c:#262626" aria-label="블랙" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1002" data-ci="1" style="--c:#8C8A84" aria-label="스톤" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1002" data-ci="2" style="--c:#D9CFBF" aria-label="크림" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1002" data-ci="0" aria-label="프리 러닝 리드줄 3m 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">산책</span>
+    <a class="card__name" href="detail.html?product_no=1002">프리 러닝 리드줄 3m</a>
+    <p class="card__price"><b>24,000</b>원</p>
+    <p class="card__col">블랙</p>
+  </div>
+</li>
+<li class="card" data-no="1003" data-cat="walk" data-cats="walk dog" data-price="59000" data-idx="2" data-new="1" data-best="3">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1003" aria-label="에어 메쉬 슬링백"><img class="card__img" src="img/pa-p03-a.webp" alt="에어 메쉬 슬링백" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span><span class="bg bg--best">BEST</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1003" data-ci="0" style="--c:#8B6A4E" aria-label="브라운" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1003" data-ci="1" style="--c:#EAE3D4" aria-label="아이보리" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1003" data-ci="2" style="--c:#8FB3C7" aria-label="스카이" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1003" data-ci="0" aria-label="에어 메쉬 슬링백 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">산책</span>
+    <a class="card__name" href="detail.html?product_no=1003">에어 메쉬 슬링백</a>
+    <p class="card__price"><b>59,000</b>원</p>
+    <p class="card__col">브라운</p>
+  </div>
+</li>
+<li class="card" data-no="1004" data-cat="living" data-cats="living dog cat" data-price="32000" data-idx="3" data-new="0" data-best="4">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1004" aria-label="세라믹 펫 식기"><img class="card__img" src="img/pa-p04-a.webp" alt="세라믹 펫 식기" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--best">BEST</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1004" data-ci="0" style="--c:#ECE9E1" aria-label="화이트" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1004" data-ci="1" style="--c:#94AEC2" aria-label="스카이" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1004" data-ci="2" style="--c:#4A6B63" aria-label="포레스트" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1004" data-ci="0" aria-label="세라믹 펫 식기 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">리빙</span>
+    <a class="card__name" href="detail.html?product_no=1004">세라믹 펫 식기</a>
+    <p class="card__price"><b>32,000</b>원</p>
+    <p class="card__col">화이트</p>
+  </div>
+</li>
+<li class="card" data-no="1005" data-cat="living" data-cats="living dog cat" data-price="49000" data-idx="4" data-new="1" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1005" aria-label="클라우드 펫 방석"><img class="card__img" src="img/pa-p05-a.webp" alt="클라우드 펫 방석" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1005" data-ci="0" style="--c:#D8CFC0" aria-label="오트밀" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1005" data-ci="1" style="--c:#9A9A9A" aria-label="그레이" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1005" data-ci="2" style="--c:#C9655B" aria-label="코랄" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1005" data-ci="0" aria-label="클라우드 펫 방석 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">리빙</span>
+    <a class="card__name" href="detail.html?product_no=1005">클라우드 펫 방석</a>
+    <p class="card__price"><b>49,000</b>원</p>
+    <p class="card__col">오트밀</p>
+  </div>
+</li>
+<li class="card" data-no="1006" data-cat="treat" data-cats="treat dog" data-price="14900" data-idx="5" data-new="0" data-best="5">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1006" aria-label="수제 닭가슴살 육포 120g"><img class="card__img" src="img/pa-p06-a.webp" alt="수제 닭가슴살 육포 120g" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--best">BEST</span></div>
+    <div class="card__sw" role="group" aria-label="구성"><button type="button" class="card__dot is-on" data-no="1006" data-ci="0" style="--c:#D9A577" aria-label="오리지널" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1006" data-ci="1" style="--c:#C98F65" aria-label="저염" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1006" data-ci="2" style="--c:#E0B589" aria-label="한입 사이즈" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1006" data-ci="0" aria-label="수제 닭가슴살 육포 120g 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">간식</span>
+    <a class="card__name" href="detail.html?product_no=1006">수제 닭가슴살 육포 120g</a>
+    <p class="card__price"><b>14,900</b>원</p>
+    <p class="card__col">오리지널</p>
+  </div>
+</li>
+<li class="card" data-no="1007" data-cat="cat" data-cats="cat living" data-price="89000" data-idx="6" data-new="1" data-best="6">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1007" aria-label="원목 스크래처 타워"><img class="card__img" src="img/pa-p07-a.webp" alt="원목 스크래처 타워" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span><span class="bg bg--best">BEST</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1007" data-ci="0" style="--c:#D8B98A" aria-label="내추럴" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1007" data-ci="1" style="--c:#A97645" aria-label="월넛" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1007" data-ci="2" style="--c:#B7B0A6" aria-label="그레이" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1007" data-ci="0" aria-label="원목 스크래처 타워 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">고양이</span>
+    <a class="card__name" href="detail.html?product_no=1007">원목 스크래처 타워</a>
+    <p class="card__price"><b>89,000</b>원</p>
+    <p class="card__col">내추럴</p>
+  </div>
+</li>
+<li class="card" data-no="1008" data-cat="walk" data-cats="walk dog" data-price="38000" data-idx="7" data-new="1" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1008" aria-label="우비 레인코트"><img class="card__img" src="img/pa-p08-a.webp" alt="우비 레인코트" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1008" data-ci="0" style="--c:#E0B03A" aria-label="옐로" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1008" data-ci="1" style="--c:#7C8A6A" aria-label="세이지" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1008" data-ci="2" style="--c:#D6C8AE" aria-label="오트" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1008" data-ci="0" aria-label="우비 레인코트 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">산책</span>
+    <a class="card__name" href="detail.html?product_no=1008">우비 레인코트</a>
+    <p class="card__price"><b>38,000</b>원</p>
+    <p class="card__col">옐로</p>
+  </div>
+</li>
+<li class="card" data-no="1009" data-cat="cat" data-cats="cat walk" data-price="26000" data-idx="8" data-new="1" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1009" aria-label="고양이 소프트 하네스"><img class="card__img" src="img/pa-p09-a.webp" alt="고양이 소프트 하네스" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1009" data-ci="0" style="--c:#B45F43" aria-label="테라코타" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1009" data-ci="1" style="--c:#6F7F61" aria-label="세이지" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1009" data-ci="2" style="--c:#2E4057" aria-label="네이비" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1009" data-ci="0" aria-label="고양이 소프트 하네스 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">고양이</span>
+    <a class="card__name" href="detail.html?product_no=1009">고양이 소프트 하네스</a>
+    <p class="card__price"><b>26,000</b>원</p>
+    <p class="card__col">테라코타</p>
+  </div>
+</li>
+<li class="card" data-no="1010" data-cat="living" data-cats="living dog cat" data-price="22000" data-idx="9" data-new="0" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1010" aria-label="저자극 오트 샴푸"><img class="card__img" src="img/pa-p10-a.webp" alt="저자극 오트 샴푸" width="800" height="1000" loading="lazy"></a>
+    
+    <div class="card__sw" role="group" aria-label="타입"><button type="button" class="card__dot is-on" data-no="1010" data-ci="0" style="--c:#E8E4DC" aria-label="무향" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1010" data-ci="1" style="--c:#D9D2C9" aria-label="베이비파우더" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1010" data-ci="2" style="--c:#9DA98C" aria-label="허브" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1010" data-ci="0" aria-label="저자극 오트 샴푸 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">리빙</span>
+    <a class="card__name" href="detail.html?product_no=1010">저자극 오트 샴푸</a>
+    <p class="card__price"><b>22,000</b>원</p>
+    <p class="card__col">무향</p>
+  </div>
+</li>
+<li class="card" data-no="1011" data-cat="cat" data-cats="cat living" data-price="42000" data-idx="10" data-new="0" data-best="7">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1011" aria-label="라탄 캣 베드"><img class="card__img" src="img/pa-p11-a.webp" alt="라탄 캣 베드" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--best">BEST</span></div>
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1011" data-ci="0" style="--c:#D6BE91" aria-label="내추럴" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1011" data-ci="1" style="--c:#E4DAC6" aria-label="오트" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1011" data-ci="2" style="--c:#A98B6B" aria-label="브라운" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1011" data-ci="0" aria-label="라탄 캣 베드 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">고양이</span>
+    <a class="card__name" href="detail.html?product_no=1011">라탄 캣 베드</a>
+    <p class="card__price"><b>42,000</b>원</p>
+    <p class="card__col">내추럴</p>
+  </div>
+</li>
+<li class="card" data-no="1012" data-cat="cat" data-cats="cat" data-price="9800" data-idx="11" data-new="0" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1012" aria-label="깃털 낚싯대 장난감"><img class="card__img" src="img/pa-p12-a.webp" alt="깃털 낚싯대 장난감" width="800" height="1000" loading="lazy"></a>
+    
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1012" data-ci="0" style="--c:#C2453C" aria-label="레드" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1012" data-ci="1" style="--c:#D5A53C" aria-label="옐로" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1012" data-ci="2" style="--c:#6C8C5E" aria-label="그린" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1012" data-ci="0" aria-label="깃털 낚싯대 장난감 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">고양이</span>
+    <a class="card__name" href="detail.html?product_no=1012">깃털 낚싯대 장난감</a>
+    <p class="card__price"><b>9,800</b>원</p>
+    <p class="card__col">레드</p>
+  </div>
+</li>
+<li class="card" data-no="1013" data-cat="dog" data-cats="dog" data-price="16000" data-idx="12" data-new="0" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1013" aria-label="노즈워크 로프 토이"><img class="card__img" src="img/pa-p13-a.webp" alt="노즈워크 로프 토이" width="800" height="1000" loading="lazy"></a>
+    
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1013" data-ci="0" style="--c:#5A7D9A" aria-label="블루" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1013" data-ci="1" style="--c:#6C8B55" aria-label="그린" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1013" data-ci="2" style="--c:#C1453C" aria-label="레드" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1013" data-ci="0" aria-label="노즈워크 로프 토이 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">강아지</span>
+    <a class="card__name" href="detail.html?product_no=1013">노즈워크 로프 토이</a>
+    <p class="card__price"><b>16,000</b>원</p>
+    <p class="card__col">블루</p>
+  </div>
+</li>
+<li class="card" data-no="1014" data-cat="treat" data-cats="treat dog cat" data-price="11900" data-idx="13" data-new="1" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1014" aria-label="한입 고구마 말랭이 100g"><img class="card__img" src="img/pa-p14-a.webp" alt="한입 고구마 말랭이 100g" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--new">NEW</span></div>
+    <div class="card__sw" role="group" aria-label="구성"><button type="button" class="card__dot is-on" data-no="1014" data-ci="0" style="--c:#E0A458" aria-label="오리지널" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1014" data-ci="1" style="--c:#8E5B7A" aria-label="자색" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1014" data-ci="2" style="--c:#D9AE6B" aria-label="세븐" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1014" data-ci="0" aria-label="한입 고구마 말랭이 100g 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">간식</span>
+    <a class="card__name" href="detail.html?product_no=1014">한입 고구마 말랭이 100g</a>
+    <p class="card__price"><b>11,900</b>원</p>
+    <p class="card__col">오리지널</p>
+  </div>
+</li>
+<li class="card" data-no="1015" data-cat="cat" data-cats="cat living" data-price="24000" data-idx="14" data-new="0" data-best="99">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1015" aria-label="코코넛 스크래처 매트"><img class="card__img" src="img/pa-p15-a.webp" alt="코코넛 스크래처 매트" width="800" height="1000" loading="lazy"></a>
+    
+    <div class="card__sw" role="group" aria-label="컬러"><button type="button" class="card__dot is-on" data-no="1015" data-ci="0" style="--c:#D2C3A4" aria-label="베이지" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1015" data-ci="1" style="--c:#A2856A" aria-label="브라운" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1015" data-ci="2" style="--c:#9B9B97" aria-label="그레이" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1015" data-ci="0" aria-label="코코넛 스크래처 매트 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">고양이</span>
+    <a class="card__name" href="detail.html?product_no=1015">코코넛 스크래처 매트</a>
+    <p class="card__price"><b>24,000</b>원</p>
+    <p class="card__col">베이지</p>
+  </div>
+</li>
+<li class="card" data-no="1016" data-cat="treat" data-cats="treat dog" data-price="12900" data-idx="15" data-new="0" data-best="8">
+  <div class="card__fig">
+    <a class="card__link" href="detail.html?product_no=1016" aria-label="한입 오트 비스킷 200g"><img class="card__img" src="img/pa-p16-a.webp" alt="한입 오트 비스킷 200g" width="800" height="1000" loading="lazy"></a>
+    <div class="card__badges"><span class="bg bg--best">BEST</span></div>
+    <div class="card__sw" role="group" aria-label="구성"><button type="button" class="card__dot is-on" data-no="1016" data-ci="0" style="--c:#D8B98C" aria-label="오트" aria-pressed="true"></button><button type="button" class="card__dot" data-no="1016" data-ci="1" style="--c:#D8B07A" aria-label="치즈" aria-pressed="false"></button><button type="button" class="card__dot" data-no="1016" data-ci="2" style="--c:#CDB692" aria-label="저당" aria-pressed="false"></button></div>
+    <button type="button" class="card__quick" data-add="1016" data-ci="0" aria-label="한입 오트 비스킷 200g 장바구니 담기">담기</button>
+  </div>
+  <div class="card__meta">
+    <span class="card__cat">간식</span>
+    <a class="card__name" href="detail.html?product_no=1016">한입 오트 비스킷 200g</a>
+    <p class="card__price"><b>12,900</b>원</p>
+    <p class="card__col">오트</p>
+  </div>
+</li>
+</ul>
+  </div>
+
+  <div class="shop__empty" id="listEmpty" hidden>
+    선택한 조건에 맞는 상품이 없습니다.<br>다른 검색어나 카테고리로 찾아보세요.
+    <div><a class="btn btn--line btn--sm" href="list.html">전체 상품 보기</a></div>
+  </div>
+
+  <div class="shop__banner">
+    <img src="img/pa-brand-5.webp" alt="해 질 녘 공원을 걸어가는 사람과 강아지" width="900" height="1125" loading="lazy">
+    <div>
+      <p class="eyebrow">FIRST GUIDE</p>
+      <h3 data-edit="list-banner-title">처음 맞는 하네스, 사이즈가 헷갈린다면</h3>
+      <p data-edit="list-banner-desc">목둘레가 아니라 가슴둘레로 고릅니다. 측정 방법과 몸무게별 급여량 계산기를 한 페이지에 정리했습니다.</p>
+      <a class="u-link" href="guide.html">사이즈 · 급여 가이드 보기 →</a>
+    </div>
+  </div>
+
+</main>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     푸터 — 상호·주소·전화·이메일은 카페24 [쇼핑몰 정보] 값을 그대로 불러옵니다.
+     ══════════════════════════════════════════════════════════════════════════ -->
+<footer class="ftr">
+    <div module="Layout_footer">
+        <div class="ftr__in">
+            <div class="ftr__top">
+                <div class="ftr__brand">
+                    <b>
+                        <svg class="logo-paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6.8" cy="8.2" rx="2" ry="2.7" transform="rotate(-20 6.8 8.2)"/><ellipse cx="12" cy="5.8" rx="2" ry="2.8"/><ellipse cx="17.2" cy="8.2" rx="2" ry="2.7" transform="rotate(20 17.2 8.2)"/><path d="M12 11.4c-3.1 0-6 2.5-6 5.2 0 1.7 1.3 2.6 2.8 2.6 1.2 0 2.1-.6 3.2-.6s2 .6 3.2.6c1.5 0 2.8-.9 2.8-2.6 0-2.7-2.9-5.2-6-5.2z"/></svg>
+                        포우즈
+                    </b>
+                    <i>PAWS — EVERYDAY WALK</i>
+                    <p data-edit="footer-desc">반려동물과 함께하는 매일을 조금 더 편하게 만듭니다. 오래 쓰는 산책 용품, 집 안에서 제자리를 갖는 리빙, 이름을 다 읽을 수 있는 수제 간식.</p>
+                </div>
+                <div class="ftr__col">
+                    <h4>SHOP</h4>
+                    <ul>
+                        <li><a href="list.html?cate_no=201">강아지</a></li>
+                        <li><a href="list.html?cate_no=202">고양이</a></li>
+                        <li><a href="list.html?cate_no=203">산책</a></li>
+                        <li><a href="list.html?cate_no=204">리빙</a></li>
+                        <li><a href="list.html?cate_no=205">간식</a></li>
+                    </ul>
+                </div>
+                <div class="ftr__col">
+                    <h4>HELP</h4>
+                    <ul>
+                        <li><a href="/shopinfo/guide.html">배송 · 교환 · 반품</a></li>
+                        <li><a href="/board/faq/list.html">자주 묻는 질문</a></li>
+                        <li><a href="/board/index.html">1:1 문의</a></li>
+                        <li><a href="guide.html">사이즈 · 급여량 가이드</a></li>
+                        <li><a href="company.html">브랜드 스토리</a></li>
+                    </ul>
+                </div>
+                <div class="ftr__col">
+                    <h4>CONTACT</h4>
+                    <p>010-7557-2830<br>jkl3790@naver.com<br>월–토 10:00–17:00<br>점심 12:30–13:30 · 일·공휴일 휴무</p>
+                </div>
+            </div>
+
+            <p class="ftr__legal">
+                상호 포우즈 · 대표 최상욱 · 사업자등록번호 123-45-67890<br>
+                통신판매업신고 제2026-경기 고양-0001호 · 개인정보보호책임자 최상욱<br>
+                [10353] 경기 고양시 일산서구 고양대로 666 어반스카이 6층 · 010-7557-2830 · jkl3790@naver.com
+            </p>
+            <div class="ftr__bottom">
+                <span>© 2026 PAWS — Everyday Walk</span>
+                <span>Skin by SW STUDIO</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ══════════════ 모바일 하단 퀵바 ══════════════ -->
+<nav class="mbar" aria-label="빠른 메뉴">
+    <a href="index.html" data-mbar="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9h11v-9"/></svg>
+        홈
+    </a>
+    <a href="index.html#walk" data-mbar="walk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.8" r="1.7"/><path d="M9 10.5c1.2 1 4.8 1 6 0"/><path d="M12 10.8v4.4"/><path d="m9.6 20 2.4-4.8 2.4 4.8"/><path d="M7.6 12.2 9.4 10l2.6 1 2.6-1 1.8 2.2"/></svg>
+        산책
+    </a>
+    <a href="list.html" data-mbar="shop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5a3 3 0 0 1 6 0"/></svg>
+        전체상품
+    </a>
+    <button type="button" data-mbar="bag" data-open-bag>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16l-1.2 12h-13.6z"/><path d="M8.5 7.5V6a3.5 3.5 0 0 1 7 0v1.5"/></svg>
+        <span class="mbar__n" data-count="0">0</span>
+        장바구니
+    </button>
+</nav>
+
+<!-- ══════════════ 모바일 메뉴 ══════════════ -->
+<div class="layer layer--left" id="layer-menu" aria-hidden="true">
+    <div class="layer__dim" data-close></div>
+    <div class="layer__panel">
+        <div class="layer__head">
+            <b>포우즈 PAWS</b>
+            <button class="layer__close" type="button" aria-label="메뉴 닫기" data-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <nav class="menu__nav" aria-label="모바일 메뉴">
+            <a href="list.html">전체 상품 <span>SHOP</span></a>
+            <a href="index.html#walk">산책 세트 <span>WALK</span></a>
+            <a href="guide.html">사이즈 · 급여 가이드 <span>GUIDE</span></a>
+            <a href="company.html">브랜드 <span>BRAND</span></a>
+            <a href="basket.html">장바구니 <em>0</em><span>BAG</span></a>
+            <a href="/myshop/order/list.html">주문조회 <span>MY</span></a>
+        </nav>
+        <div class="menu__sub" aria-label="카테고리">
+            <a href="list.html?cate_no=201">강아지</a>
+            <a href="list.html?cate_no=202">고양이</a>
+            <a href="list.html?cate_no=203">산책</a>
+            <a href="list.html?cate_no=204">리빙</a>
+            <a href="list.html?cate_no=205">간식</a>
+        </div>
+        <div class="menu__foot">
+            고객센터 010-7557-2830 (월–토 10:00–17:00)<br>
+            <a href="/member/login.html">로그인</a> · <a href="/member/join.html">회원가입</a> · <a href="/board/index.html">1:1 문의</a>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════ 검색 ══════════════ -->
+<div class="layer layer--top" id="layer-search" aria-hidden="true">
+    <div class="layer__dim" data-close></div>
+    <div class="layer__panel">
+        <div class="layer__head">
+            <b>무엇을 찾으시나요?</b>
+            <button class="layer__close" type="button" aria-label="검색 닫기" data-close>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <form class="search__form" id="searchForm" action="#" method="get" role="search">
+            <input type="text" name="keyword" placeholder="하네스, 리드줄, 식기, 간식…" aria-label="검색어" autocomplete="off" />
+            <button type="submit" aria-label="검색 실행">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.2"/><path d="M15.4 15.4 21 21"/></svg>
+            </button>
+        </form>
+        <div class="search__hint">
+            <span>추천</span>
+            <a href="list.html?filter=new">이번 주 신상</a>
+            <a href="list.html?cate_no=203">하네스 · 리드줄</a>
+            <a href="list.html?cate_no=202">고양이</a>
+            <a href="list.html?cate_no=205">수제 간식</a>
+            <a href="guide.html">급여량 계산기</a>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════ 장바구니 드로어 ══════════════ -->
+<div class="drawer" id="drawerBag" aria-hidden="true" data-empty="1">
+    <div class="drawer__dim" data-close-bag></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="장바구니">
+        <div class="drawer__head">
+            <b>장바구니 <em id="bagCountTxt">0</em></b>
+            <button class="drawer__close" type="button" aria-label="장바구니 닫기" data-close-bag>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <div class="drawer__ship" id="bagShip">3만원 이상 구매 시 <b>배송비 무료</b></div>
+        <ul class="baglist" id="bagList"></ul>
+        <div class="drawer__empty" id="bagEmpty">
+            장바구니가 비어 있습니다.<br>산책 용품과 간식을 둘러보세요.<br>
+            <a class="btn btn--line btn--sm" href="list.html">전체 상품 보기</a>
+        </div>
+        <div class="drawer__foot">
+            <div class="dsum"><span>상품 합계</span><span id="bagSub">0원</span></div>
+            <div class="dsum"><span>배송비</span><span id="bagShipCost">무료</span></div>
+            <div class="dsum total"><span>결제 예정 금액</span><b id="bagTotal">0원</b></div>
+            <div class="drawer__btns">
+                <a class="btn btn--line btn--sm" href="basket.html">장바구니 보기</a>
+                <button class="btn btn--ink btn--sm" type="button" data-go-order>주문하기</button>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ?edit=1 미리보기 편집 모드 안내 (실제 카페24 운영 화면에서는 뜨지 않습니다) -->
+<div class="editbar" id="editbar">
+    <b>미리보기 편집</b>
+    <span>점선이 있는 글자를 눌러 고쳐 보세요</span>
+    <button type="button" data-edit-reset>원래대로</button>
+    <button type="button" data-edit-close>끝내기</button>
+</div>
+<div class="editnote" id="editnote">
+    <div class="editnote__in">
+        <h4>미리보기에서 글자를 직접 고쳐 보세요</h4>
+        <p>주소 끝에 <b>?edit=1</b> 을 붙이면 이 화면이 열립니다. 편집을 시작하면 점선 표시가 된 제목·소개 글을 눌러 바로 고칠 수 있고, 사진 위에는 <b>사진 바꾸기</b> 버튼이 생깁니다. 고친 내용은 이 브라우저에만 저장됩니다.</p>
+        <ul>
+            <li>실제 쇼핑몰에서는 카페24 관리자 &gt; 디자인 편집에서 같은 문구를 고칩니다.</li>
+            <li>사진은 관리자 &gt; 디자인 &gt; 이미지 관리에서 교체합니다.</li>
+            <li>색상은 /css/paws.css 상단 :root 값으로 바꿉니다.</li>
+        </ul>
+        <button class="btn btn--ink" type="button" data-edit-start>편집 시작</button>
+    </div>
+</div>
+
+<iframe name="ifrmProcess" src="about:blank" style="display:none" title="처리 프레임"></iframe>
+</body>
+</html>
